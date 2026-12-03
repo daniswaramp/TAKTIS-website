@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Solusi Operasional Bisnis | IT Solution & Automation Partner</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E1A',
+              900: '#0B192C',
+              800: '#112540',
+              700: '#1A365D',
+            },
+            teal: {
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0B192C;
+      overflow-x: hidden;
+    }
+    .blueprint-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(11, 25, 44, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 25, 44, 0.045) 1px, transparent 1px);
+    }
+    .blueprint-grid-dark {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulse-dot 2s infinite;
+    }
+    /* Scroll Snap & Section Reveal Animations */
+    html {
+      scroll-snap-type: y proximity;
+      scroll-behavior: smooth;
+    }
+    @media (min-width: 1024px) and (min-height: 760px) {
+      html {
+        scroll-snap-type: y mandatory;
+      }
+    }
+    main > section,
+    footer {
+      scroll-snap-align: start;
+      scroll-margin-top: 66px;
+    }
+    main > section {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    /* Distinct Per-Section In & Out Animations */
+    .snap-section {
+      overflow-x: clip;
+    }
+    .snap-section .anim-el {
+      will-change: opacity, transform, filter;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    /* 1. Hero: Asymmetric Split (left & right part outward on exit) */
+    .anim-hero .anim-left { opacity: 0; transform: translateX(-40px); }
+    .anim-hero .anim-right { opacity: 0; transform: translateX(40px) scale(0.96); }
+    .anim-hero.in-view .anim-left,
+    .anim-hero.in-view .anim-right { opacity: 1; transform: translateX(0) scale(1); }
+
+    /* 2. Upgrade Sistem: Header drop + 3D perspective card rise */
+    .anim-upgrade .anim-head { opacity: 0; transform: translateY(-22px); }
+    .anim-upgrade .anim-card { opacity: 0; transform: perspective(900px) rotateX(10deg) translateY(32px); }
+    .anim-upgrade.in-view .anim-head,
+    .anim-upgrade.in-view .anim-card { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); }
+
+    /* 3. 7 Modul Sistem: Springy Blueprint Zoom-Pop */
+    .anim-solusi .anim-head { opacity: 0; transform: translateY(20px); }
+    .anim-solusi .anim-card {
+      opacity: 0;
+      transform: scale(0.88) translateY(22px);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.34, 1.38, 0.64, 1);
+      transition-delay: var(--stagger, 0ms);
+    }
+    .anim-solusi.in-view .anim-head,
+    .anim-solusi.in-view .anim-card { opacity: 1; transform: scale(1) translateY(0); }
+
+    /* 4. Estimator: Converging Columns */
+    .anim-estimator .anim-head { opacity: 0; transform: scale(0.96); }
+    .anim-estimator .anim-left { opacity: 0; transform: translateX(-44px); }
+    .anim-estimator .anim-right { opacity: 0; transform: translateX(44px); }
+    .anim-estimator.in-view .anim-head,
+    .anim-estimator.in-view .anim-left,
+    .anim-estimator.in-view .anim-right { opacity: 1; transform: translateX(0) scale(1); }
+
+    /* 5. Arsitektur & Stack: Skewed Telemetry Sweep */
+    .anim-arsitektur .anim-head { opacity: 0; transform: translateX(-24px); }
+    .anim-arsitektur .anim-card { opacity: 0; transform: translateX(-26px) skewX(-3deg); }
+    .anim-arsitektur .anim-strip { opacity: 0; transform: translateY(24px); }
+    .anim-arsitektur.in-view .anim-head,
+    .anim-arsitektur.in-view .anim-card,
+    .anim-arsitektur.in-view .anim-strip { opacity: 1; transform: translateX(0) translateY(0) skewX(0deg); }
+
+    /* 6. Studi Kasus: Timeline Unfold */
+    .anim-kasus .anim-left { opacity: 0; transform: translateX(-34px); }
+    .anim-kasus .anim-right { opacity: 0; transform: scaleX(0.92) translateX(30px); transform-origin: right center; }
+    .anim-kasus.in-view .anim-left,
+    .anim-kasus.in-view .anim-right { opacity: 1; transform: scaleX(1) translateX(0); }
+
+    /* 7. Konsultasi: Blur-to-Sharp Focal Rise */
+    .anim-konsultasi .anim-focus { opacity: 0; transform: translateY(38px) scale(0.95); filter: blur(4px); }
+    .anim-konsultasi.in-view .anim-focus { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    /* 7b. FAQ: Crisp Vertical Unfold */
+    .anim-faq .anim-head { opacity: 0; transform: translateY(-18px); }
+    .anim-faq .anim-card { opacity: 0; transform: translateY(20px) scale(0.98); }
+    .anim-faq.in-view .anim-head,
+    .anim-faq.in-view .anim-card { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* 8. Footer: Grounded Curtain */
+    .anim-footer .anim-foot { opacity: 0; transform: translateY(18px); }
+    .anim-footer.in-view .anim-foot { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      .snap-section .anim-el {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- Floating Section Progress Dots (Desktop) -->
+  <nav id="section-dots" aria-label="Navigasi Seksi" class="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 lg:flex flex-col items-center gap-2.5 rounded-full border border-slate-200/80 bg-white/80 px-2 py-3 backdrop-blur-md shadow-sm">
+    <a href="#top" data-dot-target="top" title="Beranda" class="section-dot h-2.5 w-2.5 rounded-full bg-teal-600 transition-all duration-300 scale-125"></a>
+    <a href="#upgrade" data-dot-target="upgrade" title="Upgrade Sistem" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#solusi" data-dot-target="solusi" title="7 Modul Sistem" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#estimator" data-dot-target="estimator" title="Estimasi Biaya" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#arsitektur" data-dot-target="arsitektur" title="Arsitektur & Stack" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#studi-kasus" data-dot-target="studi-kasus" title="Studi Kasus" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#faq" data-dot-target="faq" title="Pertanyaan Umum (FAQ)" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+    <a href="#konsultasi" data-dot-target="konsultasi" title="Konsultasi" class="section-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-navy-900 transition-all duration-300"></a>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl bg-navy-900 px-4 py-3 text-sm font-medium text-white shadow-2xl border border-teal-500/30 transition-all">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-teal-400 shrink-0"></i>
+    <span id="toast-msg">Berhasil disalin.</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/80">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- TAKTIS Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <rect width="40" height="40" rx="10" fill="#0B192C"/>
+          <path d="M10 13H30" stroke="#14B8A6" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M20 13V26.5L26.5 21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="29.5" cy="28" r="2.2" fill="#14B8A6"/>
+        </svg>
+        <div class="leading-none">
+          <span class="font-display text-lg font-extrabold tracking-tight text-navy-900 block">TAKTIS</span>
+          <span class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-teal-700 block mt-0.5">Solusi Operasional Bisnis</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#solusi" class="hover:text-navy-900 transition-colors">Solusi</a>
+        <a href="#estimator" class="hover:text-navy-900 transition-colors flex items-center gap-1.5">
+          Estimasi
+          <span id="nav-est-badge" class="hidden rounded-full bg-teal-600 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">0</span>
+        </a>
+        <a href="#arsitektur" class="hover:text-navy-900 transition-colors">Arsitektur</a>
+        <a href="#studi-kasus" class="hover:text-navy-900 transition-colors">Studi Kasus</a>
+        <a href="#konsultasi" class="hover:text-navy-900 transition-colors">Konsultasi</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#konsultasi" class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-navy-800 transition-colors">
+          <span>Konsultasi Gratis</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-teal-400"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-navy-900 hover:bg-slate-50">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+      <a href="#solusi" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Solusi Modular (01–07)</a>
+      <a href="#estimator" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kalkulator Estimasi Biaya</a>
+      <a href="#arsitektur" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Arsitektur & Tech Stack</a>
+      <a href="#studi-kasus" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Studi Kasus: Blecet Rims</a>
+      <a href="#konsultasi" class="mobile-nav-link block rounded-lg bg-navy-900 px-3 py-2.5 text-center text-sm font-semibold text-white">Konsultasi Gratis via WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="blueprint-grid relative border-b border-slate-200 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-teal-600/25 bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-teal-800">
+              <span class="live-dot h-2 w-2 rounded-full bg-teal-600"></span>
+              <span class="font-mono tracking-wide uppercase">IT Solution & Automation Partner • UMKM & Solopreneur</span>
+            </div>
+
+            <h1 class="font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              Sistem Siap Pakai Untuk <span class="text-teal-600">Bisnis Anda.</span>
+            </h1>
+
+            <p class="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Masih rekap data manual, stok berantakan, dan sering lupa posting? <strong class="font-semibold text-navy-900">Jangan keburu tua di depan laptop.</strong> Serahkan operasional rutin ke sistem web &amp; otomasi AI yang berjalan terukur 24/7.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#estimator" class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy-900/15 hover:bg-navy-800 transition-all">
+                <i data-lucide="sliders-horizontal" class="h-4 w-4 text-teal-400"></i>
+                <span>Rancang &amp; Hitung Estimasi</span>
+              </a>
+              <a href="https://wa.me/6287870851641?text=Halo%20Prames%20(TAKTIS)%2C%20saya%20ingin%20konsultasi%20solusi%20otomasi%20dan%20sistem%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-navy-900 hover:border-teal-600 hover:text-teal-700 transition-all">
+                <i data-lucide="message-square" class="h-4 w-4 text-teal-600"></i>
+                <span>Chat Prames (0878-7085-1641)</span>
+              </a>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="grid grid-cols-3 gap-4 border-t border-slate-200/90 pt-6 max-w-xl">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Investasi Awal</p>
+                <p class="font-display text-lg font-bold text-navy-900 sm:text-xl">Rp 500rb-an</p>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Target Implementasi</p>
+                <p class="font-display text-lg font-bold text-navy-900 sm:text-xl">4 Minggu</p>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Arsitektur</p>
+                <p class="font-display text-lg font-bold text-teal-700 sm:text-xl">Infrastruktur Modern</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Blueprint Console -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 bg-white shadow-xl shadow-navy-900/5 overflow-hidden">
+              <!-- Console Top Bar -->
+              <div class="flex items-center justify-between border-b border-slate-200 bg-navy-900 px-4 py-3 text-white">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-teal-400"></span>
+                  <span class="font-mono text-xs font-medium tracking-wide text-slate-200">CONTOH SISTEM // SIMULASI RINGKAS</span>
+                </div>
+                <span class="rounded bg-teal-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300 border border-teal-400/30">TERHUBUNG WA &amp; SOSMED</span>
+              </div>
+
+              <!-- Console Tabs -->
+              <div class="flex border-b border-slate-200 bg-slate-50 px-2 pt-2 gap-1 text-xs font-semibold">
+                <button type="button" data-hero-tab="overview" class="hero-tab-btn rounded-t-lg border-b-2 border-teal-600 bg-white px-3.5 py-2 text-navy-900">Overview</button>
+                <button type="button" data-hero-tab="pipeline" class="hero-tab-btn rounded-t-lg border-b-2 border-transparent px-3.5 py-2 text-slate-500 hover:text-navy-900">Auto-Pipeline</button>
+                <button type="button" data-hero-tab="channels" class="hero-tab-btn rounded-t-lg border-b-2 border-transparent px-3.5 py-2 text-slate-500 hover:text-navy-900">Integrasi</button>
+              </div>
+
+              <!-- Console Body -->
+              <div id="hero-tab-content" class="p-5 space-y-4">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain vs Solution Section -->
+    <section id="upgrade" class="bg-navy-900 text-white py-14 blueprint-grid-dark border-b border-navy-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-teal-400 mb-2">Upgrade Sistem Operasional</p>
+            <h2 class="font-display text-2xl font-bold sm:text-3xl">Serahin ke Otomasi, Bukan Lemburan.</h2>
+          </div>
+          <p class="text-sm text-slate-300 max-w-md">Gantikan pekerjaan repetitif yang menguras waktu admin dengan sistem modular yang saling terhubung.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="rounded-xl border border-navy-700 bg-navy-800/70 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-400">01 // KONTEN &amp; SOSMED</span>
+              <i data-lucide="clapperboard" class="h-5 w-5 text-teal-400"></i>
+            </div>
+            <!-- Isometric Video & Distribution Ornament -->
+            <div class="rounded-lg bg-navy-900/80 border border-navy-700/80 p-3 flex items-center justify-center">
+              <svg width="210" height="86" viewBox="0 0 210 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="45,20 85,4 125,20 85,36" fill="#112540" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="45,20 85,36 85,62 45,46" fill="#0B192C" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="85,36 125,20 125,46 85,62" fill="#0F2942" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="79,23 93,28 79,33" fill="#5EEAD4" transform="translate(0,-6)"/>
+                <path d="M125 33 L152 22 M125 38 L155 38 M125 43 L152 54" stroke="#14B8A6" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <polygon points="155,14 175,6 195,14 175,22" fill="#14B8A6" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.2"/>
+                <polygon points="158,38 178,30 198,38 178,46" fill="#14B8A6" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.2"/>
+                <polygon points="155,62 175,54 195,62 175,70" fill="#14B8A6" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold">Auto-Konten &amp; Posting Terjadwal</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Produksi video otomatis via FFmpeg/Remotion &amp; distribusi terjadwal ke IG, FB, TikTok, dan YouTube tanpa mentok ide.</p>
+          </div>
+
+          <div class="rounded-xl border border-navy-700 bg-navy-800/70 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-400">02 // STOK &amp; DATABASE</span>
+              <i data-lucide="boxes" class="h-5 w-5 text-teal-400"></i>
+            </div>
+            <!-- Isometric Warehouse & Database Ornament -->
+            <div class="rounded-lg bg-navy-900/80 border border-navy-700/80 p-3 flex items-center justify-center">
+              <svg width="210" height="86" viewBox="0 0 210 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="35,44 65,30 95,44 65,58" fill="#112540" stroke="#5EEAD4" stroke-width="1.3"/>
+                <polygon points="35,44 65,58 65,78 35,64" fill="#0B192C" stroke="#5EEAD4" stroke-width="1.3"/>
+                <polygon points="65,58 95,44 95,64 65,78" fill="#0F2942" stroke="#5EEAD4" stroke-width="1.3"/>
+                <polygon points="52,22 76,11 100,22 76,33" fill="#14B8A6" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.3"/>
+                <path d="M104 42 H134" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <ellipse cx="160" cy="24" rx="24" ry="9" fill="#112540" stroke="#14B8A6" stroke-width="1.4"/>
+                <path d="M136 24 V60 C136 65 147 69 160 69 C173 69 184 65 184 60 V24" fill="#0B192C" stroke="#14B8A6" stroke-width="1.4"/>
+                <path d="M136 42 C136 47 147 51 160 51 C173 51 184 47 184 42" stroke="#14B8A6" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold">Stok &amp; Data Real-Time</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Tinggalkan spreadsheet menumpuk. Mutasi gudang, SKU, order, dan data pelanggan tercatat rapi tanpa input ulang.</p>
+          </div>
+
+          <div class="rounded-xl border border-navy-700 bg-navy-800/70 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-teal-400">03 // MONITORING &amp; CS</span>
+              <i data-lucide="bot" class="h-5 w-5 text-teal-400"></i>
+            </div>
+            <!-- Isometric Control Panel & AI Bot Ornament -->
+            <div class="rounded-lg bg-navy-900/80 border border-navy-700/80 p-3 flex items-center justify-center">
+              <svg width="210" height="86" viewBox="0 0 210 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="35,34 105,8 165,34 95,60" fill="#112540" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="35,34 95,60 95,72 35,46" fill="#0B192C" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="95,60 165,34 165,46 95,72" fill="#0F2942" stroke="#14B8A6" stroke-width="1.4"/>
+                <polygon points="62,34 96,21 124,33 90,46" fill="#14B8A6" fill-opacity="0.3" stroke="#5EEAD4" stroke-width="1.1"/>
+                <polygon points="144,18 176,6 196,15 164,27" fill="#14B8A6" fill-opacity="0.25" stroke="#5EEAD4" stroke-width="1.2"/>
+                <circle cx="170" cy="16" r="2.5" fill="#5EEAD4"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold">Dashboard &amp; Notifikasi 24/7</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Web control panel terpusat lengkap dengan respon pelanggan otomatis berbasis AI dan notifikasi WhatsApp/Telegram.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Modular Services Catalog -->
+    <section id="solusi" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 mb-2">Katalog Solusi // Pilih Sesuai Kebutuhan Bisnis</p>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy-900">7 Modul Sistem Siap Pakai</h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">Pilih satu modul spesifik mulai Rp 500rb-an atau gabungkan beberapa modul menjadi ekosistem bisnis terintegrasi.</p>
+        </div>
+
+        <div id="modules-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Project & ROI Estimator -->
+    <section id="estimator" class="blueprint-grid border-y border-slate-200 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 mb-2">Interactive Scope &amp; Budget Planner</p>
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy-900">Simulasi Paket &amp; Estimasi Investasi</h2>
+          <p class="mt-2 text-sm text-slate-600">Pilih skala bisnis dan modul yang Anda butuhkan untuk melihat estimasi biaya setup, efisiensi waktu admin, dan langsung kirim brief ke tim TAKTIS.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Left Controls -->
+          <div class="lg:col-span-7 space-y-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+            <!-- Step 1: Tier -->
+            <div>
+              <label class="block font-mono text-xs font-semibold uppercase tracking-wider text-navy-900 mb-3">1. Skala &amp; Kompleksitas Sistem</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-tier="starter" class="tier-btn text-left rounded-xl border-2 border-teal-600 bg-white p-3.5 shadow-sm transition-all">
+                  <div class="font-display text-sm font-bold text-navy-900">Starter / Solopreneur</div>
+                  <div class="font-mono text-xs text-teal-700 mt-1">Mulai Rp 500rb-an</div>
+                  <div class="text-[11px] text-slate-500 mt-1">Landing page / 1 alur otomasi dasar</div>
+                </button>
+                <button type="button" data-tier="growth" class="tier-btn text-left rounded-xl border border-slate-200 bg-white p-3.5 transition-all hover:border-slate-300">
+                  <div class="font-display text-sm font-bold text-navy-900">UMKM Bertumbuh</div>
+                  <div class="font-mono text-xs text-teal-700 mt-1">Mulai Rp 2,5 jt</div>
+                  <div class="text-[11px] text-slate-500 mt-1">Web Control Panel + DB + Integrasi API</div>
+                </button>
+                <button type="button" data-tier="enterprise" class="tier-btn text-left rounded-xl border border-slate-200 bg-white p-3.5 transition-all hover:border-slate-300">
+                  <div class="font-display text-sm font-bold text-navy-900">Full Custom Suite</div>
+                  <div class="font-mono text-xs text-teal-700 mt-1">Ref: Rp 5,4 jt</div>
+                  <div class="text-[11px] text-slate-500 mt-1">Multi-sistem, Scraper, Auto-Video &amp; AI</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Module Checkboxes -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label class="font-mono text-xs font-semibold uppercase tracking-wider text-navy-900">2. Pilih Modul Program (Opsional)</label>
+                <button type="button" id="clear-modules-btn" class="text-xs font-medium text-slate-500 hover:text-navy-900 underline">Reset pilihan</button>
+              </div>
+              <div id="estimator-module-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Step 3: Retainer Toggle -->
+            <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
+              <div>
+                <div class="font-display text-sm font-bold text-navy-900">Maintenance &amp; Retainer Bulanan</div>
+                <div class="text-xs text-slate-500">Monitoring VPS/n8n, update API, &amp; SLA support (Ref: Rp 400.000/bln)</div>
+              </div>
+              <label class="relative inline-flex cursor-pointer items-center">
+                <input type="checkbox" id="retainer-toggle" class="peer sr-only" checked />
+                <div class="h-6 w-11 rounded-full bg-slate-200 peer-checked:bg-teal-600 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:translate-x-full"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="sticky top-24 rounded-2xl border border-navy-800 bg-navy-900 p-6 text-white shadow-xl space-y-6">
+              <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-teal-400">Ringkasan Estimasi</span>
+                  <h3 id="est-tier-label" class="font-display text-xl font-bold mt-0.5">Starter / Solopreneur</h3>
+                </div>
+                <span class="rounded-lg bg-teal-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-teal-300 border border-teal-500/30">Arsitektur Efisien</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-sm text-slate-300">Estimasi Setup (One-Time)</span>
+                  <span id="est-setup-price" class="font-display text-2xl font-extrabold text-white">Rp 500.000 – Rp 1.200.000</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-sm text-slate-300">Retainer &amp; Maintenance</span>
+                  <span id="est-retainer-price" class="font-mono text-sm font-semibold text-teal-300">Rp 400.000 / bln</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-sm text-slate-300">Estimasi Hemat Waktu Admin</span>
+                  <span id="est-hours-saved" class="font-mono text-sm font-semibold text-white">~10 jam / minggu</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-navy-800/80 p-4 border border-navy-700 space-y-2.5">
+                <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <span>Rincian Estimasi (<span id="est-count">0</span> Modul)</span>
+                  <span id="est-bundle-note" class="text-teal-400 hidden">Hemat Paket 25%</span>
+                </div>
+                <div id="est-selected-tags" class="space-y-1.5 text-xs text-slate-300">
+                  <span class="text-slate-400 italic">Belum ada modul spesifik dipilih (paket dasar).</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button type="button" id="est-whatsapp-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-teal-500 transition-colors shadow-lg shadow-teal-600/20">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Kirim Estimasi ke WhatsApp Prames</span>
+                </button>
+                <button type="button" id="est-copy-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-navy-700 bg-navy-800 px-5 py-2.5 text-xs font-semibold text-slate-200 hover:bg-navy-700 transition-colors">
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  <span>Salin Ringkasan Brief</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack & Integrations -->
+    <section id="arsitektur" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 mb-2">Arsitektur Sistem // Modular &amp; Siap Berkembang</p>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy-900">Tech Stack Modern &amp; Hemat Biaya</h2>
+          </div>
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-stack-filter="all" class="stack-filter-btn rounded-lg bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white">Semua (10)</button>
+            <button type="button" data-stack-filter="core" class="stack-filter-btn rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy-900">Frontend &amp; DB</button>
+            <button type="button" data-stack-filter="auto" class="stack-filter-btn rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy-900">Automation &amp; AI</button>
+            <button type="button" data-stack-filter="data" class="stack-filter-btn rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-navy-900">Storage &amp; Scraping</button>
+          </div>
+        </div>
+
+        <div id="stack-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Supported Channels Strip -->
+        <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">Omnichannel Ready</div>
+            <div class="font-display text-lg font-bold text-navy-900">Terintegrasi Langsung ke Kanal Bisnis Anda</div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-teal-600"></i>WhatsApp</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="share-2" class="h-3.5 w-3.5 text-teal-600"></i>Facebook / IG</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="film" class="h-3.5 w-3.5 text-teal-600"></i>TikTok</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="youtube" class="h-3.5 w-3.5 text-teal-600"></i>YouTube</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="send" class="h-3.5 w-3.5 text-teal-600"></i>Telegram</span>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy-900"><i data-lucide="globe" class="h-3.5 w-3.5 text-teal-600"></i>Web Page</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study & 4-Week Execution Blueprint -->
+    <section id="studi-kasus" class="border-t border-slate-200 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+          <!-- Left Case Overview -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-3 py-1 font-mono text-xs font-semibold text-teal-300">
+              <span>STUDI KASUS // PROYEK BR/12/26/01</span>
+            </div>
+            <h2 class="font-display text-3xl font-extrabold text-navy-900">Blecet Rims: Ekosistem Otomasi &amp; Control Panel</h2>
+            <p class="text-sm leading-relaxed text-slate-600">
+              Implementasi end-to-end dalam 4 minggu yang menggabungkan pipeline produksi video otomatis (6 video/hari), auto-posting Meta Graph API, scraper iklan marketplace via Scrapling, serta Web Control Panel &amp; Warehouse Stock berbasis Next.js + Supabase.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div class="font-mono text-[11px] uppercase text-slate-500">Nilai Setup Proyek</div>
+                <div class="font-display text-xl font-extrabold text-navy-900 mt-1">Rp 5.400.000</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div class="font-mono text-[11px] uppercase text-slate-500">Retainer / Ops</div>
+                <div class="font-display text-xl font-extrabold text-teal-700 mt-1">Rp 400.000/bln</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Auto-Video 6/Hari</span>
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Social Auto-Post</span>
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Web Control Panel</span>
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Marketplace Scraper</span>
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700">Warehouse Stock</span>
+            </div>
+          </div>
+
+          <!-- Right Interactive 4-Week Roadmap -->
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display text-base font-bold text-navy-900">Jadwal Implementasi Terstruktur (4 Minggu)</h3>
+              <span class="font-mono text-xs text-teal-700 font-semibold">Tahapan Pengerjaan</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 mb-5">
+              <button type="button" data-week="1" class="week-tab-btn rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-white">Minggu 1</button>
+              <button type="button" data-week="2" class="week-tab-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:text-navy-900">Minggu 2</button>
+              <button type="button" data-week="3" class="week-tab-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:text-navy-900">Minggu 3</button>
+              <button type="button" data-week="4" class="week-tab-btn rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:text-navy-900">Minggu 4</button>
+            </div>
+
+            <div id="week-detail-box" class="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 mb-2">Pertanyaan Umum // FAQ</p>
+          <h2 class="font-display text-3xl font-extrabold text-navy-900">Hal yang Sering Ditanyakan UMKM</h2>
+          <p class="mt-2 text-sm text-slate-600">Penjelasan singkat sebelum Anda memulai implementasi sistem bersama TAKTIS.</p>
+        </div>
+
+        <div id="faq-list" class="space-y-3">
+          <div class="faq-item rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm font-bold text-navy-900 hover:bg-slate-50">
+              <span>Apakah data dan akun sistem (Supabase, Cloudflare, VPS) menjadi milik bisnis saya?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-teal-600 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Ya. Seluruh akun infrastruktur, database, dan aset konten dibuat atas nama bisnis Anda. Anda memegang akses penuh dan tidak terkunci pada satu vendor.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm font-bold text-navy-900 hover:bg-slate-50">
+              <span>Bisnis kami masih pakai Excel/Google Sheets, apakah datanya bisa dipindahkan?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-teal-600 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Bisa. Tim TAKTIS membantu merapikan struktur data SKU, stok, maupun daftar pelanggan dari file Excel/Sheets Anda agar langsung siap pakai di sistem baru.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm font-bold text-navy-900 hover:bg-slate-50">
+              <span>Apa saja yang didapat di paket mulai Rp 500rb-an?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-teal-600 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Paket awal cocok untuk Solopreneur atau UMKM yang ingin mulai bertahap—misalnya website profil cepat atau satu alur otomasi spesifik (notifikasi order/auto-post dasar) sebelum berkembang ke modul penuh.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm font-bold text-navy-900 hover:bg-slate-50">
+              <span>Bagaimana jika tim admin kami belum terbiasa dengan sistem baru?</span>
+              <i data-lucide="chevron-down" class="h-4 w-4 text-teal-600 transition-transform duration-200 shrink-0"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Setiap proyek mencakup SOP tertulis dan sesi training langsung di Minggu ke-4 sebelum Go-Live, serta opsi retainer bulanan (Rp 400.000/bln) untuk pemeliharaan dan bantuan teknis berkelanjutan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation Form Section -->
+    <section id="konsultasi" class="blueprint-grid border-t border-slate-200 py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl shadow-navy-900/5">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700 mb-2">Mulai Transformasi Operasional</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Konsultasi Gratis Kebutuhan Sistem Anda</h2>
+            <p class="mt-2 text-sm text-slate-600">Ceritakan kendala operasional bisnis Anda. Kami siapkan blueprint teknis dan estimasi transparan bersama <strong class="text-navy-900">Prames (087870851641)</strong>.</p>
+          </div>
+
+          <form id="consult-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="block text-xs font-semibold text-navy-900 mb-1.5">Nama Anda *</label>
+                <input id="f-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-navy-900 focus:border-teal-600 focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label for="f-biz" class="block text-xs font-semibold text-navy-900 mb-1.5">Nama Bisnis / UMKM *</label>
+                <input id="f-biz" type="text" required placeholder="Contoh: Kopi Nusantara / Bengkel Velg" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-navy-900 focus:border-teal-600 focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-wa" class="block text-xs font-semibold text-navy-900 mb-1.5">Nomor WhatsApp *</label>
+                <input id="f-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-navy-900 focus:border-teal-600 focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label for="f-focus" class="block text-xs font-semibold text-navy-900 mb-1.5">Fokus Utama</label>
+                <select id="f-focus" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-navy-900 focus:border-teal-600 focus:bg-white focus:outline-none">
+                  <option value="Website &amp; Backend">Website + Backend / Control Panel</option>
+                  <option value="Otomasi Konten &amp; Sosmed">Otomasi Konten &amp; Auto-Post</option>
+                  <option value="Stok &amp; Warehouse">Warehouse / Manajemen Stok</option>
+                  <option value="Chatbot AI &amp; CRM">Chatbot CS AI 24/7 &amp; CRM</option>
+                  <option value="Sales &amp; Order Pipeline">Sales &amp; Order Automation</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="f-notes" class="block text-xs font-semibold text-navy-900 mb-1.5">Kendala atau Target Sistem (Opsional)</label>
+              <textarea id="f-notes" rows="3" placeholder="Misal: Ingin rekap order WhatsApp otomatis masuk ke database dan stok gudang..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-navy-900 focus:border-teal-600 focus:bg-white focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white hover:bg-navy-800 transition-colors shadow-lg shadow-navy-900/15">
+              <i data-lucide="message-square-plus" class="h-4 w-4 text-teal-400"></i>
+              <span>Buat Brief &amp; Hubungi via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-10 border-t border-navy-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#112540"/>
+          <path d="M10 13H30" stroke="#14B8A6" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M20 13V26.5L26.5 21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="font-display text-sm font-bold text-white">TAKTIS</span>
+          <span class="mx-2 text-slate-600">•</span>
+          <span class="font-mono text-xs text-teal-400">SOLUSI OPERASIONAL BISNIS</span>
+        </div>
+      </div>
+      <div class="text-xs text-center sm:text-right">
+        IT Solution &amp; Automation Partner untuk UMKM &amp; Solopreneur • WhatsApp: <a href="https://wa.me/6287870851641" target="_blank" rel="noopener noreferrer" class="text-white hover:text-teal-400 underline">087870851641 (Prames)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Module Detail Modal -->
+  <div id="module-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-code" class="font-mono text-xs font-semibold text-teal-700">MODULE 01</span>
+          <h3 id="modal-title" class="font-display text-xl font-extrabold text-navy-900 mt-0.5">Title</h3>
+        </div>
+        <button type="button" id="close-modal-btn" aria-label="Tutup modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-navy-900">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-900 mb-2">Cakupan Fitur &amp; Integrasi</div>
+        <ul id="modal-features" class="space-y-1.5 text-sm text-slate-700"></ul>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <span id="modal-price" class="font-mono text-xs font-semibold text-teal-700">Mulai Rp 500rb-an</span>
+        <button type="button" id="modal-toggle-est-btn" class="rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-navy-800 transition-colors">
+          + Tambah ke Estimasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation Brief Ready Modal -->
+  <div id="brief-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm">
+          <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+          <span>Brief Konsultasi Siap Dikirim</span>
+        </div>
+        <button type="button" id="close-brief-btn" aria-label="Tutup" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <pre id="brief-preview" class="whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs text-slate-700 max-h-48 overflow-y-auto"></pre>
+      <div class="flex gap-2.5">
+        <a id="brief-wa-link" href="https://wa.me/6287870851641" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-500">
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+          <span>Buka WhatsApp Prames</span>
+        </a>
+        <button type="button" id="brief-copy-btn" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50">
+          Salin Teks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Grounded TAKTIS Data ---
+    const MODULES = [
+      {
+        id: 'wms',
+        code: '01',
+        name: 'Warehouse Management System',
+        short: 'Kontrol stok, mutasi gudang & SKU real-time',
+        icon: 'package-check',
+        addCost: 900000,
+        hoursSaved: 6,
+        features: [
+          'Pelacakan stok masuk, keluar, dan mutasi antar gudang secara real-time',
+          'Manajemen SKU terstruktur dengan peringatan stok minimum otomatis',
+          'Terhubung ke Supabase Postgres untuk akses multi-admin tanpa bentrok spreadsheet'
+        ]
+      },
+      {
+        id: 'pts',
+        code: '02',
+        name: 'Production Tracking System',
+        short: 'Pantau progres produksi & output per tahap',
+        icon: 'factory',
+        addCost: 850000,
+        hoursSaved: 5,
+        features: [
+          'Papan status produksi dari bahan baku hingga barang siap kirim',
+          'Pencatatan output harian tim & identifikasi bottleneck operasional',
+          'Notifikasi otomatis ke WhatsApp/Telegram saat tahap selesai'
+        ]
+      },
+      {
+        id: 'web',
+        code: '03',
+        name: 'Static / Dynamic Website + Backend',
+        short: 'Web cepat, aman & siap integrasi API',
+        icon: 'layout-grid',
+        addCost: 500000,
+        hoursSaved: 4,
+        features: [
+          'Frontend modern berbasis Next.js di Cloudflare Pages dengan loading super cepat',
+          'Backend & autentikasi aman menggunakan Supabase Postgres + Auth',
+          'Siap dihubungkan dengan webhook, payment, maupun control panel internal'
+        ]
+      },
+      {
+        id: 'sales',
+        code: '04',
+        name: 'Sales & Order Automation Pipeline',
+        short: 'Otomasi alur order, invoice & follow-up',
+        icon: 'receipt',
+        addCost: 800000,
+        hoursSaved: 7,
+        features: [
+          'Input order otomatis menjadi invoice PDF & pembaruan status pengiriman',
+          'Follow-up pelanggan terjadwal via WhatsApp agar tidak ada leads terlewat',
+          'Rekap omzet dan cashflow harian tanpa input ulang manual'
+        ]
+      },
+      {
+        id: 'content',
+        code: '05',
+        name: 'Content Production & Automation',
+        short: 'Produksi & distribusi konten multi-kanal otomatis',
+        icon: 'video',
+        addCost: 1100000,
+        hoursSaved: 10,
+        features: [
+          'Pipeline auto-video hingga 6 konten/hari via FFmpeg/Remotion & Edge-TTS',
+          'Auto-post terjadwal ke Instagram, Facebook, TikTok, dan YouTube',
+          'Orkestrasi n8n + AI caption generator (Gemini Flash / Groq API)'
+        ]
+      },
+      {
+        id: 'crm',
+        code: '06',
+        name: 'Customer Relationship Management',
+        short: 'Database pelanggan, leads & retensi terpusat',
+        icon: 'users',
+        addCost: 750000,
+        hoursSaved: 5,
+        features: [
+          'Sentralisasi data pelanggan, riwayat transaksi, dan status prospek',
+          'Segmentasi pelanggan untuk program repeat order & broadcast tertarget',
+          'Sinkronisasi langsung dengan kanal WhatsApp & form website'
+        ]
+      },
+      {
+        id: 'chatbot',
+        code: '07',
+        name: 'Chatbot for Customer Services',
+        short: 'Respon pelanggan otomatis 24/7 berbasis AI',
+        icon: 'bot',
+        addCost: 700000,
+        hoursSaved: 8,
+        features: [
+          'Asisten AI 24/7 yang menjawab FAQ produk, harga, dan cek status order',
+          'Eskalasi mulus ke admin manusia saat dibutuhkan penanganan khusus',
+          'Terintegrasi ke WhatsApp, Telegram, maupun widget Web Page'
+        ]
+      }
+    ];
+
+    const TECH_STACK = [
+      { name: 'Cloudflare Pages', sub: 'Next.js Frontend', tier: 'Free Tier', cat: 'core', icon: 'globe' },
+      { name: 'Supabase', sub: 'Postgres + Auth', tier: 'Free Tier', cat: 'core', icon: 'database' },
+      { name: 'Cloudflare R2', sub: 'Storage & CDN', tier: 'Free Tier', cat: 'data', icon: 'hard-drive' },
+      { name: 'Cloudflare Tunnel', sub: 'Secure Tunneling', tier: 'Free Tier', cat: 'auto', icon: 'shield-check' },
+      { name: 'VPS Linux Worker', sub: 'Docker Host', tier: 'Paid / API', cat: 'auto', icon: 'server' },
+      { name: 'n8n Orchestrator', sub: 'Workflow Engine', tier: 'Self-Hosted', cat: 'auto', icon: 'workflow' },
+      { name: 'FFmpeg / Remotion', sub: '+ Edge-TTS Video', tier: 'Self-Hosted', cat: 'auto', icon: 'clapperboard' },
+      { name: 'Gemini / Groq API', sub: 'AI & LLM Engine', tier: 'Paid / API', cat: 'auto', icon: 'sparkles' },
+      { name: 'Apify Store', sub: 'Cloud Scraper', tier: 'Free Tier', cat: 'data', icon: 'cloud' },
+      { name: 'Scrapling Python', sub: 'Self-Hosted Scraper', tier: 'Self-Hosted', cat: 'data', icon: 'radar' }
+    ];
+
+    const CASE_WEEKS = {
+      1: {
+        title: 'Minggu 1 — Fondasi Infrastruktur & Database',
+        badge: 'Persiapan Server',
+        tasks: [
+          'Provisioning VPS Linux Worker & Docker container untuk n8n & scraper',
+          'Setup Google Drive Service Account untuk sinkronisasi aset konten otomatis',
+          'Deploy skema database Supabase (Postgres + Auth) untuk kontrol stok & user'
+        ]
+      },
+      2: {
+        title: 'Minggu 2 — Pipeline Auto-Video & Distribusi Sosmed',
+        badge: 'Otomasi Konten',
+        tasks: [
+          'Membangun pipeline produksi Auto-Video (target 6 video/hari) berbasis FFmpeg/Remotion',
+          'Integrasi Meta Graph API untuk auto-posting terjadwal ke Instagram & Facebook',
+          'Konfigurasi AI copywriting otomatis untuk caption & hashtag relevan'
+        ]
+      },
+      3: {
+        title: 'Minggu 3 — Web Control Panel & Marketplace Scraper',
+        badge: 'Aplikasi & Data',
+        tasks: [
+          'Membangun Web Control Panel (Next.js) untuk manajemen stok gudang & monitoring',
+          'Mengembangkan Marketplace Scraper Iklan Velg via Scrapling Python',
+          'Menghubungkan notifikasi alert otomatis ke dashboard & WhatsApp admin'
+        ]
+      },
+      4: {
+        title: 'Minggu 4 — QA Stress Test, Training & Go-Live',
+        badge: 'Uji Coba & Go-Live',
+        tasks: [
+          'QA stress test end-to-end seluruh workflow n8n, scraper, dan control panel',
+          'Penyusunan SOP Operasional & pelatihan langsung untuk tim admin Blecet Rims',
+          'Go-Live produksi penuh dengan dukungan SLA Retainer bulanan'
+        ]
+      }
+    };
+
+    const TIERS = {
+      starter: { label: 'Starter / Solopreneur', baseMin: 500000, baseMax: 1200000, baseHours: 6 },
+      growth: { label: 'UMKM Bertumbuh', baseMin: 2500000, baseMax: 3500000, baseHours: 14 },
+      enterprise: { label: 'Full Custom Suite', baseMin: 5400000, baseMax: 7500000, baseHours: 24 }
+    };
+
+    // --- App State ---
+    const state = {
+      heroTab: 'overview',
+      selectedTier: 'starter',
+      selectedModules: new Set(),
+      retainer: true,
+      stackFilter: 'all',
+      activeWeek: 1,
+      modalModuleId: null
+    };
+
+    // --- Helpers ---
+    function formatIDR(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Teks berhasil disalin ke clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- Renderers ---
+    function renderHeroTab() {
+      const container = document.getElementById('hero-tab-content');
+      if (state.heroTab === 'overview') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-500">Auto-Video Output</div>
+              <div class="font-display text-xl font-extrabold text-navy-900 mt-1">6 Video / Hari</div>
+              <div class="text-[11px] text-teal-700 font-medium mt-0.5">FFmpeg + Edge-TTS</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-500">Respon CS AI</div>
+              <div class="font-display text-xl font-extrabold text-navy-900 mt-1">24 / 7 Aktif</div>
+              <div class="text-[11px] text-teal-700 font-medium mt-0.5">Gemini / Groq Engine</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-navy-900">
+              <span>Status Modul Terpasang</span>
+              <span class="font-mono text-teal-700">AKTIF 24/7</span>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-600">
+              <div class="flex items-center justify-between"><span>• Warehouse &amp; SKU Sync</span><span class="font-mono text-[11px] text-teal-700">REAL-TIME</span></div>
+              <div class="flex items-center justify-between"><span>• Meta Graph Auto-Post</span><span class="font-mono text-[11px] text-teal-700">TERJADWAL</span></div>
+              <div class="flex items-center justify-between"><span>• Marketplace Scraper</span><span class="font-mono text-[11px] text-teal-700">SCRAPLING</span></div>
+            </div>
+          </div>
+        `;
+      } else if (state.heroTab === 'pipeline') {
+        container.innerHTML = `
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-900 font-mono text-white font-bold">1</span>
+              <div><div class="font-semibold text-navy-900">Trigger Data / Order Masuk</div><div class="text-slate-500">Webhook dari Web, WhatsApp, atau Google Drive</div></div>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 font-mono text-white font-bold">2</span>
+              <div><div class="font-semibold text-navy-900">Orkestrasi n8n + AI Worker</div><div class="text-slate-500">Proses data, render video, &amp; update stok Supabase</div></div>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-900 font-mono text-white font-bold">3</span>
+              <div><div class="font-semibold text-navy-900">Distribusi &amp; Notifikasi</div><div class="text-slate-500">Publish ke Sosmed &amp; kirim laporan ke admin</div></div>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            ${['WhatsApp API', 'Instagram / FB', 'TikTok Auto', 'YouTube Shorts', 'Telegram Bot', 'Web Control Panel'].map(ch => `
+              <div class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 font-medium text-navy-900">
+                <span class="h-2 w-2 rounded-full bg-teal-500"></span>
+                <span>${ch}</span>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-[11px] text-slate-500 pt-1">Seluruh integrasi dibangun di atas infrastruktur modern (Cloudflare + Self-Hosted Docker) yang cepat dan terukur.</p>
+        `;
+      }
+    }
+
+    function renderModulesGrid() {
+      const grid = document.getElementById('modules-grid');
+      grid.innerHTML = MODULES.map(m => {
+        const selected = state.selectedModules.has(m.id);
+        return `
+          <div class="swiss-card flex flex-col justify-between rounded-2xl border ${selected ? 'border-teal-600 ring-1 ring-teal-600/30 bg-teal-50/20' : 'border-slate-200 bg-white'} p-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200/70 px-2.5 py-1 rounded-md">MODUL ${m.code}</span>
+                <i data-lucide="${m.icon}" class="h-5 w-5 text-navy-900"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-navy-900">${m.name}</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">${m.short}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+              <button type="button" data-open-modal="${m.id}" class="text-xs font-semibold text-navy-900 hover:text-teal-700 inline-flex items-center gap-1">
+                <span>Lihat Detail</span>
+                <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+              </button>
+              <button type="button" data-toggle-module="${m.id}" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${selected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-navy-900 hover:bg-navy-900 hover:text-white'}">
+                ${selected ? '✓ Terpilih' : '+ Pilih'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+      if (window._retagModules) window._retagModules();
+    }
+
+    function renderEstimator() {
+      const list = document.getElementById('estimator-module-list');
+      list.innerHTML = MODULES.map(m => {
+        const checked = state.selectedModules.has(m.id);
+        return `
+          <button type="button" data-est-toggle="${m.id}" class="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-all ${checked ? 'border-teal-600 bg-teal-50 text-navy-900 font-semibold' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+            <span class="truncate pr-2">${m.code}. ${m.name}</span>
+            <span class="shrink-0 font-mono text-[11px] ${checked ? 'text-teal-700' : 'text-slate-400'}">${checked ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Calculate totals
+      const tier = TIERS[state.selectedTier];
+      let extraCost = 0;
+      let extraHours = 0;
+      const lines = [
+        `<div class="flex items-center justify-between text-slate-300 pb-1.5 border-b border-navy-700/70"><span>Paket Dasar (${tier.label})</span><span class="font-mono text-white">${formatIDR(tier.baseMin)} – ${formatIDR(tier.baseMax)}</span></div>`
+      ];
+      MODULES.forEach(m => {
+        if (state.selectedModules.has(m.id)) {
+          extraCost += m.addCost;
+          extraHours += m.hoursSaved;
+          const mMin = Math.round(m.addCost * 0.75);
+          lines.push(`<div class="flex items-center justify-between text-teal-300"><span>+ ${m.code}. ${m.name}</span><span class="font-mono">${formatIDR(mMin)} – ${formatIDR(m.addCost)}</span></div>`);
+        }
+      });
+
+      const minPrice = tier.baseMin + (state.selectedModules.size > 0 ? Math.round(extraCost * 0.75) : 0);
+      const maxPrice = tier.baseMax + extraCost;
+      const totalHours = tier.baseHours + extraHours;
+
+      document.getElementById('est-tier-label').textContent = tier.label;
+      document.getElementById('est-setup-price').textContent = `${formatIDR(minPrice)} – ${formatIDR(maxPrice)}`;
+      document.getElementById('est-retainer-price').textContent = state.retainer ? 'Rp 400.000 / bln (Opsional)' : 'Tanpa Retainer (Mandiri)';
+      document.getElementById('est-hours-saved').textContent = `~${totalHours} jam / minggu`;
+      document.getElementById('est-count').textContent = state.selectedModules.size;
+      document.getElementById('est-bundle-note').classList.toggle('hidden', state.selectedModules.size === 0);
+      document.getElementById('est-selected-tags').innerHTML = lines.join('');
+
+      const navBadge = document.getElementById('nav-est-badge');
+      if (state.selectedModules.size > 0) {
+        navBadge.textContent = state.selectedModules.size;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+    }
+
+    function renderStack() {
+      const grid = document.getElementById('stack-grid');
+      const items = state.stackFilter === 'all' ? TECH_STACK : TECH_STACK.filter(s => s.cat === state.stackFilter);
+      grid.innerHTML = items.map(s => `
+        <div class="rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <i data-lucide="${s.icon}" class="h-4 w-4 text-teal-600"></i>
+            <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">${s.tier}</span>
+          </div>
+          <div>
+            <div class="font-display text-sm font-bold text-navy-900">${s.name}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${s.sub}</div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+      if (window._retagStack) window._retagStack();
+    }
+
+    function renderWeekDetail() {
+      const w = CASE_WEEKS[state.activeWeek];
+      document.getElementById('week-detail-box').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="font-display text-base font-bold text-navy-900">${w.title}</h4>
+          <span class="rounded-md bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-700">${w.badge}</span>
+        </div>
+        <ul class="space-y-2 pt-1">
+          ${w.tasks.map(t => `
+            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+              <i data-lucide="check-circle-2" class="h-4 w-4 text-teal-600 shrink-0 mt-0.5"></i>
+              <span>${t}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+      lucide.createIcons();
+    }
+
+    function buildEstimatorSummary() {
+      const tier = TIERS[state.selectedTier];
+      const names = MODULES.filter(m => state.selectedModules.has(m.id)).map(m => `- ${m.code}. ${m.name}`);
+      return [
+        `Halo Prames (TAKTIS), saya tertarik membangun sistem operasional bisnis:`,
+        `• Skala: ${tier.label}`,
+        `• Estimasi Setup: ${document.getElementById('est-setup-price').textContent}`,
+        `• Retainer Bulanan: ${state.retainer ? 'Ya (Rp 400.000/bln)' : 'Tidak'}`,
+        names.length ? `• Modul dipilih:\n${names.join('\n')}` : `• Modul: Konsultasi paket dasar`,
+        `\nMohon info jadwal diskusi lebih lanjut.`
+      ].join('\n');
+    }
+
+    function openModuleModal(id) {
+      const m = MODULES.find(x => x.id === id);
+      if (!m) return;
+      state.modalModuleId = id;
+      document.getElementById('modal-code').textContent = `MODUL ${m.code} // TAKTIS SUITE`;
+      document.getElementById('modal-title').textContent = m.name;
+      document.getElementById('modal-desc').textContent = m.short;
+      document.getElementById('modal-features').innerHTML = m.features.map(f => `<li class="flex items-start gap-2"><span class="text-teal-600 font-bold">•</span><span>${f}</span></li>`).join('');
+      const btn = document.getElementById('modal-toggle-est-btn');
+      btn.textContent = state.selectedModules.has(id) ? '✓ Hapus dari Estimasi' : '+ Tambah ke Estimasi';
+      const modal = document.getElementById('module-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModuleModal() {
+      const modal = document.getElementById('module-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeroTab();
+      renderModulesGrid();
+      renderEstimator();
+      renderStack();
+      renderWeekDetail();
+      lucide.createIcons();
+
+      // Mobile menu
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      // Hero tabs
+      document.querySelectorAll('.hero-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.heroTab = btn.dataset.heroTab;
+          document.querySelectorAll('.hero-tab-btn').forEach(b => {
+            b.classList.remove('border-teal-600', 'bg-white', 'text-navy-900');
+            b.classList.add('border-transparent', 'text-slate-500');
+          });
+          btn.classList.add('border-teal-600', 'bg-white', 'text-navy-900');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+          renderHeroTab();
+        });
+      });
+
+      // Delegated clicks for modules & estimator
+      document.addEventListener('click', (e) => {
+        const modalBtn = e.target.closest('[data-open-modal]');
+        if (modalBtn) {
+          openModuleModal(modalBtn.dataset.openModal);
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-toggle-module], [data-est-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleModule || toggleBtn.dataset.estToggle;
+          if (state.selectedModules.has(id)) state.selectedModules.delete(id);
+          else state.selectedModules.add(id);
+          renderModulesGrid();
+          renderEstimator();
+        }
+      });
+
+      // Modal controls
+      document.getElementById('close-modal-btn').addEventListener('click', closeModuleModal);
+      document.getElementById('module-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'module-modal') closeModuleModal();
+      });
+      document.getElementById('modal-toggle-est-btn').addEventListener('click', () => {
+        if (!state.modalModuleId) return;
+        if (state.selectedModules.has(state.modalModuleId)) state.selectedModules.delete(state.modalModuleId);
+        else state.selectedModules.add(state.modalModuleId);
+        renderModulesGrid();
+        renderEstimator();
+        closeModuleModal();
+        showToast('Pilihan modul pada estimator diperbarui.');
+      });
+
+      // Tier buttons
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTier = btn.dataset.tier;
+          document.querySelectorAll('.tier-btn').forEach(b => {
+            b.classList.remove('border-2', 'border-teal-600', 'shadow-sm');
+            b.classList.add('border', 'border-slate-200');
+          });
+          btn.classList.remove('border', 'border-slate-200');
+          btn.classList.add('border-2', 'border-teal-600', 'shadow-sm');
+          renderEstimator();
+        });
+      });
+
+      // Clear & Retainer
+      document.getElementById('clear-modules-btn').addEventListener('click', () => {
+        state.selectedModules.clear();
+        renderModulesGrid();
+        renderEstimator();
+        showToast('Pilihan modul direset.');
+      });
+      document.getElementById('retainer-toggle').addEventListener('change', (e) => {
+        state.retainer = e.target.checked;
+        renderEstimator();
+      });
+
+      // Estimator Actions
+      document.getElementById('est-whatsapp-btn').addEventListener('click', () => {
+        const msg = encodeURIComponent(buildEstimatorSummary());
+        window.open(`https://wa.me/6287870851641?text=${msg}`, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('est-copy-btn').addEventListener('click', () => {
+        copyText(buildEstimatorSummary());
+      });
+
+      // Stack filter
+      document.querySelectorAll('.stack-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stackFilter = btn.dataset.stackFilter;
+          document.querySelectorAll('.stack-filter-btn').forEach(b => {
+            b.classList.remove('bg-navy-900', 'text-white');
+            b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+          });
+          btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+          btn.classList.add('bg-navy-900', 'text-white');
+          renderStack();
+        });
+      });
+
+      // Week tabs
+      document.querySelectorAll('.week-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeWeek = Number(btn.dataset.week);
+          document.querySelectorAll('.week-tab-btn').forEach(b => {
+            b.classList.remove('bg-navy-900', 'text-white');
+            b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+          });
+          btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+          btn.classList.add('bg-navy-900', 'text-white');
+          renderWeekDetail();
+        });
+      });
+
+      // Consultation Form
+      document.getElementById('consult-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('f-name').value.trim();
+        const biz = document.getElementById('f-biz').value.trim();
+        const wa = document.getElementById('f-wa').value.trim();
+        const focus = document.getElementById('f-focus').value;
+        const notes = document.getElementById('f-notes').value.trim();
+
+        const brief = [
+          `Halo Prames (TAKTIS), saya ingin konsultasi gratis:`,
+          `• Nama: ${name}`,
+          `• Bisnis/UMKM: ${biz}`,
+          `• WhatsApp: ${wa}`,
+          `• Fokus Utama: ${focus}`,
+          notes ? `• Catatan: ${notes}` : ''
+        ].filter(Boolean).join('\n');
+
+        document.getElementById('brief-preview').textContent = brief;
+        document.getElementById('brief-wa-link').href = `https://wa.me/6287870851641?text=${encodeURIComponent(brief)}`;
+        const modal = document.getElementById('brief-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('close-brief-btn').addEventListener('click', () => {
+        const modal = document.getElementById('brief-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('brief-copy-btn').addEventListener('click', () => {
+        copyText(document.getElementById('brief-preview').textContent);
+      });
+
+      // --- Scroll Snap & Distinct Per-Section In/Out Choreography ---
+      const assignAnim = (el, cls, delayMs = 0) => {
+        if (!el) return;
+        el.classList.add('anim-el', cls);
+        if (delayMs) el.style.setProperty('--stagger', `${delayMs}ms`);
+      };
+
+      const heroSec = document.querySelector('main > section:first-child');
+      if (heroSec) {
+        heroSec.classList.add('snap-section', 'anim-hero', 'in-view');
+        assignAnim(heroSec.querySelector('[class*="lg:col-span-7"]'), 'anim-left', 0);
+        assignAnim(heroSec.querySelector('[class*="lg:col-span-5"]'), 'anim-right', 120);
+      }
+
+      const upgradeSec = document.getElementById('upgrade');
+      if (upgradeSec) {
+        upgradeSec.classList.add('snap-section', 'anim-upgrade');
+        assignAnim(upgradeSec.querySelector('.mb-10'), 'anim-head', 0);
+        upgradeSec.querySelectorAll('.grid > div').forEach((card, i) => assignAnim(card, 'anim-card', 80 + i * 90));
+      }
+
+      const solusiSec = document.getElementById('solusi');
+      if (solusiSec) {
+        solusiSec.classList.add('snap-section', 'anim-solusi');
+        assignAnim(solusiSec.querySelector('.mb-10'), 'anim-head', 0);
+        const tagSolusiCards = () => {
+          solusiSec.querySelectorAll('#modules-grid > div').forEach((card, i) => assignAnim(card, 'anim-card', i * 55));
+        };
+        tagSolusiCards();
+        const origRenderModules = renderModulesGrid;
+        window._retagModules = tagSolusiCards;
+      }
+
+      const estSec = document.getElementById('estimator');
+      if (estSec) {
+        estSec.classList.add('snap-section', 'anim-estimator');
+        assignAnim(estSec.querySelector('.mb-10'), 'anim-head', 0);
+        assignAnim(estSec.querySelector('[class*="lg:col-span-7"]'), 'anim-left', 90);
+        assignAnim(estSec.querySelector('[class*="lg:col-span-5"]'), 'anim-right', 150);
+      }
+
+      const arsSec = document.getElementById('arsitektur');
+      if (arsSec) {
+        arsSec.classList.add('snap-section', 'anim-arsitektur');
+        assignAnim(arsSec.querySelector('.mb-8'), 'anim-head', 0);
+        const tagStackCards = () => {
+          arsSec.querySelectorAll('#stack-grid > div').forEach((card, i) => assignAnim(card, 'anim-card', i * 40));
+        };
+        tagStackCards();
+        window._retagStack = tagStackCards;
+        assignAnim(arsSec.querySelector('.mt-10'), 'anim-strip', 220);
+      }
+
+      const kasusSec = document.getElementById('studi-kasus');
+      if (kasusSec) {
+        kasusSec.classList.add('snap-section', 'anim-kasus');
+        assignAnim(kasusSec.querySelector('[class*="lg:col-span-5"]'), 'anim-left', 0);
+        assignAnim(kasusSec.querySelector('[class*="lg:col-span-7"]'), 'anim-right', 110);
+      }
+
+      const faqSec = document.getElementById('faq');
+      if (faqSec) {
+        faqSec.classList.add('snap-section', 'anim-faq');
+        assignAnim(faqSec.querySelector('.mb-10'), 'anim-head', 0);
+        faqSec.querySelectorAll('.faq-item').forEach((item, i) => assignAnim(item, 'anim-card', 60 + i * 70));
+      }
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const ans = item.querySelector('.faq-answer');
+          const icon = btn.querySelector('svg, i');
+          const isOpen = !ans.classList.contains('hidden');
+          ans.classList.toggle('hidden', isOpen);
+          if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+
+      const konsulSec = document.getElementById('konsultasi');
+      if (konsulSec) {
+        konsulSec.classList.add('snap-section', 'anim-konsultasi');
+        assignAnim(konsulSec.querySelector('.rounded-2xl'), 'anim-focus', 40);
+      }
+
+      const footerEl = document.querySelector('footer');
+      if (footerEl) {
+        footerEl.classList.add('snap-section', 'anim-footer');
+        assignAnim(footerEl.firstElementChild, 'anim-foot', 0);
+      }
+
+      const snapTargets = Array.from(document.querySelectorAll('.snap-section'));
+      const dotLinks = document.querySelectorAll('#section-dots .section-dot');
+      const setActiveDot = (id) => {
+        dotLinks.forEach(dot => {
+          const active = dot.dataset.dotTarget === id;
+          dot.classList.toggle('bg-teal-600', active);
+          dot.classList.toggle('scale-125', active);
+          dot.classList.toggle('h-2.5', active);
+          dot.classList.toggle('w-2.5', active);
+          dot.classList.toggle('bg-slate-300', !active);
+          dot.classList.toggle('h-2', !active);
+          dot.classList.toggle('w-2', !active);
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              const secId = entry.target.id || (entry.target === heroSec ? 'top' : '');
+              if (secId) setActiveDot(secId);
+            } else {
+              entry.target.classList.remove('in-view');
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '-4% 0px -4% 0px' });
+        snapTargets.forEach(sec => observer.observe(sec));
+      } else {
+        snapTargets.forEach(sec => sec.classList.add('in-view'));
+      }
+    });
+  </script>
+</body>
+</html>
