@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="193.0 3.0 254.0 254.0" width="254" height="254"><defs><radialGradient id="abt_teal_glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#E6F3F4" stop-opacity="0.95" />
+    <stop offset="55%" stop-color="#5EEAD4" stop-opacity="0.22" />
+    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.0" />
+  </radialGradient>
+  <linearGradient id="abt_glass_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
+    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14" />
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+  </linearGradient>
+  <linearGradient id="abt_teal_top" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+    <stop offset="28%" stop-color="#5EEAD4" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.72" />
+  </linearGradient>
+  <linearGradient id="abt_teal_left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.88" />
+    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.70" />
+  </linearGradient>
+  <linearGradient id="abt_teal_right" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0D9488" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0.80" />
+  </linearGradient>
+  <radialGradient id="abt_teal_shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#0F766E" stop-opacity="0.20" />
+    <stop offset="65%" stop-color="#0F766E" stop-opacity="0.07" />
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0.0" />
+  </radialGradient>
+  <linearGradient id="abt_navy_top" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+    <stop offset="28%" stop-color="#1E4E79" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#1E4E79" stop-opacity="0.72" />
+  </linearGradient>
+  <linearGradient id="abt_navy_left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#133C61" stop-opacity="0.88" />
+    <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.70" />
+  </linearGradient>
+  <linearGradient id="abt_navy_right" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#092136" stop-opacity="0.80" />
+  </linearGradient>
+  </defs><circle cx="320" cy="130" r="115" fill="url(#abt_teal_glow)" />
+  <ellipse cx="320" cy="192" rx="74" ry="30" fill="url(#abt_teal_shadow)" />
+<g>
+  <polygon points="229.93,144.0 320.0,196.0 320.0,208.0 229.93,156.0" fill="url(#abt_teal_left)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,196.0 410.07,144.0 410.07,156.0 320.0,208.0" fill="url(#abt_teal_right)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,92.0 410.07,144.0 320.0,196.0 229.93,144.0" fill="url(#abt_teal_top)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="240.74,151.2 271.36,168.88 249.75,166.48 234.44,155.6" fill="url(#abt_glass_sheen)" />
+  <polyline points="229.93,144.0 320.0,196.0 410.07,144.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g>
+  <path d="M 320.0 110.0 L 378.89 144.0 M 320.0 110.0 L 261.11 144.0 M 320.0 110.0 L 320.0 88.0" stroke="#092136" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="261.11,122.0 320.0,156.0 320.0,178.0 261.11,144.0" fill="url(#abt_navy_left)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,156.0 378.89,122.0 378.89,144.0 320.0,178.0" fill="url(#abt_navy_right)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,88.0 378.89,122.0 320.0,156.0 261.11,122.0" fill="url(#abt_navy_top)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="268.18,127.84 288.2,139.4 274.07,149.72 264.05,140.2" fill="url(#abt_glass_sheen)" />
+  <polyline points="261.11,122.0 320.0,156.0 378.89,122.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g>
+  <path d="M 320.0 102.0 L 354.64 122.0 M 320.0 102.0 L 285.36 122.0 M 320.0 102.0 L 320.0 84.0" stroke="#0F766E" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="285.36,104.0 320.0,124.0 320.0,142.0 285.36,122.0" fill="url(#abt_teal_left)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,124.0 354.64,104.0 354.64,122.0 320.0,142.0" fill="url(#abt_teal_right)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="320.0,84.0 354.64,104.0 320.0,124.0 285.36,104.0" fill="url(#abt_teal_top)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="289.52,107.84 301.29,114.64 292.98,124.96 287.09,118.5" fill="url(#abt_glass_sheen)" />
+  <polyline points="285.36,104.0 320.0,124.0 354.64,104.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+  </svg>

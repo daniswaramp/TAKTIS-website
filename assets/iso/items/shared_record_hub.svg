@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="140.0 245.0 280.0 280.0" width="280" height="280"><defs><radialGradient id="hiw_teal_glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#E6F3F4" stop-opacity="0.95" />
+    <stop offset="55%" stop-color="#5EEAD4" stop-opacity="0.22" />
+    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.0" />
+  </radialGradient>
+  <linearGradient id="hiw_teal_top" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+    <stop offset="28%" stop-color="#5EEAD4" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.72" />
+  </linearGradient>
+  <linearGradient id="hiw_teal_left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.88" />
+    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.70" />
+  </linearGradient>
+  <linearGradient id="hiw_teal_right" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0D9488" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0.80" />
+  </linearGradient>
+  <linearGradient id="hiw_teal_back" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.22" />
+    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.16" />
+  </linearGradient>
+  <radialGradient id="hiw_teal_shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#0F766E" stop-opacity="0.20" />
+    <stop offset="65%" stop-color="#0F766E" stop-opacity="0.07" />
+    <stop offset="100%" stop-color="#0F766E" stop-opacity="0.0" />
+  </radialGradient>
+</defs><circle cx="280" cy="385" r="128" fill="url(#hiw_teal_glow)" />
+  <ellipse cx="280" cy="432" rx="76" ry="34" fill="url(#hiw_teal_shadow)" />
+<g>
+  <ellipse cx="280.0" cy="412.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5" />
+  <path d="M 238.36 396.0 L 238.36 412.0 A 41.64 24.04 0 0 0 321.64 412.0 L 321.64 396.0 A 41.64 24.04 0 0 1 238.36 396.0 Z" fill="url(#hiw_teal_left)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M 280.0 420.04 L 280.0 436.04 A 41.64 24.04 0 0 0 321.64 412.0 L 321.64 396.0 A 41.64 24.04 0 0 1 280.0 420.04 Z" fill="url(#hiw_teal_right)" opacity="0.65" />
+  <ellipse cx="280.0" cy="396.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_top)" stroke="#0F766E" stroke-width="1.5" />
+  <path d="M 240.36 397.0 A 39.64 23.04 0 0 0 319.64 397.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round" />
+</g>
+<g>
+  <ellipse cx="280.0" cy="392.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5" />
+  <path d="M 238.36 376.0 L 238.36 392.0 A 41.64 24.04 0 0 0 321.64 392.0 L 321.64 376.0 A 41.64 24.04 0 0 1 238.36 376.0 Z" fill="url(#hiw_teal_left)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M 280.0 400.04 L 280.0 416.04 A 41.64 24.04 0 0 0 321.64 392.0 L 321.64 376.0 A 41.64 24.04 0 0 1 280.0 400.04 Z" fill="url(#hiw_teal_right)" opacity="0.65" />
+  <ellipse cx="280.0" cy="376.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_top)" stroke="#0F766E" stroke-width="1.5" />
+  <path d="M 240.36 377.0 A 39.64 23.04 0 0 0 319.64 377.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round" />
+</g>
+<g>
+  <ellipse cx="280.0" cy="372.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5" />
+  <path d="M 238.36 356.0 L 238.36 372.0 A 41.64 24.04 0 0 0 321.64 372.0 L 321.64 356.0 A 41.64 24.04 0 0 1 238.36 356.0 Z" fill="url(#hiw_teal_left)" stroke="#0F766E" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M 280.0 380.04 L 280.0 396.04 A 41.64 24.04 0 0 0 321.64 372.0 L 321.64 356.0 A 41.64 24.04 0 0 1 280.0 380.04 Z" fill="url(#hiw_teal_right)" opacity="0.65" />
+  <ellipse cx="280.0" cy="356.0" rx="41.64" ry="24.04" fill="url(#hiw_teal_top)" stroke="#0F766E" stroke-width="1.5" />
+  <path d="M 240.36 357.0 A 39.64 23.04 0 0 0 319.64 357.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round" />
+</g>
+</svg>

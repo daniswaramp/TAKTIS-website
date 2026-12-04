@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="37.0 133.0 156.0 145.0" width="156" height="145"><defs><linearGradient id="app_sky_top" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+    <stop offset="28%" stop-color="#7DD3FC" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.72" />
+  </linearGradient>
+  <linearGradient id="app_sky_left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.88" />
+    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.70" />
+  </linearGradient>
+  <linearGradient id="app_sky_right" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0284C7" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.80" />
+  </linearGradient>
+  <linearGradient id="app_sky_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54" />
+    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14" />
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+  </linearGradient>
+  <radialGradient id="app_sky_shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#0369A1" stop-opacity="0.20" />
+    <stop offset="65%" stop-color="#0369A1" stop-opacity="0.07" />
+    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.0" />
+  </radialGradient>
+  </defs><ellipse cx="115" cy="242" rx="64" ry="22" fill="url(#app_sky_shadow)" />
+<g opacity="1.0">
+  <polygon points="52.65,204.0 121.93,244.0 121.93,254.0 52.65,214.0" fill="url(#app_sky_left)" stroke="#0369A1" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="121.93,244.0 177.35,212.0 177.35,222.0 121.93,254.0" fill="url(#app_sky_right)" stroke="#0369A1" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="108.07,172.0 177.35,212.0 121.93,244.0 52.65,204.0" fill="url(#app_sky_top)" stroke="#0369A1" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="60.96,209.6 84.52,223.2 67.89,222.0 56.11,213.5" fill="url(#app_sky_sheen)" />
+  <polyline points="52.65,204.0 121.93,244.0 177.35,212.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="1.0">
+  <path d="M 99.41 193.0 L 140.98 217.0 M 99.41 193.0 L 89.02 199.0 M 99.41 193.0 L 99.41 147.0" stroke="#0369A1" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="89.02,153.0 130.59,177.0 130.59,223.0 89.02,199.0" fill="url(#app_sky_left)" stroke="#0369A1" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="130.59,177.0 140.98,171.0 140.98,217.0 130.59,223.0" fill="url(#app_sky_right)" stroke="#0369A1" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="99.41,147.0 140.98,171.0 130.59,177.0 89.02,153.0" fill="url(#app_sky_top)" stroke="#0369A1" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="94.01,159.56 108.14,167.72 98.16,200.6 91.1,188.7" fill="url(#app_sky_sheen)" />
+  <polyline points="89.02,153.0 130.59,177.0 140.98,171.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+  <line x1="96.47" y1="169.7" x2="122.45" y2="184.7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="96.47" y1="179.7" x2="122.45" y2="194.7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="96.47" y1="189.7" x2="122.45" y2="204.7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="128.86" cy="176.0" r="6.5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5" />
+  <circle cx="128.86" cy="176.0" r="2.5" fill="#0284C7" />
+</svg>

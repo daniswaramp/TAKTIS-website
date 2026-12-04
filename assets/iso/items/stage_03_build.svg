@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="417.0 81.0 156.0 141.0" width="156" height="141"><defs><linearGradient id="app_amber_top" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+    <stop offset="28%" stop-color="#FCD34D" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#FCD34D" stop-opacity="0.72" />
+  </linearGradient>
+  <linearGradient id="app_amber_left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.88" />
+    <stop offset="100%" stop-color="#D97706" stop-opacity="0.70" />
+  </linearGradient>
+  <linearGradient id="app_amber_right" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#D97706" stop-opacity="0.90" />
+    <stop offset="100%" stop-color="#B45309" stop-opacity="0.80" />
+  </linearGradient>
+  <linearGradient id="app_amber_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54" />
+    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14" />
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+  </linearGradient>
+  <radialGradient id="app_amber_shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#B45309" stop-opacity="0.20" />
+    <stop offset="65%" stop-color="#B45309" stop-opacity="0.07" />
+    <stop offset="100%" stop-color="#B45309" stop-opacity="0.0" />
+  </radialGradient>
+  </defs><ellipse cx="495" cy="186" rx="64" ry="22" fill="url(#app_amber_shadow)" />
+<g opacity="1.0">
+  <polygon points="432.65,148.0 501.93,188.0 501.93,198.0 432.65,158.0" fill="url(#app_amber_left)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="501.93,188.0 557.35,156.0 557.35,166.0 501.93,198.0" fill="url(#app_amber_right)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="488.07,116.0 557.35,156.0 501.93,188.0 432.65,148.0" fill="url(#app_amber_top)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="440.96,153.6 464.52,167.2 447.89,166.0 436.11,157.5" fill="url(#app_amber_sheen)" />
+  <polyline points="432.65,148.0 501.93,188.0 557.35,156.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="1.0">
+  <path d="M 489.8 129.0 L 510.59 141.0 M 489.8 129.0 L 469.02 141.0 M 489.8 129.0 L 489.8 105.0" stroke="#B45309" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="469.02,117.0 489.8,129.0 489.8,153.0 469.02,141.0" fill="url(#app_amber_left)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="489.8,129.0 510.59,117.0 510.59,141.0 489.8,153.0" fill="url(#app_amber_right)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="489.8,105.0 510.59,117.0 489.8,129.0 469.02,117.0" fill="url(#app_amber_top)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="471.51,120.36 478.58,124.44 473.59,141.72 470.06,135.6" fill="url(#app_amber_sheen)" />
+  <polyline points="469.02,117.0 489.8,129.0 510.59,117.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="1.0">
+  <path d="M 514.05 143.0 L 534.84 155.0 M 514.05 143.0 L 493.27 155.0 M 514.05 143.0 L 514.05 119.0" stroke="#B45309" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="493.27,131.0 514.05,143.0 514.05,167.0 493.27,155.0" fill="url(#app_amber_left)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="514.05,143.0 534.84,131.0 534.84,155.0 514.05,167.0" fill="url(#app_amber_right)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="514.05,119.0 534.84,131.0 514.05,143.0 493.27,131.0" fill="url(#app_amber_top)" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" />
+  <polygon points="495.76,134.36 502.83,138.44 497.84,155.72 494.31,149.6" fill="url(#app_amber_sheen)" />
+  <polyline points="493.27,131.0 514.05,143.0 534.84,131.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="1.0">
+  <path d="M 486.34 119.0 L 507.12 131.0 M 486.34 119.0 L 465.56 131.0 M 486.34 119.0 L 486.34 95.0" stroke="#B45309" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5" />
+  <polygon points="465.56,107.0 486.34,119.0 486.34,143.0 465.56,131.0" fill="url(#app_amber_left)" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="486.34,119.0 507.12,107.0 507.12,131.0 486.34,143.0" fill="url(#app_amber_right)" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="486.34,95.0 507.12,107.0 486.34,119.0 465.56,107.0" fill="url(#app_amber_top)" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="468.05,110.36 475.12,114.44 470.13,131.72 466.59,125.6" fill="url(#app_amber_sheen)" />
+  <polyline points="465.56,107.0 486.34,119.0 507.12,107.0" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</svg>
