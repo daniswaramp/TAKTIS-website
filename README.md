@@ -1,13 +1,33 @@
-# TAKTIS — Solusi Operasional Bisnis
+# TAKTIS website
 
-Official website project for **TAKTIS** (*IT Solution & Automation Partner untuk UMKM & Solopreneur*).
+Halaman Bahasa Indonesia untuk TAKTIS, mitra IT dan otomasi untuk UMKM dan solopreneur. React + Vite + TypeScript, di-render menjadi HTML statis saat build, dihosting di Cloudflare Pages.
 
-## Files
-- `index.html` — Responsive Swiss Operational Blueprint website featuring interactive 7-module catalog, scope & budget estimator with WhatsApp brief export, 4-week Blecet Rims case study roadmap, and UMKM FAQ.
-- `Design.md` — Design system tokens, typography, isometric SVG ornaments, desktop-priority scroll-snap, and motion specifications.
+## Menjalankan
 
-## Deployment
-This project is static-ready and can be deployed directly to **Cloudflare Pages** or **GitHub Pages** with zero build step, or expanded into a Next.js App Router codebase following `Design.md`.
+```powershell
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit test dan tes skrip
+npm run build      # build + sitemap/robots + pemeriksaan hasil build
+```
 
-## Contact
-- WhatsApp: `087870851641` (Prames)
+## Mengubah isi
+
+- **Teks, harga, FAQ, studi kasus, Tentang saya:** `src/content.ts`.
+- **Nomor WhatsApp, URL situs, tautan jadwal Google Calendar dan Google Form:** `src/site.config.ts`. `bookingUrl` dan `formUrl` bernilai `null` sampai diisi; tombolnya baru muncul setelah URL `https://` diisi. Nama dan foto di Tentang saya diisi lewat `about.name` dan `about.photo` di `src/content.ts`.
+- **Analitik (opsional):** set `VITE_GA_ID` (ID GA4) saat build. Analitik hanya jalan setelah pengunjung menekan Setuju.
+
+## Deploy ke Cloudflare Pages
+
+```powershell
+npx wrangler login
+npx wrangler pages project create taktis --production-branch main
+npm run build
+npx wrangler pages deploy dist --project-name taktis --branch feat-react-site
+```
+
+Tidak ada rahasia atau database di versi ini.
+
+## Pemeriksaan kerahasiaan
+
+`npm run check:confidential` memindai folder yang dipublikasikan. Istilah tambahan yang tidak boleh muncul ditaruh di `.confidential-terms` (satu per baris, tidak di-commit).
