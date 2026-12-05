@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
   <defs>
-    <pattern id="bp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0C2C49" stroke-opacity="0.045" stroke-width="1"/>
-    </pattern>
     <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.14"/>
       <stop offset="60%" stop-color="#14B8A6" stop-opacity="0.04"/>
@@ -21,9 +18,6 @@
   </defs>
   <g id="bg-base">
     <rect width="1600" height="900" fill="#F8FAFC"/>
-  </g>
-  <g id="blueprint-grid">
-    <rect width="1600" height="900" fill="url(#bp-grid)"/>
   </g>
   <g id="ambient-glows">
     <ellipse cx="340" cy="240" rx="440" ry="300" fill="url(#glow-teal)"/>
