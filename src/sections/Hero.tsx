@@ -1,3 +1,5 @@
+import { BrandIcon } from '../components/BrandIcon';
+import { ToolsStrip } from '../components/ToolsStrip';
 import { useContent } from '../i18n';
 import { track, type EventName } from '../lib/analytics';
 import { assets } from '../lib/assets';
@@ -29,12 +31,15 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track(event[o.id], { where: 'hero' })}
-              className={`rounded-g2-sm px-5 py-3 font-sans text-sm font-bold ${i === 0 ? 'bg-logo-teal text-white' : 'border border-border bg-white text-deep-navy'}`}
+              className={`inline-flex items-center gap-2 rounded-g2-sm px-5 py-3 font-sans text-sm font-bold ${i === 0 ? 'bg-logo-teal text-white' : 'border border-border bg-white text-deep-navy'}`}
             >
+              {o.id === 'whatsapp' && <BrandIcon id="whatsapp" className="h-4 w-4" />}
               {label(o)}
             </a>
           ))}
         </div>
+        <p className="mt-3 font-sans text-sm text-body">{hero.note}</p>
+        <ToolsStrip />
       </div>
       <img src={assets.heroHome} alt={c.ui.heroAlt} className="w-full" />
     </section>

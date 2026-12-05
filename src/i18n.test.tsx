@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { content } from './content';
 import { contentEn } from './content.en';
@@ -26,7 +27,9 @@ describe('English content', () => {
   });
   it('shows the agreed prices in English form', () => {
     expect(contentEn.plans.map((p) => p.priceRange)).toEqual(['IDR 500K–1.2M', 'IDR 2.5M–3.5M', 'IDR 5.4M–7.5M']);
-    expect(contentEn.retainer.price).toBe('IDR 400K/month');
+  });
+  it('no longer advertises the monthly retainer price anywhere', () => {
+    expect(JSON.stringify(contentEn)).not.toMatch(/400K|retainer/i);
   });
   it('contains no confidential terms', () => {
     expect(leaks(JSON.stringify(contentEn))).toEqual([]);
@@ -40,10 +43,12 @@ describe('English content', () => {
 describe('language switcher', () => {
   const setup = () =>
     render(
-      <LangProvider>
-        <Header />
-        <Hero />
-      </LangProvider>,
+      <MemoryRouter>
+        <LangProvider>
+          <Header />
+          <Hero />
+        </LangProvider>
+      </MemoryRouter>,
     );
 
   it('starts in Indonesian', () => {
@@ -58,7 +63,7 @@ describe('language switcher', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(contentEn.hero.title);
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('taktis-lang')).toBe('en');
-    expect(screen.getByRole('link', { name: contentEn.ui.nav[0] })).toHaveAttribute('href', '#layanan');
+    expect(screen.getByRole('link', { name: contentEn.ui.nav[1] })).toHaveAttribute('href', '/layanan');
     fireEvent.click(screen.getByRole('button', { name: 'Bahasa Indonesia' }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.hero.title);
     expect(document.documentElement.lang).toBe('id');

@@ -1,17 +1,24 @@
+import { Link } from 'react-router-dom';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
 
 export function Plans() {
   const c = useContent();
-  const { plans, retainer } = c;
+  const { plans } = c;
   return (
-    <section id="paket" className="bg-slate-tint py-16">
+    <section id="paket" className="py-16">
       <div className="mx-auto max-w-6xl px-4">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{c.sections.plans.eyebrow}</p>
-        <h2 className="mt-2 text-3xl">{c.sections.plans.title}</h2>
+        <h1 className="mt-2 text-3xl">{c.sections.plans.title}</h1>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {plans.map((p) => (
-            <article key={p.id} className="flex flex-col rounded-g2-md border border-border bg-white p-6">
+          {plans.map((p) => {
+            const featured = p.id === 'bertumbuh';
+            return (
+            <article
+              key={p.id}
+              data-featured={featured ? 'true' : undefined}
+              className={`flex flex-col rounded-g2-md bg-white p-6 ${featured ? 'border-2 border-logo-teal shadow-lg' : 'border border-border'}`}
+            >
               <h3 className="text-xl">{p.name}</h3>
               <p className="mt-2 font-display text-2xl font-extrabold text-logo-teal">{p.priceRange}</p>
               <p className="mt-2 font-sans text-sm text-body">{p.forWho}</p>
@@ -20,19 +27,17 @@ export function Plans() {
                   <li key={i}>{i}</li>
                 ))}
               </ul>
-              <a
-                href="#kontak"
+              <Link
+                to="/kontak"
                 onClick={() => track('plan_viewed', { plan: p.id })}
-                className="mt-6 rounded-g2-sm border border-border px-4 py-2 text-center font-sans text-sm font-semibold text-deep-navy"
+                className={`mt-6 rounded-g2-sm px-4 py-2 text-center font-sans text-sm font-semibold ${featured ? 'bg-logo-teal text-white' : 'border border-border text-deep-navy'}`}
               >
                 {c.ui.askPlan} {p.name}
-              </a>
+              </Link>
             </article>
-          ))}
+            );
+          })}
         </div>
-        <p className="mt-6 font-sans text-sm text-body">
-          <strong className="text-deep-navy">{retainer.name}</strong>: <span className="font-mono font-semibold">{retainer.price}</span>. {retainer.note}
-        </p>
       </div>
     </section>
   );

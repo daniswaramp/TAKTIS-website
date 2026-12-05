@@ -41,7 +41,10 @@ describe('content', () => {
       'Rp 2,5jt–3,5jt',
       'Rp 5,4jt–7,5jt',
     ]);
-    expect(content.retainer.price).toBe('Rp 400rb/bln');
+  });
+
+  it('no longer advertises the monthly retainer price anywhere', () => {
+    expect(JSON.stringify(content)).not.toMatch(/400\s?rb|retainer/i);
   });
 
   it('has at least 6 FAQ entries', () => {

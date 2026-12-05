@@ -17,7 +17,7 @@ export function CaseStudy() {
   return (
     <section id="studi-kasus" className="mx-auto max-w-6xl px-4 py-16">
       <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{c.eyebrow}</p>
-      <h2 className="mt-2 text-3xl">{c.title}</h2>
+      <h1 className="mt-2 text-3xl">{c.title}</h1>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         <List title={c.beforeLabel} items={c.before} />
         <List title={c.afterLabel} items={c.after} />

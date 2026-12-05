@@ -17,4 +17,11 @@ describe('buildJsonLd', () => {
   it('has one Service per plan', () => {
     expect(nodes.filter((n) => n['@type'] === 'Service')).toHaveLength(content.plans.length);
   });
+  it('puts plans and FAQ markup only on the page that shows them', () => {
+    const types = (page: Parameters<typeof buildJsonLd>[1]) => (buildJsonLd(content, page) as Node[]).map((n) => n['@type']);
+    expect(types('paket')).toEqual(expect.arrayContaining(['Organization', 'Service', 'FAQPage']));
+    for (const page of ['beranda', 'layanan', 'studi-kasus', 'tentang', 'kontak'] as const) {
+      expect(types(page)).toEqual(['Organization']);
+    }
+  });
 });

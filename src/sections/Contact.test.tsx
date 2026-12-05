@@ -9,6 +9,7 @@ const mockSite = vi.hoisted(() => ({
   bookingUrl: null as string | null,
   formUrl: null as string | null,
   contactEmail: null,
+  turnstileSiteKey: null as string | null,
   locale: 'id-ID',
 }));
 vi.mock('../site.config', () => ({ site: mockSite }));
@@ -44,6 +45,23 @@ describe('Contact', () => {
     expect(links[2]).toHaveAttribute('href', 'https://forms.example/f');
     links.forEach((l) => fireEvent.click(l));
     expect(vi.mocked(track).mock.calls.map((c) => c[0])).toEqual(['whatsapp_clicked', 'booking_clicked', 'form_clicked']);
+  });
+
+  it('puts the WhatsApp logo on the WhatsApp button only', () => {
+    mockSite.bookingUrl = 'https://cal.example/book';
+    render(<Contact />);
+    const links = screen.getAllByRole('link');
+    expect(links[0].querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    expect(links[1].querySelector('svg')).toBeNull();
+  });
+
+  it('shows the question form with four required fields', () => {
+    render(<Contact />);
+    const f = content.contact.form;
+    for (const label of [f.name, f.email, f.phone, f.message]) {
+      expect(screen.getByLabelText(label)).toBeRequired();
+    }
+    expect(screen.getByRole('button', { name: f.submit })).toBeVisible();
   });
 
   it('shows the privacy note', () => {

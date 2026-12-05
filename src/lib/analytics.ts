@@ -3,6 +3,7 @@ export type EventName =
   | 'whatsapp_clicked'
   | 'booking_clicked'
   | 'form_clicked'
+  | 'question_sent'
   | 'plan_viewed'
   | 'faq_opened';
 

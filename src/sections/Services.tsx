@@ -6,7 +6,7 @@ export function Services() {
   return (
     <section id="layanan" className="mx-auto max-w-6xl px-4 py-16">
       <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{c.sections.services.eyebrow}</p>
-      <h2 className="mt-2 text-3xl">{c.sections.services.title}</h2>
+      <h1 className="mt-2 text-3xl">{c.sections.services.title}</h1>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {c.modules.map((m) => (
           <article key={m.code} className="rounded-g2-md border border-border bg-white p-5">

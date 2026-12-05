@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["vite/client", "vitest/globals", "node"]
   },
-  "include": ["src", "scripts", "vite.config.ts", "tailwind.config.ts"]
+  "include": ["src", "functions", "scripts", "vite.config.ts", "tailwind.config.ts"]
 }

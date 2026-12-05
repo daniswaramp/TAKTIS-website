@@ -1,3 +1,8 @@
 name = "taktis"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taktis-contacts"
+database_id = "7cee9c3a-201a-45e1-a934-f5cfa1fb3c84"

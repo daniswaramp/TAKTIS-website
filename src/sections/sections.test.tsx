@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from '../content';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
@@ -11,6 +12,7 @@ const mockSite = vi.hoisted(() => ({
   bookingUrl: 'https://cal.example/book' as string | null,
   formUrl: null as string | null,
   contactEmail: null,
+  turnstileSiteKey: null as string | null,
   locale: 'id-ID',
 }));
 vi.mock('../site.config', () => ({ site: mockSite }));
@@ -21,6 +23,7 @@ import { About } from './About';
 import { CaseStudy } from './CaseStudy';
 import { Faq } from './Faq';
 import { Hero } from './Hero';
+import { HowItWorks } from './HowItWorks';
 import { Plans } from './Plans';
 import { Problem } from './Problem';
 import { Services } from './Services';
@@ -44,6 +47,40 @@ describe('sections', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
+  it('Hero tells visitors the first consultation is free', () => {
+    render(<Hero />);
+    expect(screen.getByText(content.hero.note)).toBeInTheDocument();
+  });
+
+  it('Hero puts the WhatsApp logo on its WhatsApp button', () => {
+    render(<Hero />);
+    const wa = screen.getByRole('link', { name: content.hero.ctaPrimary });
+    expect(wa.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('Hero lists the integration tools after the free-consultation note', () => {
+    render(<Hero />);
+    const note = screen.getByText(content.hero.note);
+    const label = screen.getByText(content.hero.toolsIntro);
+    expect(note.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(screen.getByRole('list')).getAllByRole('listitem').length).toBeGreaterThanOrEqual(9);
+  });
+
+  it('HowItWorks has id cara-kerja and three steps', () => {
+    const { container } = render(<HowItWorks />);
+    expect(container.querySelector('section#cara-kerja')).not.toBeNull();
+    expect(heading(content.howItWorks.title)).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    content.howItWorks.steps.forEach((s) => expect(heading(s.title)).toBeInTheDocument());
+  });
+
+  it('Plans highlights only the middle plan', () => {
+    const { container } = render(<Plans />, { wrapper: MemoryRouter });
+    const featured = container.querySelectorAll('article[data-featured="true"]');
+    expect(featured).toHaveLength(1);
+    expect(within(featured[0] as HTMLElement).getByText(content.plans[1].priceRange)).toBeInTheDocument();
+  });
+
   it('Problem renders its heading and points', () => {
     render(<Problem />);
     expect(heading(content.problem.title)).toBeInTheDocument();
@@ -59,11 +96,12 @@ describe('sections', () => {
     });
   });
 
-  it('Plans has id paket, 3 plans, the retainer and exact prices', () => {
-    const { container } = render(<Plans />);
+  it('Plans has id paket, 3 plans and exact prices, with no retainer box', () => {
+    const { container } = render(<Plans />, { wrapper: MemoryRouter });
     expect(container.querySelector('section#paket')).not.toBeNull();
     content.plans.forEach((p) => expect(screen.getByText(p.priceRange)).toBeInTheDocument());
-    expect(screen.getByText(content.retainer.price)).toBeInTheDocument();
+    expect(screen.queryByText(/retainer/i)).toBeNull();
+    expect(screen.queryByText(/400/)).toBeNull();
     fireEvent.click(screen.getAllByRole('link', { name: /tanya paket/i })[0]);
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
   });
