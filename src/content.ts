@@ -14,6 +14,7 @@ export type Plan = {
   includes: string[];
 };
 export type Faq = { q: string; a: string };
+export type Screenshot = { src: string; alt: string; caption: string };
 
 export const content = {
   seo: {
@@ -86,28 +87,57 @@ export const content = {
       'Tim data cukup menarik satu query untuk melihat selisihnya.',
     ],
     note: 'Studi kasus ini dari pekerjaan nyata dan ditulis tanpa menyebut nama klien.',
+    eyebrow: 'Studi kasus',
+    beforeLabel: 'Sebelum',
+    afterLabel: 'Sesudah',
+    screenshotsTitle: 'Tampilan aplikasi',
+    screenshots: [] as Screenshot[],
   },
   about: {
-    title: 'Tentang saya',
+    title: 'Tentang kami',
     body: [
-      'Saya memulai TAKTIS karena melihat banyak pemilik usaha kecil masih menghitung dan mencatat secara manual, sehingga angkanya sering tidak cocok dengan kenyataan.',
-      'Mereka juga sering bekerja sendirian atau dengan tim yang sangat kecil, jadi sulit mengerjakan banyak hal sekaligus.',
-      'Di era revolusi industri ini, saya ingin menunjukkan bagaimana otomasi agentik dapat menaikkan produktivitas dan hasil usaha mereka. Saya bekerja langsung dengan pemilik usaha, dari memahami proses sampai sistemnya berjalan.',
+      'Kami adalah mitra IT dan otomasi untuk pemilik usaha kecil di Indonesia. Banyak UMKM dan solopreneur masih menghitung dan mencatat secara manual, sehingga angka di catatan sering berbeda dengan kenyataan dan waktu habis untuk pekerjaan berulang.',
+      'Kami hadir untuk mengambil alih bagian yang melelahkan itu. Dengan otomasi agentik, kami merancang dan membangun sistem yang pas untuk cara kerja Anda: stok, pesanan, konten, pelanggan, sampai chatbot layanan.',
+      'Apa pun tahap usaha Anda, dari satu proses kecil sampai sistem lengkap, kami siap mendengarkan, memetakan, dan menemani sampai sistemnya berjalan. Ceritakan proses yang paling merepotkan, dan konsultasi pertama kami berikan gratis.',
     ],
     name: null as string | null,
     photo: null as string | null,
   },
   faq: [
-    { q: 'Apakah saya perlu paham teknologi?', a: 'Tidak. Anda cukup menceritakan proses yang paling merepotkan, dan saya yang merancang serta menyiapkan sistemnya.' },
-    { q: 'Berapa lama sampai sistemnya jalan?', a: 'Tergantung paket dan kerumitan proses. Setelah sesi pemetaan, saya sampaikan perkiraan waktunya sebelum Anda memutuskan.' },
-    { q: 'Apakah harga di halaman ini sudah pasti?', a: 'Harga berupa kisaran. Angka pastinya saya tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.' },
-    { q: 'Bagaimana dengan data usaha saya?', a: 'Data tetap milik Anda. Saya hanya mengakses yang diperlukan untuk pekerjaan, dan kita sepakati bersama sebelumnya.' },
+    { q: 'Apakah saya perlu paham teknologi?', a: 'Tidak. Anda cukup menceritakan proses yang paling merepotkan, dan kami yang merancang serta menyiapkan sistemnya.' },
+    { q: 'Berapa lama sampai sistemnya jalan?', a: 'Tergantung paket dan kerumitan proses. Setelah sesi pemetaan, kami sampaikan perkiraan waktunya sebelum Anda memutuskan.' },
+    { q: 'Apakah harga di halaman ini sudah pasti?', a: 'Harga berupa kisaran. Angka pastinya kami tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.' },
+    { q: 'Bagaimana dengan data usaha saya?', a: 'Data tetap milik Anda. Kami hanya mengakses yang diperlukan untuk pekerjaan, dan kita sepakati bersama sebelumnya.' },
     { q: 'Apakah ada biaya bulanan?', a: 'Tidak wajib. Retainer Rp 400rb/bln bersifat opsional untuk perawatan dan penyesuaian setelah sistem berjalan.' },
     { q: 'Bagaimana cara memulai?', a: 'Hubungi lewat WhatsApp atau jadwalkan konsultasi gratis. Ceritakan prosesnya, lalu kita lihat bagian mana yang paling layak diotomasi lebih dulu.' },
   ] satisfies Faq[],
   contact: {
     title: 'Mari bicara tentang usaha Anda',
-    lede: 'Pilih cara yang paling nyaman. Semua berujung ke saya langsung.',
+    lede: 'Pilih cara yang paling nyaman. Semua berujung ke kami langsung.',
     privacyNote: 'Tombol jadwal dan formulir membuka halaman Google. Data yang Anda isi di sana dipakai hanya untuk menanggapi permintaan Anda.',
+    labels: { whatsapp: 'Chat via WhatsApp', booking: 'Jadwalkan Konsultasi Gratis', form: 'Isi Formulir' },
+    waMessage: 'Halo TAKTIS, saya ingin berdiskusi tentang usaha saya.',
+  },
+  sections: {
+    services: { eyebrow: 'Layanan', title: 'Tujuh modul yang bisa dirangkai sesuai kebutuhan' },
+    plans: { eyebrow: 'Paket', title: 'Pilih yang sesuai tahap usaha Anda' },
+    faq: { title: 'Pertanyaan yang sering muncul' },
+  },
+  ui: {
+    nav: ['Layanan', 'Paket', 'Studi Kasus', 'Tentang', 'FAQ', 'Kontak'],
+    menu: 'Menu',
+    skip: 'Lewati ke konten',
+    askPlan: 'Tanya paket',
+    moduleAlt: 'Ilustrasi modul',
+    heroAlt: 'Ilustrasi isometrik alur kerja usaha kecil yang terhubung dan berjalan otomatis',
+    consent: {
+      aria: 'Persetujuan analitik',
+      text: 'Kami memakai analitik anonim untuk memahami halaman mana yang berguna. Tombol jadwal dan formulir membuka halaman Google.',
+      accept: 'Setuju',
+      decline: 'Tolak',
+    },
+    switchLabel: 'Pilih bahasa',
   },
 };
+
+export type Content = typeof content;

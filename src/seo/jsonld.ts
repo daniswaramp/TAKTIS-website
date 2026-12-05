@@ -1,7 +1,7 @@
-import { content } from '../content';
+import { content as defaultContent, type Content } from '../content';
 import { site } from '../site.config';
 
-export function buildJsonLd(): object[] {
+export function buildJsonLd(content: Content = defaultContent): object[] {
   const provider = { '@type': 'Organization', name: site.name, url: site.url };
   return [
     {

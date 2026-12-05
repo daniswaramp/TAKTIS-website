@@ -1,7 +1,7 @@
-import { content } from '../content';
+import { useContent } from '../i18n';
 
 export function Problem() {
-  const { problem } = content;
+  const { problem } = useContent();
   return (
     <section className="bg-slate-tint py-16">
       <div className="mx-auto max-w-4xl px-4">

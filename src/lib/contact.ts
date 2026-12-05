@@ -1,3 +1,4 @@
+import { content } from '../content';
 import { buildWhatsAppUrl } from './whatsapp';
 
 export type ContactOption = { id: 'whatsapp' | 'booking' | 'form'; label: string; href: string };
@@ -15,11 +16,11 @@ export function getContactOptions(cfg: {
   whatsapp: string;
   bookingUrl: string | null;
   formUrl: string | null;
-}): ContactOption[] {
+}, text: { labels: Record<ContactOption['id'], string>; waMessage: string } = content.contact): ContactOption[] {
   const out: ContactOption[] = [
-    { id: 'whatsapp', label: 'Chat via WhatsApp', href: buildWhatsAppUrl(cfg.whatsapp, 'Halo TAKTIS, saya ingin berdiskusi tentang usaha saya.') },
+    { id: 'whatsapp', label: text.labels.whatsapp, href: buildWhatsAppUrl(cfg.whatsapp, text.waMessage) },
   ];
-  if (isHttps(cfg.bookingUrl)) out.push({ id: 'booking', label: 'Jadwalkan Konsultasi Gratis', href: cfg.bookingUrl });
-  if (isHttps(cfg.formUrl)) out.push({ id: 'form', label: 'Isi Formulir', href: cfg.formUrl });
+  if (isHttps(cfg.bookingUrl)) out.push({ id: 'booking', label: text.labels.booking, href: cfg.bookingUrl });
+  if (isHttps(cfg.formUrl)) out.push({ id: 'form', label: text.labels.form, href: cfg.formUrl });
   return out;
 }

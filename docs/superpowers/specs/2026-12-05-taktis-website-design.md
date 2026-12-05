@@ -1,6 +1,6 @@
 # TAKTIS Website — Design
 
-Date: 2026-12-05 · Status: **approved by owner 2026-12-05; revised 2026-12-06 (Google Form and Google Calendar booking replace the database and Function; no database in v1)**
+Date: 2026-12-05 · Status: **approved by owner 2026-12-05; revised 2026-12-06 (EN/ID language switcher, "Tentang kami" voice, scroll snap and section reveal added at owner request; Google Form and Google Calendar booking replace the database and Function; no database in v1)**
 
 ## 1. Intent and why
 
@@ -11,14 +11,13 @@ The website is a **bridge between the owner and a prospective customer**. In one
 ## 2. Goals, non-goals, anti-goals
 
 **Goals**
-- A single Bahasa Indonesia page with sections: Hero, Masalah, Layanan (7 modul), Paket (3 tier + retainer), Studi Kasus (anonim), Tentang Saya, FAQ, Kontak.
+- A single page, Bahasa Indonesia by default with an EN/ID switcher (client-side; pre-rendered HTML is Indonesian), with sections: Hero, Masalah, Layanan (7 modul), Paket (3 tier + retainer), Studi Kasus (anonim), Tentang Saya, FAQ, Kontak.
 - Three ways to reach the owner: a WhatsApp button (always present), a "Jadwalkan Konsultasi Gratis" button to a Google Calendar booking page, and a Google Form for written enquiries. The booking and form buttons appear only once the owner has set their URLs.
 - Looks like the TAKTIS brand kit (Crystal / Light Swiss Blueprint) with no invented design.
 - Costs nothing to run at launch; editable by the owner as plain files in a local folder.
 
 **Non-goals (now)**
 - `/admin` Puck visual editor, login, client portal, live CRM screens.
-- English version or language toggle.
 - Live price estimator (the prototype has one; it is dropped from v1 to keep the page simple).
 - Custom domain and custom email (deferred; see constraints).
 

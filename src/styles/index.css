@@ -14,13 +14,30 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; scroll-snap-type: y proximity; }
+  main > section { scroll-snap-align: start; }
   body { @apply bg-canvas font-sans text-body antialiased; }
   h1, h2 { @apply font-display font-extrabold text-deep-navy; }
   h3 { @apply font-display font-bold text-deep-navy; }
   :focus-visible { outline: 3px solid #0D9488; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html { scroll-behavior: auto; scroll-snap-type: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* Section reveal: pure CSS scroll-driven animation. Browsers without support, and
+   visitors who prefer reduced motion, simply see the sections already in place. */
+@keyframes section-reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > section > * {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
   }
 }

@@ -1,12 +1,13 @@
 import { Head as Helmet } from 'vite-react-ssg';
-import { content } from '../content';
+import { useContent } from '../i18n';
 import { site } from '../site.config';
 import { buildJsonLd } from './jsonld';
 
 export function Head() {
+  const content = useContent();
   const { title, description } = content.seo;
   const image = `${site.url}/og.png`;
-  const json = JSON.stringify(buildJsonLd()).replace(/</g, '\\u003c');
+  const json = JSON.stringify(buildJsonLd(content)).replace(/</g, '\\u003c');
   return (
     <Helmet>
       <title>{title}</title>

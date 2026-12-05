@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { content } from '../content';
+import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
 
 export function Faq() {
+  const c = useContent();
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
-      <h2 className="text-3xl">Pertanyaan yang sering muncul</h2>
+      <h2 className="text-3xl">{c.sections.faq.title}</h2>
       <div className="mt-8 space-y-3">
-        {content.faq.map((f, i) => {
+        {c.faq.map((f, i) => {
           const isOpen = open === i;
           return (
             <div key={f.q} className="rounded-g2-sm border border-border bg-white">

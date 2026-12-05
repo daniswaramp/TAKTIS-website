@@ -1,4 +1,4 @@
-import { content } from '../content';
+import { useContent } from '../i18n';
 import { track, type EventName } from '../lib/analytics';
 import { getContactOptions, type ContactOption } from '../lib/contact';
 import { site } from '../site.config';
@@ -10,14 +10,14 @@ const event: Record<ContactOption['id'], EventName> = {
 };
 
 export function Contact() {
-  const { contact } = content;
+  const { contact } = useContent();
   return (
     <section id="kontak" className="bg-deep-navy py-16">
       <div className="mx-auto max-w-3xl px-4 text-center">
         <h2 className="!text-white text-3xl">{contact.title}</h2>
         <p className="mt-3 font-sans text-lg font-medium text-border">{contact.lede}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {getContactOptions(site).map((o, i) => (
+          {getContactOptions(site, contact).map((o, i) => (
             <a
               key={o.id}
               href={o.href}

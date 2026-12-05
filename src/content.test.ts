@@ -48,6 +48,12 @@ describe('content', () => {
     expect(content.faq.length).toBeGreaterThanOrEqual(6);
   });
 
+  it('speaks as "kami" in About', () => {
+    expect(content.about.title).toBe('Tentang kami');
+    expect(content.about.body.join(' ')).not.toMatch(/\bsaya\b/i);
+    expect(content.about.body.join(' ')).toMatch(/\bkami\b/i);
+  });
+
   it('leaves About name and photo unset until supplied', () => {
     expect(content.about.name).toBeNull();
     expect(content.about.photo).toBeNull();

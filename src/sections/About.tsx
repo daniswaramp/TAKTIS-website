@@ -1,7 +1,7 @@
-import { content } from '../content';
+import { useContent } from '../i18n';
 
 export function About() {
-  const { about } = content;
+  const { about } = useContent();
   return (
     <section id="tentang" className="bg-slate-tint py-16">
       <div className="mx-auto flex max-w-4xl flex-col gap-8 px-4 md:flex-row">

@@ -1,4 +1,4 @@
-import { content } from '../content';
+import { useContent } from '../i18n';
 import { track, type EventName } from '../lib/analytics';
 import { assets } from '../lib/assets';
 import { getContactOptions, type ContactOption } from '../lib/contact';
@@ -11,7 +11,8 @@ const event: Record<ContactOption['id'], EventName> = {
 };
 
 export function Hero() {
-  const { hero } = content;
+  const c = useContent();
+  const { hero } = c;
   const label = (o: ContactOption) =>
     o.id === 'whatsapp' ? hero.ctaPrimary : o.id === 'booking' ? hero.ctaSecondary : o.label;
   return (
@@ -21,7 +22,7 @@ export function Hero() {
         <h1 className="mt-3 text-4xl md:text-5xl">{hero.title}</h1>
         <p className="mt-4 font-sans text-lg font-medium text-body">{hero.lede}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          {getContactOptions(site).map((o, i) => (
+          {getContactOptions(site, c.contact).map((o, i) => (
             <a
               key={o.id}
               href={o.href}
@@ -35,7 +36,7 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <img src={assets.heroHome} alt="Ilustrasi isometrik alur kerja usaha kecil yang terhubung dan berjalan otomatis" className="w-full" />
+      <img src={assets.heroHome} alt={c.ui.heroAlt} className="w-full" />
     </section>
   );
 }
