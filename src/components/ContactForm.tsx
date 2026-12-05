@@ -1,0 +1,125 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { useContent, useLang } from '../i18n';
+import { track } from '../lib/analytics';
+import { FIELDS, validateContactForm, type Field, type FieldError } from '../lib/contactForm';
+import { site } from '../site.config';
+
+type Status = 'idle' | 'sending' | 'sent' | 'failed';
+
+const inputClass = 'mt-1 w-full rounded-g2-sm border border-border bg-white px-3 py-2 font-sans text-base text-deep-navy';
+const inputType: Record<Exclude<Field, 'message'>, string> = { name: 'text', email: 'email', phone: 'tel' };
+const autoComplete: Record<Exclude<Field, 'message'>, string> = { name: 'name', email: 'email', phone: 'tel' };
+
+export function ContactForm() {
+  const f = useContent().contact.form;
+  const { lang } = useLang();
+  const [errors, setErrors] = useState<Partial<Record<Field, FieldError>>>({});
+  const [status, setStatus] = useState<Status>('idle');
+
+  // Cloudflare's spam check: only loaded when a site key is configured.
+  useEffect(() => {
+    if (!site.turnstileSiteKey || document.querySelector('script[data-turnstile]')) return;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    s.dataset.turnstile = '';
+    document.head.appendChild(s);
+  }, []);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const result = validateContactForm(raw);
+    if (!result.ok) {
+      setErrors(result.errors);
+      setStatus('idle');
+      const first = FIELDS.find((k) => result.errors[k]);
+      (form.elements.namedItem(first!) as HTMLElement | null)?.focus();
+      return;
+    }
+    setErrors({});
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...raw, ...result.value, lang }),
+      });
+      if (!res.ok) throw new Error('send failed');
+      form.reset();
+      setStatus('sent');
+      track('question_sent', { where: 'contact' });
+    } catch {
+      setStatus('failed');
+    } finally {
+      (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+    }
+  }
+
+  return (
+    <div className="mt-10 rounded-g2-lg bg-white p-6 text-left md:p-8">
+      <h3 className="font-display text-2xl font-extrabold text-deep-navy">{f.title}</h3>
+      <p className="mt-2 font-sans text-base text-body">{f.lede}</p>
+      <form noValidate onSubmit={onSubmit} aria-label={f.title} className="mt-6 grid gap-4">
+        <p className="font-sans text-sm text-body">{f.requiredNote}</p>
+        {FIELDS.map((field) => {
+          const id = `contact-${field}`;
+          const err = errors[field];
+          const shared = {
+            id,
+            name: field,
+            required: true,
+            className: inputClass,
+            'aria-invalid': err ? true : undefined,
+            'aria-describedby': err ? `${id}-error` : undefined,
+          } as const;
+          return (
+            <div key={field}>
+              <label htmlFor={id} className="font-sans text-sm font-semibold text-deep-navy">
+                {f[field]}
+              </label>
+              {field === 'message' ? (
+                <textarea {...shared} rows={4} maxLength={2000} />
+              ) : (
+                <input {...shared} type={inputType[field]} autoComplete={autoComplete[field]} maxLength={254} />
+              )}
+              {err && (
+                <p id={`${id}-error`} className="mt-1 font-sans text-sm text-red-700">
+                  {err === 'required' ? f.errors.required : f.errors[field]}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
+        </div>
+        {site.turnstileSiteKey && <div className="cf-turnstile" data-sitekey={site.turnstileSiteKey} />}
+        <div>
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {status === 'sending' ? f.sending : f.submit}
+          </button>
+        </div>
+        {status === 'sent' && (
+          <p role="status" className="font-sans text-sm font-semibold text-logo-teal">
+            {f.success}
+          </p>
+        )}
+        {status === 'failed' && (
+          <p role="alert" className="font-sans text-sm font-semibold text-red-700">
+            {f.failed}
+          </p>
+        )}
+        <p className="font-sans text-xs text-body">{f.privacy}</p>
+      </form>
+    </div>
+  );
+}
