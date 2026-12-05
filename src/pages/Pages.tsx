@@ -1,4 +1,5 @@
 import { CtaBar } from '../components/CtaBar';
+import { DynamicPage } from '../components/DynamicPage';
 import { About } from '../sections/About';
 import { CaseStudy } from '../sections/CaseStudy';
 import { Contact } from '../sections/Contact';
@@ -14,43 +15,78 @@ import { Head } from '../seo/Head';
 export const HomePage = () => (
   <>
     <Head page="beranda" />
-    <Hero />
-    <Problem />
-    <HowItWorks />
-    <CtaBar />
+    <DynamicPage
+      slug="beranda"
+      fallback={
+        <>
+          <Hero />
+          <Problem />
+          <HowItWorks />
+          <CtaBar />
+        </>
+      }
+    />
   </>
 );
 
 export const ServicesPage = () => (
   <>
     <Head page="layanan" />
-    <Services />
-    <CtaBar />
+    <DynamicPage
+      slug="layanan"
+      fallback={
+        <>
+          <Services />
+          <CtaBar />
+        </>
+      }
+    />
   </>
 );
 
 export const PlansPage = () => (
   <>
     <Head page="paket" />
-    <Plans />
-    <Faq />
-    <CtaBar />
+    <DynamicPage
+      slug="paket"
+      fallback={
+        <>
+          <Plans />
+          <Faq />
+          <CtaBar />
+        </>
+      }
+    />
   </>
 );
 
 export const CaseStudyPage = () => (
   <>
     <Head page="studi-kasus" />
-    <CaseStudy />
-    <CtaBar />
+    <DynamicPage
+      slug="studi-kasus"
+      fallback={
+        <>
+          <CaseStudy />
+          <CtaBar />
+        </>
+      }
+    />
   </>
 );
 
 export const AboutPage = () => (
   <>
     <Head page="tentang" />
-    <About />
-    <CtaBar />
+    <DynamicPage
+      slug="tentang"
+      fallback={
+        <>
+          <About />
+          <CtaBar />
+        </>
+      }
+    />
   </>
 );
 
@@ -58,6 +94,6 @@ export const AboutPage = () => (
 export const ContactPage = () => (
   <>
     <Head page="kontak" />
-    <Contact />
+    <DynamicPage slug="kontak" fallback={<Contact />} />
   </>
 );
