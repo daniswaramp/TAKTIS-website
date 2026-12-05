@@ -1,6 +1,7 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { content } from './content';
+import { leaks } from './testing/forbidden';
 
 const colors: Record<string, [string, string]> = {
   '01': ['#38BDF8', '#0369A1'],
@@ -53,13 +54,6 @@ describe('content', () => {
   });
 
   it('contains no confidential terms', () => {
-    const text = JSON.stringify(content);
-    const local = existsSync('.confidential-terms')
-      ? readFileSync('.confidential-terms', 'utf8').split(/\r?\n/).map((t) => t.trim()).filter(Boolean)
-      : [];
-    expect(text).not.toMatch(/\bSAP\b/i);
-    for (const t of ['PPIC', 'slab', 'GRP', ...local]) {
-      expect(text.toLowerCase()).not.toContain(t.toLowerCase());
-    }
+    expect(leaks(JSON.stringify(content))).toEqual([]);
   });
 });
