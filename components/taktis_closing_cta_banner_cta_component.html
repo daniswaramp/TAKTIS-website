@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Closing CTA Banner (cta) Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grid: #F8FAFC;
+      --navy: #0C2C49;
+      --navy-hover: #133E66;
+      --teal: #0D9488;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--bg-grid);
+      min-height: 100vh;
+    }
+
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 120px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 60ch;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      border: 1px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .pill-btn.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* =========================================================
+       COMPONENT 14: CLOSING CTA BANNER (cta)
+       ========================================================= */
+    .cta-wrap {
+      position: relative;
+    }
+
+    .cta-ambient {
+      position: absolute;
+      inset: 16px 32px -12px 32px;
+      background: linear-gradient(120deg, rgba(12, 44, 73, 0.16), rgba(13, 148, 136, 0.22), rgba(2, 132, 199, 0.14));
+      filter: blur(28px);
+      border-radius: 32px;
+      pointer-events: none;
+    }
+
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 36px 34px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 46px -12px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-copy {
+      max-width: 56ch;
+    }
+
+    .cta-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .cta-title {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .cta-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--slate-600);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Solid Deep Navy CTA per guardrail */
+    .btn-primary-navy {
+      background: radial-gradient(circle at 22% 15%, #133E64 0%, #0C2C49 70%);
+      color: #FFFFFF;
+      border: 1px solid rgba(13, 148, 136, 0.40);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(12, 44, 73, 0.42), 0 0 20px -4px rgba(13, 148, 136, 0.36);
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary-navy:hover {
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Secondary .btn-micro outline button */
+    .btn-micro {
+      background: rgba(255, 255, 255, 0.47);
+      color: var(--navy);
+      border: 1px solid rgba(12, 44, 73, 0.22);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-micro:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--navy);
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <main class="stage">
+    <div class="eyebrow">SECTION 03 · CLOSING CTA BANNER (CTA)</div>
+    <h1>Bottom conversion block with solid Deep Navy CTA.</h1>
+    <p class="lead">Crystal translucent <code>24px</code> banner over the blueprint grid while keeping the primary Deep Navy (<code>#0C2C49</code>) CTA solid per guardrail.</p>
+
+    <div class="controls-bar">
+      <button type="button" class="pill-btn is-active" data-lang="en">EN</button>
+      <button type="button" class="pill-btn" data-lang="id">ID</button>
+      <button type="button" class="pill-btn" id="copy-btn">Copy cta CSS</button>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-ambient" aria-hidden="true"></div>
+      <section class="cta-banner">
+        <div class="cta-copy">
+          <div class="cta-kicker" data-en="NEXT STEP · BLUEPRINT SESSION" data-id="LANGKAH BERIKUTNYA · SESI CETAK BIRU">NEXT STEP · BLUEPRINT SESSION</div>
+          <h2 class="cta-title" data-en="Ready to map your operational blueprint?" data-id="Siap memetakan cetak biru operasional Anda?">Ready to map your operational blueprint?</h2>
+          <p class="cta-desc" data-en="Start with a focused 45-minute discovery call to scope which modules fit your team first." data-id="Mulai dengan sesi diskusi 45 menit untuk menentukan modul yang paling sesuai bagi tim Anda.">Start with a focused 45-minute discovery call to scope which modules fit your team first.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn-primary-navy" id="cta-primary" data-en="Book Blueprint Call" data-id="Jadwalkan Diskusi">Book Blueprint Call</button>
+          <button type="button" class="btn-micro" id="cta-secondary" data-en="Explore Capabilities" data-id="Lihat Kapabilitas">Explore Capabilities</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const ctaPrimary = document.getElementById('cta-primary');
+    const ctaSecondary = document.getElementById('cta-secondary');
+
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.querySelectorAll('[data-en][data-id]').forEach(el => {
+          el.textContent = el.dataset[lang];
+        });
+      });
+    });
+
+    ctaPrimary.addEventListener('click', () => {
+      const prev = ctaPrimary.textContent;
+      ctaPrimary.textContent = 'Opening Contact Intake →';
+      setTimeout(() => { ctaPrimary.textContent = prev; }, 1400);
+    });
+
+    ctaSecondary.addEventListener('click', () => {
+      const prev = ctaSecondary.textContent;
+      ctaSecondary.textContent = 'Viewing 01–07 Modules →';
+      setTimeout(() => { ctaSecondary.textContent = prev; }, 1400);
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const css = `.cta-banner {\n  position: relative;\n  overflow: hidden;\n  border-radius: 24px;\n  padding: 36px 34px;\n  background: rgba(255, 255, 255, 0.47);\n  -webkit-backdrop-filter: blur(22px) saturate(185%);\n  backdrop-filter: blur(22px) saturate(185%);\n  border: 1px solid rgba(255, 255, 255, 0.95);\n  box-shadow: 0 20px 46px -12px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);\n}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).catch(() => fallbackCopy(css));
+      } else {
+        fallbackCopy(css);
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy cta CSS'; }, 1500);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>

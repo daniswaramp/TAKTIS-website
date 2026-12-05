@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Contact Dispatch Card Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grid: #F8FAFC;
+      --navy: #0C2C49;
+      --navy-hover: #133E66;
+      --teal: #0D9488;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--bg-grid);
+      min-height: 100vh;
+    }
+
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 120px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 60ch;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      border: 1px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       COMPONENT 15: CONTACT DISPATCH CARD
+       ========================================================= */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+
+    .dispatch-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 44px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .dispatch-card::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--slate-900);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      outline: none;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .field input:focus, .field textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .mod-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 18px;
+    }
+
+    .mod-chip {
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--slate-600);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mod-chip.is-selected {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary-navy {
+      width: 100%;
+      background: radial-gradient(circle at 22% 15%, #133E64 0%, #0C2C49 70%);
+      color: #FFFFFF;
+      border: 1px solid rgba(13, 148, 136, 0.40);
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(12, 44, 73, 0.42), 0 0 20px -4px rgba(13, 148, 136, 0.36);
+    }
+
+    .btn-primary-navy:hover { background: var(--navy-hover); }
+
+    .dispatch-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* Cardless transparent contact_dispatch.svg slot (Guardrail) */
+    .dispatch-svg-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+    }
+
+    .svg-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-600);
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <main class="stage">
+    <div class="eyebrow">SECTION 03 · CONTACT DISPATCH CARD</div>
+    <h1>Crystal intake card alongside cardless contact_dispatch.svg.</h1>
+    <p class="lead">The intake form uses the Crystal <code>24px</code> surface with stepped-up <code>0.78</code> inputs and a solid Deep Navy CTA, while the isometric dispatch vector floats directly over the grid.</p>
+
+    <div class="controls-bar">
+      <button type="button" class="pill-btn" id="copy-btn">Copy dispatch CSS</button>
+    </div>
+
+    <div class="contact-layout">
+      <section class="dispatch-card">
+        <form id="dispatch-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" type="text" placeholder="Andi Pratama" required />
+            </div>
+            <div class="field">
+              <label for="c-email">Work Email</label>
+              <input id="c-email" type="email" placeholder="andi@company.co.id" required />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:8px;">
+            <label>Modules of Interest</label>
+          </div>
+          <div class="mod-chips" id="mod-chips">
+            <button type="button" class="mod-chip is-selected">01 Stock</button>
+            <button type="button" class="mod-chip">02 Purchasing</button>
+            <button type="button" class="mod-chip is-selected">03 Orders</button>
+            <button type="button" class="mod-chip">04 Finance</button>
+            <button type="button" class="mod-chip">05 KPIs</button>
+            <button type="button" class="mod-chip">06 CRM</button>
+            <button type="button" class="mod-chip">07 AI Service</button>
+          </div>
+
+          <div class="field" style="margin-bottom:16px;">
+            <label for="c-notes">Operational Context</label>
+            <textarea id="c-notes" rows="3" placeholder="Tell us about your current stock, order channels, or team size..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-navy">Send Blueprint Inquiry</button>
+          <div class="dispatch-status" id="dispatch-status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Cardless contact_dispatch.svg slot (Guardrail) -->
+      <div class="dispatch-svg-slot" aria-hidden="true">
+        <svg width="240" height="200" viewBox="0 0 240 200" fill="none">
+          <path d="M120 26L212 72L120 118L28 72L120 26Z" fill="rgba(255,255,255,0.42)" stroke="#0C2C49" stroke-width="1.6" />
+          <path d="M28 72L120 118L212 72" stroke="#0D9488" stroke-width="1.6" />
+          <path d="M28 98L120 144L212 98" stroke="#0C2C49" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65" />
+          <path d="M120 50L158 69L120 88L82 69L120 50Z" fill="rgba(13,148,136,0.18)" stroke="#0D9488" stroke-width="1.5" />
+          <circle cx="120" cy="69" r="5" fill="#0C2C49" />
+        </svg>
+        <span class="svg-caption">contact_dispatch.svg · cardless over grid</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const statusEl = document.getElementById('dispatch-status');
+
+    document.querySelectorAll('.mod-chip').forEach(chip => {
+      chip.addEventListener('click', () => chip.classList.toggle('is-selected'));
+    });
+
+    document.getElementById('dispatch-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const selected = Array.from(document.querySelectorAll('.mod-chip.is-selected')).map(c => c.textContent);
+      statusEl.textContent = `Ready to dispatch for ${name || 'your team'} (${selected.length} modules selected).`;
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const css = `.dispatch-card {\n  border-radius: 24px;\n  padding: 28px;\n  background: rgba(255, 255, 255, 0.47);\n  -webkit-backdrop-filter: blur(22px) saturate(185%);\n  backdrop-filter: blur(22px) saturate(185%);\n  border: 1px solid rgba(255, 255, 255, 0.95);\n  box-shadow: 0 20px 44px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);\n}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).catch(() => fallbackCopy(css));
+      } else {
+        fallbackCopy(css);
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy dispatch CSS'; }, 1500);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
