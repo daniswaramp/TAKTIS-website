@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS Admin — Visual Canvas (Puck) &amp; CRM</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/taktis-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://esm.sh/@measured/puck@0.18.2/puck.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../supabase/config.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0C2C49;
+      margin: 0;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .crystal-bar {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .puck-shell { height: calc(100vh - 57px); }
+    .crystal-card-preview {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 10px 26px -10px rgba(12, 44, 73, 0.10);
+      padding: 20px;
+    }
+    .crystal-panel-preview {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #CBD5E1;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="module">
+    import React, { useEffect, useMemo, useState } from 'https://esm.sh/react@18.3.1';
+    import { createRoot } from 'https://esm.sh/react-dom@18.3.1/client';
+    import { Puck } from 'https://esm.sh/@measured/puck@0.18.2?deps=react@18.3.1,react-dom@18.3.1';
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.47.10';
+
+    const cfg = window.TAKTIS_CONFIG || {};
+    const hasConfig = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+    const supabase = hasConfig ? createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+    const SLUGS = ['home', 'capabilities', 'how-it-works', 'approach', 'about', 'contact'];
+    const LANGS = ['en', 'id'];
+
+    // Convert seeded pages + sections rows into Puck JSON format
+    function sectionsToPuckData(pageRow, sectionRows) {
+      const content = [];
+      if (pageRow) {
+        content.push({
+          type: 'HeroBlock',
+          props: {
+            id: `hero-${pageRow.slug}-${pageRow.lang}`,
+            eyebrow: pageRow.lang === 'id' ? 'Mitra Solusi TI & Otomatisasi' : 'IT Solution & Automation Partner',
+            h1: pageRow.h1 || '',
+            lede: pageRow.lede || '',
+            body: pageRow.body || '',
+            primaryLabel: 'Email Taktis',
+            secLabel: pageRow.sec_label || '',
+            secTarget: pageRow.sec_target || '',
+            secPage: pageRow.sec_page || '',
+            flowBandCsv: Array.isArray(pageRow.flow_band_json) ? pageRow.flow_band_json.join(' | ') : ''
+          }
+        });
+      }
+
+      for (const s of (sectionRows || [])) {
+        const c = s.content_json || {};
+        if (s.section_type === 'pairs') {
+          content.push({
+            type: 'PairsBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              pairsJson: JSON.stringify(c.pairs || [], null, 2)
+            }
+          });
+        } else if (s.section_type === 'modules') {
+          content.push({
+            type: 'ModulesBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              rowsJson: JSON.stringify(c.rows || [], null, 2),
+              linkText: s.link_text || '',
+              linkPage: s.link_page || ''
+            }
+          });
+        } else if (s.section_type === 'twoLane') {
+          content.push({
+            type: 'TwoLaneBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              laneATitle: c.laneA?.title || '',
+              laneANodesJson: JSON.stringify(c.laneA?.nodes || [], null, 2),
+              handoff: c.handoff || '',
+              laneBTitle: c.laneB?.title || '',
+              laneBNodesJson: JSON.stringify(c.laneB?.nodes || [], null, 2),
+              linkText: s.link_text || '',
+              linkPage: s.link_page || ''
+            }
+          });
+        } else if (s.section_type === 'pathBand') {
+          content.push({
+            type: 'PathBandBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              stepsJson: JSON.stringify(c.steps || [], null, 2),
+              linkText: s.link_text || '',
+              linkPage: s.link_page || ''
+            }
+          });
+        } else if (s.section_type === 'spec') {
+          content.push({
+            type: 'SpecBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              body: s.body || '',
+              address: s.address || '',
+              specsJson: JSON.stringify(c.specs || [], null, 2)
+            }
+          });
+        } else if (s.section_type === 'table') {
+          content.push({
+            type: 'TableBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              headersCsv: (c.headers || []).join(' | '),
+              rowsJson: JSON.stringify(c.tableRows || [], null, 2),
+              note: c.note || ''
+            }
+          });
+        } else if (s.section_type === 'questions') {
+          content.push({
+            type: 'QuestionsBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              itemsJson: JSON.stringify(c.items || [], null, 2),
+              note: c.note || ''
+            }
+          });
+        } else if (s.section_type === 'ordered') {
+          content.push({
+            type: 'OrderedBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              lede: s.lede || '',
+              itemsJson: JSON.stringify(c.items || [], null, 2)
+            }
+          });
+        } else if (s.section_type === 'cta') {
+          content.push({
+            type: 'CtaBlock',
+            props: {
+              id: `sec-${s.section_key}`,
+              rail: s.rail,
+              h2: s.h2,
+              body: s.body || '',
+              secText: s.sec_text || 'What to include in your message'
+            }
+          });
+        }
+      }
+
+      return { root: { props: { title: pageRow?.chapter || 'TAKTIS Page' } }, content };
+    }
+
+    const safeParse = (str, fallback) => {
+      try { return JSON.parse(str); } catch { return fallback; }
+    };
+
+    // Puck Configuration registering Crystal 0.47 Blocks
+    const puckConfig = {
+      components: {
+        HeroBlock: {
+          label: 'Hero Section',
+          fields: {
+            eyebrow: { type: 'text' },
+            h1: { type: 'textarea' },
+            lede: { type: 'textarea' },
+            body: { type: 'textarea' },
+            primaryLabel: { type: 'text' },
+            secLabel: { type: 'text' },
+            secTarget: { type: 'text' },
+            secPage: { type: 'text' },
+            flowBandCsv: { type: 'text', label: 'Flow Band (pipe | separated)' }
+          },
+          defaultProps: {
+            eyebrow: 'IT Solution & Automation Partner',
+            h1: 'Operations, automation, and software, running as one system.',
+            lede: 'Taktis designs and builds end-to-end operational systems.',
+            body: '',
+            primaryLabel: 'Email Taktis',
+            secLabel: 'See the operational flow',
+            secTarget: '#flow',
+            secPage: '',
+            flowBandCsv: '01 Warehouse & Stock | 02 Production Tracking | 03 Web, API & TAKTIS Core | 04 Sales & Orders | 05 Content Automation | 06 CRM & Database'
+          },
+          render: ({ eyebrow, h1, lede, body, primaryLabel, secLabel, flowBandCsv }) =>
+            React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'inline-block rounded-full border border-teal-600/30 bg-white px-3 py-1 font-mono text-[11px] font-semibold uppercase text-teal-700 mb-3' }, eyebrow),
+              React.createElement('h1', { className: 'font-display text-2xl font-extrabold text-[#0C2C49] leading-tight mb-2' }, h1),
+              React.createElement('p', { className: 'text-sm text-slate-600 mb-3' }, lede),
+              body ? React.createElement('p', { className: 'text-xs text-slate-500 mb-3' }, body) : null,
+              React.createElement('div', { className: 'flex gap-2 mb-3' },
+                React.createElement('span', { className: 'rounded-full bg-[#0C2C49] text-white px-4 py-1.5 text-xs font-bold' }, primaryLabel || 'Email Taktis'),
+                secLabel ? React.createElement('span', { className: 'rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-[#0C2C49]' }, secLabel) : null
+              ),
+              flowBandCsv ? React.createElement('div', { className: 'grid grid-cols-3 gap-2 pt-2 border-t border-slate-200' },
+                flowBandCsv.split('|').map((s, i) =>
+                  React.createElement('div', { key: i, className: 'rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-[11px] font-semibold text-[#0C2C49]' }, s.trim())
+                )
+              ) : null
+            )
+        },
+        PairsBlock: {
+          label: 'Pairs Comparison (A -> B)',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            pairsJson: { type: 'textarea', label: 'Pairs JSON' }
+          },
+          defaultProps: {
+            rail: 'Scope',
+            h2: 'Operations and growth on one shared record.',
+            lede: '',
+            pairsJson: '[{"code":"A","title":"Operations & fulfillment","items":["Item 1","Item 2"]},{"code":"B","title":"Sales, content & service","items":["Item 1","Item 2"]}]'
+          },
+          render: ({ rail, h2, lede, pairsJson }) => {
+            const pairs = safeParse(pairsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700 mb-1' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49] mb-2' }, h2),
+              lede ? React.createElement('p', { className: 'text-xs text-slate-600 mb-3' }, lede) : null,
+              React.createElement('div', { className: 'grid grid-cols-2 gap-3' },
+                pairs.map((p, idx) =>
+                  React.createElement('div', { key: idx, className: 'crystal-card-preview' },
+                    React.createElement('div', { className: 'font-mono text-[11px] font-semibold text-teal-700 mb-2' }, `${p.code} · ${p.title}`),
+                    React.createElement('ul', { className: 'text-xs text-slate-600 space-y-1' },
+                      (p.items || []).map((it, j) => React.createElement('li', { key: j }, `• ${it}`))
+                    )
+                  )
+                )
+              )
+            );
+          }
+        },
+        ModulesBlock: {
+          label: 'Capability Module Cards',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            rowsJson: { type: 'textarea', label: 'Modules JSON' },
+            linkText: { type: 'text' },
+            linkPage: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Capabilities',
+            h2: 'Seven modular systems across four core capabilities.',
+            lede: '',
+            rowsJson: '[["SVC-01","Operational & content automation","Warehouse, production, sales, and content.",["Custom fit","Multi-channel"]]]',
+            linkText: 'Explore all 7 modular systems',
+            linkPage: 'capabilities'
+          },
+          render: ({ rail, h2, lede, rowsJson }) => {
+            const rows = safeParse(rowsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700 mb-1' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49] mb-2' }, h2),
+              lede ? React.createElement('p', { className: 'text-xs text-slate-600 mb-3' }, lede) : null,
+              React.createElement('div', { className: 'grid grid-cols-2 gap-3' },
+                rows.map((r, i) =>
+                  React.createElement('div', { key: i, className: 'crystal-card-preview' },
+                    React.createElement('div', { className: 'font-mono text-xs font-bold text-teal-700 mb-1' }, r[0]),
+                    React.createElement('div', { className: 'font-display text-sm font-bold text-[#0C2C49] mb-1' }, r[1]),
+                    React.createElement('p', { className: 'text-xs text-slate-600' }, r[2])
+                  )
+                )
+              )
+            );
+          }
+        },
+        TwoLaneBlock: {
+          label: 'Two-Lane Sync Diagram',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            laneATitle: { type: 'text' },
+            laneANodesJson: { type: 'textarea' },
+            handoff: { type: 'textarea' },
+            laneBTitle: { type: 'text' },
+            laneBNodesJson: { type: 'textarea' },
+            linkText: { type: 'text' },
+            linkPage: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Flow',
+            h2: 'From goods in and production to orders, content, and service.',
+            lede: '',
+            laneATitle: 'Lane A · Operations & infrastructure',
+            laneANodesJson: '[["01","Warehouse & Stock","Real-time stock"]]',
+            handoff: 'Every order, stock change, and customer inquiry updates one shared record in real time.',
+            laneBTitle: 'Lane B · Sales, content & service',
+            laneBNodesJson: '[["04","Sales & Orders","Order capture & invoicing"]]',
+            linkText: '',
+            linkPage: ''
+          },
+          render: ({ rail, h2, laneATitle, laneANodesJson, handoff, laneBTitle, laneBNodesJson }) => {
+            const aNodes = safeParse(laneANodesJson, []);
+            const bNodes = safeParse(laneBNodesJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3 space-y-2' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49]' }, h2),
+              React.createElement('div', { className: 'crystal-card-preview !p-3' },
+                React.createElement('div', { className: 'font-mono text-[10px] font-semibold text-teal-700 mb-2' }, laneATitle),
+                React.createElement('div', { className: 'grid grid-cols-3 gap-2' },
+                  aNodes.map((n, i) => React.createElement('div', { key: i, className: 'rounded-lg border border-slate-200 bg-white p-2 text-xs font-bold text-[#0C2C49]' }, `${n[0]} ${n[1]}`))
+                )
+              ),
+              React.createElement('div', { className: 'rounded-full bg-[#0C2C49] text-teal-300 font-mono text-[11px] font-semibold px-4 py-2 text-center' }, handoff),
+              React.createElement('div', { className: 'crystal-card-preview !p-3' },
+                React.createElement('div', { className: 'font-mono text-[10px] font-semibold text-sky-700 mb-2' }, laneBTitle),
+                React.createElement('div', { className: 'grid grid-cols-3 gap-2' },
+                  bNodes.map((n, i) => React.createElement('div', { key: i, className: 'rounded-lg border border-slate-200 bg-white p-2 text-xs font-bold text-[#0C2C49]' }, `${n[0]} ${n[1]}`))
+                )
+              )
+            );
+          }
+        },
+        PathBandBlock: {
+          label: 'Delivery Path (Steps 01-04)',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            stepsJson: { type: 'textarea' },
+            linkText: { type: 'text' },
+            linkPage: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Engagement',
+            h2: 'How a project runs.',
+            lede: '',
+            stepsJson: '[["01","Discussion","Understand bottlenecks."],["02","Proposal","Written scope & price."]]',
+            linkText: '',
+            linkPage: ''
+          },
+          render: ({ rail, h2, stepsJson }) => {
+            const steps = safeParse(stepsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700 mb-1' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49] mb-3' }, h2),
+              React.createElement('div', { className: 'grid grid-cols-4 gap-2' },
+                steps.map((st, i) =>
+                  React.createElement('div', { key: i, className: 'crystal-card-preview !p-3' },
+                    React.createElement('div', { className: 'font-mono text-[10px] font-semibold text-teal-700 mb-1' }, st[0]),
+                    React.createElement('div', { className: 'font-display text-xs font-bold text-[#0C2C49]' }, st[1]),
+                    React.createElement('p', { className: 'text-[11px] text-slate-600 mt-1' }, st[2])
+                  )
+                )
+              )
+            );
+          }
+        },
+        SpecBlock: {
+          label: 'Spec Rows Panel',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            body: { type: 'textarea' },
+            address: { type: 'text' },
+            specsJson: { type: 'textarea' }
+          },
+          defaultProps: {
+            rail: 'Support',
+            h2: 'Support belongs to the service tier.',
+            lede: '',
+            body: '',
+            address: '',
+            specsJson: '[["Tier","Service, built for one business."],["Warranty","Up to 2 years."]]'
+          },
+          render: ({ rail, h2, address, specsJson }) => {
+            const specs = safeParse(specsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3 space-y-2' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49]' }, h2),
+              address ? React.createElement('div', { className: 'font-mono text-lg font-bold text-teal-700' }, address) : null,
+              specs.map(([k, v], i) =>
+                React.createElement('div', { key: i, className: 'flex justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs' },
+                  React.createElement('span', { className: 'font-mono font-semibold text-teal-700 uppercase' }, k),
+                  React.createElement('span', { className: 'font-semibold text-[#0C2C49]' }, v)
+                )
+              )
+            );
+          }
+        },
+        TableBlock: {
+          label: '7-Module Spec Table',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            headersCsv: { type: 'text' },
+            rowsJson: { type: 'textarea' },
+            note: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Modules',
+            h2: 'The 7-module operational suite.',
+            lede: '',
+            headersCsv: 'Code | Module | Domain | Scope',
+            rowsJson: '[["01","Warehouse Management System","Operations","Real-time stock control"]]',
+            note: ''
+          },
+          render: ({ rail, h2, headersCsv, rowsJson, note }) => {
+            const headers = (headersCsv || '').split('|').map(s => s.trim());
+            const rows = safeParse(rowsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700 mb-1' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49] mb-2' }, h2),
+              React.createElement('table', { className: 'w-full text-left text-xs bg-white rounded-xl overflow-hidden border border-slate-200' },
+                React.createElement('thead', { className: 'bg-slate-50 font-mono text-[10px] uppercase' },
+                  React.createElement('tr', null, headers.map((h, i) => React.createElement('th', { key: i, className: 'px-3 py-2' }, h)))
+                ),
+                React.createElement('tbody', null,
+                  rows.map((r, ri) =>
+                    React.createElement('tr', { key: ri, className: 'border-t border-slate-100' },
+                      r.map((cell, ci) => React.createElement('td', { key: ci, className: 'px-3 py-2' }, cell))
+                    )
+                  )
+                )
+              ),
+              note ? React.createElement('p', { className: 'text-[11px] text-slate-500 mt-2' }, note) : null
+            );
+          }
+        },
+        QuestionsBlock: {
+          label: 'FAQ Cards',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            itemsJson: { type: 'textarea' },
+            note: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Questions',
+            h2: 'Questions the system answers.',
+            lede: '',
+            itemsJson: '["How many units of this SKU are in the warehouse right now?"]',
+            note: ''
+          },
+          render: ({ rail, h2, itemsJson }) => {
+            const items = safeParse(itemsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700 mb-1' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49] mb-2' }, h2),
+              React.createElement('div', { className: 'grid grid-cols-2 gap-2' },
+                items.map((q, i) =>
+                  React.createElement('div', { key: i, className: 'crystal-card-preview !p-3 text-xs font-semibold text-[#0C2C49]' }, `Q${i + 1}: ${q}`)
+                )
+              )
+            );
+          }
+        },
+        OrderedBlock: {
+          label: 'Ordered List Cards',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            lede: { type: 'textarea' },
+            itemsJson: { type: 'textarea' }
+          },
+          defaultProps: {
+            rail: 'Principles',
+            h2: 'Four principles.',
+            lede: '',
+            itemsJson: '[["01 Map before automate.","Remove redundant manual steps first."]]'
+          },
+          render: ({ rail, h2, itemsJson }) => {
+            const items = safeParse(itemsJson, []);
+            return React.createElement('div', { className: 'crystal-panel-preview my-3 space-y-2' },
+              React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700' }, rail),
+              React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49]' }, h2),
+              items.map(([t, d], i) =>
+                React.createElement('div', { key: i, className: 'rounded-xl border border-slate-200 bg-white p-3 text-xs' },
+                  React.createElement('div', { className: 'font-bold text-[#0C2C49]' }, t),
+                  React.createElement('div', { className: 'text-slate-600 mt-0.5' }, d)
+                )
+              )
+            );
+          }
+        },
+        CtaBlock: {
+          label: 'Closing CTA Banner',
+          fields: {
+            rail: { type: 'text' },
+            h2: { type: 'text' },
+            body: { type: 'textarea' },
+            secText: { type: 'text' }
+          },
+          defaultProps: {
+            rail: 'Contact',
+            h2: 'Start with a description of the work.',
+            body: 'Write what the business does and what you would rather automate.',
+            secText: 'What to include in your message'
+          },
+          render: ({ rail, h2, body, secText }) =>
+            React.createElement('div', { className: 'crystal-panel-preview my-3 flex items-center justify-between gap-4' },
+              React.createElement('div', null,
+                React.createElement('div', { className: 'font-mono text-[11px] font-semibold uppercase text-teal-700' }, rail),
+                React.createElement('h2', { className: 'font-display text-xl font-extrabold text-[#0C2C49]' }, h2),
+                React.createElement('p', { className: 'text-xs text-slate-600 mt-1' }, body)
+              ),
+              React.createElement('div', { className: 'flex gap-2 shrink-0' },
+                React.createElement('span', { className: 'rounded-full bg-[#0C2C49] text-white px-4 py-2 text-xs font-semibold' }, 'Email Taktis →'),
+                React.createElement('span', { className: 'rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0C2C49]' }, secText)
+              )
+            )
+        }
+      }
+    };
+
+    function App() {
+      const [session, setSession] = useState(null);
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [authErr, setAuthErr] = useState('');
+      const [tab, setTab] = useState('editor'); // 'editor' | 'leads'
+      const [slug, setSlug] = useState('home');
+      const [lang, setLang] = useState('en');
+      const [puckData, setPuckData] = useState({ root: { props: {} }, content: [] });
+      const [loading, setLoading] = useState(false);
+      const [statusMsg, setStatusMsg] = useState('');
+      const [leads, setLeads] = useState([]);
+
+      useEffect(() => {
+        if (!supabase) return;
+        supabase.auth.getSession().then(({ data }) => setSession(data.session));
+        const { data: sub } = supabase.auth.onAuthStateChange((_ev, s) => setSession(s));
+        return () => sub.subscription.unsubscribe();
+      }, []);
+
+      async function loadPage(targetSlug, targetLang) {
+        if (!supabase) return;
+        setLoading(true);
+        setStatusMsg('');
+        const { data: pageRow, error } = await supabase
+          .from('pages')
+          .select('*')
+          .eq('slug', targetSlug)
+          .eq('lang', targetLang)
+          .maybeSingle();
+
+        if (error) {
+          setStatusMsg(`Load error: ${error.message}`);
+          setLoading(false);
+          return;
+        }
+
+        if (pageRow?.puck_data && Array.isArray(pageRow.puck_data.content) && pageRow.puck_data.content.length > 0) {
+          setPuckData(pageRow.puck_data);
+          setStatusMsg('Loaded live Puck visual layout from Supabase.');
+        } else if (pageRow) {
+          const { data: secRows } = await supabase
+            .from('sections')
+            .select('*')
+            .eq('page_id', pageRow.id)
+            .order('sort_order', { ascending: true });
+          setPuckData(sectionsToPuckData(pageRow, secRows));
+          setStatusMsg('Imported seeded sections into Puck canvas. Click Publish to save.');
+        } else {
+          setPuckData({ root: { props: {} }, content: [] });
+          setStatusMsg('No page row found yet—run supabase/seed.sql first.');
+        }
+        setLoading(false);
+      }
+
+      async function loadLeads() {
+        if (!supabase) return;
+        const { data, error } = await supabase
+          .from('leads')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && data) setLeads(data);
+      }
+
+      useEffect(() => {
+        if (session && tab === 'editor') loadPage(slug, lang);
+        if (session && tab === 'leads') loadLeads();
+      }, [session, tab, slug, lang]);
+
+      async function handlePublish(data) {
+        if (!supabase) return;
+        setStatusMsg('Saving...');
+        const { error } = await supabase
+          .from('pages')
+          .update({ puck_data: data })
+          .eq('slug', slug)
+          .eq('lang', lang);
+        if (error) setStatusMsg(`Save failed: ${error.message}`);
+        else setStatusMsg(`Published ${slug} (${lang.toUpperCase()}) to Supabase!`);
+      }
+
+      async function updateLeadStatus(id, nextStatus) {
+        await supabase.from('leads').update({ status: nextStatus }).eq('id', id);
+        loadLeads();
+      }
+
+      if (!hasConfig) {
+        return React.createElement('div', { className: 'min-h-screen flex items-center justify-center p-6' },
+          React.createElement('div', { className: 'crystal-panel-preview max-w-lg space-y-3' },
+            React.createElement('div', { className: 'font-mono text-xs font-bold text-teal-700 uppercase' }, 'Setup Required'),
+            React.createElement('h1', { className: 'font-display text-2xl font-extrabold' }, 'Configure Supabase Credentials'),
+            React.createElement('p', { className: 'text-sm text-slate-600' }, 'Add your SUPABASE_URL and SUPABASE_ANON_KEY inside supabase/config.js, then reload /admin.')
+          )
+        );
+      }
+
+      if (!session) {
+        return React.createElement('div', { className: 'min-h-screen flex items-center justify-center p-6' },
+          React.createElement('form', {
+            className: 'crystal-panel-preview w-full max-w-md space-y-4',
+            onSubmit: async (e) => {
+              e.preventDefault();
+              setAuthErr('');
+              const { error } = await supabase.auth.signInWithPassword({ email, password });
+              if (error) setAuthErr(error.message);
+            }
+          },
+            React.createElement('img', { src: '../assets/taktis-logo-header.svg', alt: 'TAKTIS', className: 'h-8 mb-2' }),
+            React.createElement('h1', { className: 'font-display text-xl font-extrabold' }, 'Admin Visual Canvas Login'),
+            React.createElement('input', {
+              type: 'email', required: true, placeholder: 'Admin Email', value: email,
+              onChange: (e) => setEmail(e.target.value),
+              className: 'w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm'
+            }),
+            React.createElement('input', {
+              type: 'password', required: true, placeholder: 'Password', value: password,
+              onChange: (e) => setPassword(e.target.value),
+              className: 'w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm'
+            }),
+            authErr ? React.createElement('div', { className: 'text-xs font-semibold text-rose-600' }, authErr) : null,
+            React.createElement('button', { type: 'submit', className: 'w-full rounded-full bg-[#0C2C49] text-white py-2.5 text-sm font-semibold' }, 'Sign In →')
+          )
+        );
+      }
+
+      return React.createElement('div', { className: 'min-h-screen flex flex-col' },
+        React.createElement('header', { className: 'crystal-bar px-4 py-2.5 flex flex-wrap items-center justify-between gap-3' },
+          React.createElement('div', { className: 'flex items-center gap-3' },
+            React.createElement('img', { src: '../assets/taktis-logo-header.svg', alt: 'TAKTIS', className: 'h-6' }),
+            React.createElement('span', { className: 'font-mono text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full' }, 'PUCK VISUAL CANVAS'),
+            React.createElement('div', { className: 'flex gap-1 bg-slate-100 p-1 rounded-full text-xs font-semibold' },
+              React.createElement('button', { type: 'button', onClick: () => setTab('editor'), className: `px-3 py-1 rounded-full ${tab === 'editor' ? 'bg-white shadow-sm text-[#0C2C49]' : 'text-slate-500'}` }, 'Visual Editor'),
+              React.createElement('button', { type: 'button', onClick: () => setTab('leads'), className: `px-3 py-1 rounded-full ${tab === 'leads' ? 'bg-white shadow-sm text-[#0C2C49]' : 'text-slate-500'}` }, 'CRM Leads')
+            )
+          ),
+          tab === 'editor' ? React.createElement('div', { className: 'flex items-center gap-2' },
+            React.createElement('select', { value: slug, onChange: (e) => setSlug(e.target.value), className: 'rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold' },
+              SLUGS.map(s => React.createElement('option', { key: s, value: s }, s))
+            ),
+            React.createElement('select', { value: lang, onChange: (e) => setLang(e.target.value), className: 'rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-mono font-semibold uppercase' },
+              LANGS.map(l => React.createElement('option', { key: l, value: l }, l.toUpperCase()))
+            ),
+            statusMsg ? React.createElement('span', { className: 'text-xs font-medium text-teal-700' }, statusMsg) : null
+          ) : null,
+          React.createElement('div', { className: 'flex items-center gap-2' },
+            React.createElement('a', { href: '../index.html', target: '_blank', className: 'text-xs font-semibold text-teal-700 hover:underline' }, 'View Live Site ↗'),
+            React.createElement('button', { type: 'button', onClick: () => supabase.auth.signOut(), className: 'text-xs font-semibold text-slate-500 hover:text-[#0C2C49]' }, 'Sign Out')
+          )
+        ),
+        tab === 'editor'
+          ? React.createElement('div', { className: 'puck-shell' },
+              loading
+                ? React.createElement('div', { className: 'p-8 text-sm text-slate-500 font-mono' }, 'Loading layout...')
+                : React.createElement(Puck, {
+                    key: `${slug}-${lang}-${puckData.content?.length || 0}`,
+                    config: puckConfig,
+                    data: puckData,
+                    onPublish: handlePublish
+                  })
+            )
+          : React.createElement('div', { className: 'p-6 max-w-6xl mx-auto w-full space-y-4' },
+              React.createElement('div', { className: 'flex items-center justify-between' },
+                React.createElement('h2', { className: 'font-display text-2xl font-extrabold' }, 'CRM Leads'),
+                React.createElement('button', { type: 'button', onClick: loadLeads, className: 'rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold' }, 'Refresh')
+              ),
+              React.createElement('div', { className: 'crystal-panel-preview !p-0 overflow-x-auto' },
+                React.createElement('table', { className: 'w-full text-left text-xs' },
+                  React.createElement('thead', { className: 'bg-slate-50 font-mono text-[11px] uppercase border-b border-slate-200' },
+                    React.createElement('tr', null,
+                      ['Date', 'Name', 'Email', 'Modules', 'Notes', 'Status'].map(h => React.createElement('th', { key: h, className: 'px-4 py-3' }, h))
+                    )
+                  ),
+                  React.createElement('tbody', { className: 'divide-y divide-slate-200' },
+                    leads.map(ld =>
+                      React.createElement('tr', { key: ld.id, className: 'bg-white/80' },
+                        React.createElement('td', { className: 'px-4 py-3 font-mono text-slate-500' }, new Date(ld.created_at).toLocaleDateString()),
+                        React.createElement('td', { className: 'px-4 py-3 font-semibold' }, ld.name),
+                        React.createElement('td', { className: 'px-4 py-3 font-mono text-teal-700' }, ld.work_email),
+                        React.createElement('td', { className: 'px-4 py-3 font-mono' }, (ld.selected_modules || []).join(', ')),
+                        React.createElement('td', { className: 'px-4 py-3 text-slate-600 max-w-xs' }, ld.notes || '—'),
+                        React.createElement('td', { className: 'px-4 py-3' },
+                          React.createElement('select', {
+                            value: ld.status,
+                            onChange: (e) => updateLeadStatus(ld.id, e.target.value),
+                            className: 'rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold'
+                          }, ['new', 'contacted', 'qualified', 'archived'].map(st => React.createElement('option', { key: st, value: st }, st)))
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+      );
+    }
+
+    createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
