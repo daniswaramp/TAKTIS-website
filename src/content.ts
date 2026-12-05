@@ -16,6 +16,11 @@ export type Plan = {
 export type Faq = { q: string; a: string };
 
 export const content = {
+  seo: {
+    title: 'TAKTIS | Otomasi dan Solusi IT untuk UMKM',
+    description:
+      'TAKTIS membantu UMKM dan solopreneur di Indonesia mengotomasi pekerjaan berulang: stok, pesanan, konten, pelanggan, dan chatbot. Konsultasi pertama gratis.',
+  },
   hero: {
     eyebrow: 'Mitra IT & otomasi untuk UMKM dan solopreneur',
     title: 'Kerja lebih sedikit, hasil lebih banyak.',
