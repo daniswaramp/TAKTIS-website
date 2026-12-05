@@ -7,7 +7,7 @@ import { checkBuild } from './check-build.mjs';
 
 const title = 'TAKTIS | Otomasi dan Solusi IT untuk UMKM';
 const desc = 'TAKTIS membantu UMKM dan solopreneur di Indonesia mengotomasi pekerjaan berulang dengan sistem sederhana: stok, pesanan, konten, pelanggan, dan chatbot.';
-const good = `<!doctype html><html lang="id"><head><title>${title}</title>
+const good = `<!doctype html><html lang="id"><head><meta charset="UTF-8"><title>${title}</title>
 <meta name="description" content="${desc}"><link rel="canonical" href="https://x.example/">
 <meta property="og:title" content="t"><meta property="og:image" content="https://x.example/og.png">
 <script type="application/ld+json">{}</script></head><body><h1>Kerja lebih sedikit</h1><button>Apakah saya perlu paham teknologi?</button></body></html>`;
@@ -37,6 +37,7 @@ for (const [name, html] of [
   ['json-ld', good.replace(/<script type="application\/ld\+json">.*?<\/script>/, '')],
   ['faq text', good.replace(input.faq, 'x')],
   ['h1 text', good.replace(input.h1, 'x')],
+  ['charset near top', good.replace('<meta charset="UTF-8">', '').replace('<h1>', '<!--' + 'x'.repeat(1100) + '--><meta charset="UTF-8"><h1>')],
   ['forbidden term', good.replace('</body>', '<p>ada rahasia</p></body>')],
 ]) {
   test(`fails when ${name} is missing`, () => {

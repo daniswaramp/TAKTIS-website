@@ -29,7 +29,7 @@ export function ConsentBanner() {
           <button type="button" onClick={() => choose(false)} className="rounded-g2-sm border border-border px-4 py-2 font-sans text-sm font-semibold text-deep-navy">
             Tolak
           </button>
-          <button type="button" onClick={() => choose(true)} className="rounded-g2-sm bg-accent-teal px-4 py-2 font-sans text-sm font-semibold text-white">
+          <button type="button" onClick={() => choose(true)} className="rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white">
             Setuju
           </button>
         </div>

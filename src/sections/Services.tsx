@@ -4,7 +4,7 @@ import { assets } from '../lib/assets';
 export function Services() {
   return (
     <section id="layanan" className="mx-auto max-w-6xl px-4 py-16">
-      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-teal">Layanan</p>
+      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">Layanan</p>
       <h2 className="mt-2 text-3xl">Tujuh modul yang bisa dirangkai sesuai kebutuhan</h2>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {content.modules.map((m) => (

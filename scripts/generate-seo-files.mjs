@@ -12,3 +12,9 @@ writeFileSync(
 );
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
 console.log(`generate-seo-files: wrote sitemap.xml and robots.txt for ${url}`);
+
+// vite-react-ssg puts the Head tags before the static charset; browsers want it in the first 1024 bytes.
+const file = 'dist/index.html';
+const html = readFileSync(file, 'utf8');
+const charset = html.match(/<meta charset="[^"]*">/)?.[0];
+if (charset) writeFileSync(file, html.replace(charset, '').replace('<head>', `<head>${charset}`));

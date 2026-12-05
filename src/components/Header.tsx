@@ -45,7 +45,7 @@ export function Header() {
           className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-1 border-b border-border bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
         >
           {links.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="py-2 font-sans text-sm font-medium text-navy hover:text-accent-teal">
+            <a key={href} href={href} onClick={() => setOpen(false)} className="py-2 font-sans text-sm font-medium text-navy hover:text-logo-teal">
               {label}
             </a>
           ))}
@@ -55,7 +55,7 @@ export function Header() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp_clicked', { where: 'header' })}
-          className="hidden rounded-g2-sm bg-accent-teal px-4 py-2 font-sans text-sm font-semibold text-white md:inline-block"
+          className="hidden rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white md:inline-block"
         >
           WhatsApp
         </a>

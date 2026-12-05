@@ -11,6 +11,8 @@ export function checkBuild(dist, { h1, faq, terms = [], wholeWord = [] }) {
   if (!existsSync(file)) return ['index.html missing'];
   const html = readFileSync(file, 'utf8');
   if (!/<html[^>]*\blang="id"/.test(html)) problems.push('html lang is not "id"');
+  const cs = html.indexOf('<meta charset');
+  if (cs < 0 || cs > 1000) problems.push('meta charset missing or beyond the first 1000 bytes');
   const title = attr(html, /<title[^>]*>([^<]*)<\/title>/);
   if (title.length < 30 || title.length > 65) problems.push(`title length ${title.length} not in 30-65`);
   const desc = attr(html, /<meta[^>]*name="description"[^>]*content="([^"]*)"/);
