@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 584" width="1200" height="584" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="564" height="256" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="564" height="256" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="562" height="254" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_24_564_256"><rect x="24" y="24" width="564" height="256" rx="18"/></clipPath><circle cx="568" cy="44" r="96" fill="url(#glow-sky)" clip-path="url(#clip_24_24_564_256)"/>
+<rect x="48" y="48" width="36" height="36" rx="10" fill="#E0F2FE" stroke="#0369A1" stroke-opacity="0.28" stroke-width="1"/>
+<g transform="translate(54, 54)"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9M12 12L4 7.5" stroke="#0369A1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="96" y="71" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#0369A1">SVC-01</text>
+<rect x="456" y="52" width="108" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.85" stroke="#CBD5E1" stroke-width="1"/>
+<text x="510" y="69" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">Lane A · Ops</text>
+<text x="48" y="116" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#0C2C49">Operational &amp; content automation</text>
+<text x="48" y="144" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Warehouse management, production tracking, sales pipelines, and</text>
+<text x="48" y="164" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">automated multi-channel content distribution.</text>
+<line x1="48" y1="202" x2="564" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="52" cy="222" r="3" fill="#0369A1"/>
+<text x="64" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Built for the way your business already moves.</text>
+<circle cx="52" cy="242" r="3" fill="#0369A1"/>
+<text x="64" y="246" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Connected to WhatsApp, TikTok, Facebook, YouTube, Telegram, and Web.</text>
+<text x="560" y="238" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<rect x="612" y="30" width="564" height="256" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="612" y="24" width="564" height="256" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="613" y="25" width="562" height="254" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_612_24_564_256"><rect x="612" y="24" width="564" height="256" rx="18"/></clipPath><circle cx="1156" cy="44" r="96" fill="url(#glow-teal)" clip-path="url(#clip_612_24_564_256)"/>
+<rect x="636" y="48" width="36" height="36" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-opacity="0.28" stroke-width="1"/>
+<g transform="translate(642, 54)"><circle cx="12" cy="12" r="9" stroke="#0F766E" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="#0F766E" stroke-width="1.8"/></g>
+<text x="684" y="71" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#0F766E">SVC-02</text>
+<rect x="1044" y="52" width="108" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.85" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1098" y="69" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">Core · API</text>
+<text x="636" y="116" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#0C2C49">Custom web &amp; software</text>
+<text x="636" y="144" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Static or dynamic websites, internal control panels, and where</text>
+<text x="636" y="164" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">API-ready backends off-the-shelf tools fall short.</text>
+<line x1="636" y1="202" x2="1152" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="640" cy="222" r="3" fill="#0F766E"/>
+<text x="652" y="226" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Built around your process, not a template.</text>
+<circle cx="640" cy="242" r="3" fill="#0F766E"/>
+<text x="652" y="246" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Fits alongside the tools you already use.</text>
+<text x="1148" y="238" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<rect x="24" y="310" width="564" height="256" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="304" width="564" height="256" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="305" width="562" height="254" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_304_564_256"><rect x="24" y="304" width="564" height="256" rx="18"/></clipPath><circle cx="568" cy="324" r="96" fill="url(#glow-violet)" clip-path="url(#clip_24_304_564_256)"/>
+<rect x="48" y="328" width="36" height="36" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-opacity="0.28" stroke-width="1"/>
+<g transform="translate(54, 334)"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="#6D28D9" stroke-width="1.8"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="#6D28D9" stroke-width="1.8"/></g>
+<text x="96" y="351" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#6D28D9">SVC-03</text>
+<rect x="456" y="332" width="108" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.85" stroke="#CBD5E1" stroke-width="1"/>
+<text x="510" y="349" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">Lane B · CRM</text>
+<text x="48" y="396" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#0C2C49">Process design &amp; CRM</text>
+<text x="48" y="424" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">Workflow mapping, centralized customer databases, and automated</text>
+<text x="48" y="444" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">lead retention before any code is written.</text>
+<line x1="48" y1="482" x2="564" y2="482" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="52" cy="502" r="3" fill="#6D28D9"/>
+<text x="64" y="506" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Drawn before anything is built.</text>
+<circle cx="52" cy="522" r="3" fill="#6D28D9"/>
+<text x="64" y="526" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Removes redundant manual steps first.</text>
+<text x="560" y="518" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<rect x="612" y="310" width="564" height="256" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="612" y="304" width="564" height="256" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="613" y="305" width="562" height="254" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_612_304_564_256"><rect x="612" y="304" width="564" height="256" rx="18"/></clipPath><circle cx="1156" cy="324" r="96" fill="url(#glow-rose)" clip-path="url(#clip_612_304_564_256)"/>
+<rect x="636" y="328" width="36" height="36" rx="10" fill="#FFE4E6" stroke="#BE123C" stroke-opacity="0.28" stroke-width="1"/>
+<g transform="translate(642, 334)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="684" y="351" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#BE123C">SVC-04</text>
+<rect x="1044" y="332" width="108" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.85" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1098" y="349" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">Lane B · AI</text>
+<text x="636" y="396" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#0C2C49">AI customer service &amp; consultation</text>
+<text x="636" y="424" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">24/7 AI chatbots paired with a structured consultation to map</text>
+<text x="636" y="444" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">where automation creates the highest leverage.</text>
+<line x1="636" y1="482" x2="1152" y2="482" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="640" cy="502" r="3" fill="#BE123C"/>
+<text x="652" y="506" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">English or Bahasa Indonesia.</text>
+<circle cx="640" cy="522" r="3" fill="#BE123C"/>
+<text x="652" y="526" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">Ends with a written proposal if the work fits.</text>
+<text x="1148" y="518" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#94A3B8" text-anchor="end">&#8594;</text>
+</svg>

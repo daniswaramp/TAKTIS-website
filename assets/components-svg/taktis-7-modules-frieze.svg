@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 240" width="1400" height="240" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="16" y="22" width="1368" height="208" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="16" y="16" width="1368" height="208" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="17" y="17" width="1366" height="206" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="36" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="36" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="37" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="125.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">01</text>
+<polygon points="125.5,84 151.5,98 125.5,112 99.5,98" fill="#38BDF8" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.4"/>
+<polygon points="99.5,98 125.5,112 125.5,138 99.5,124" fill="#38BDF8" fill-opacity="0.55" stroke="#0369A1" stroke-width="1.4"/>
+<polygon points="151.5,98 125.5,112 125.5,138 151.5,124" fill="#38BDF8" fill-opacity="0.25" stroke="#0369A1" stroke-width="1.4"/>
+<text x="125.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">Warehouse</text>
+<text x="125.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Stock &amp; SKU</text>
+<rect x="227" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="227" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="228" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="316.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">02</text>
+<polygon points="316.5,84 342.5,98 316.5,112 290.5,98" fill="#818CF8" fill-opacity="0.35" stroke="#4338CA" stroke-width="1.4"/>
+<polygon points="290.5,98 316.5,112 316.5,138 290.5,124" fill="#818CF8" fill-opacity="0.55" stroke="#4338CA" stroke-width="1.4"/>
+<polygon points="342.5,98 316.5,112 316.5,138 342.5,124" fill="#818CF8" fill-opacity="0.25" stroke="#4338CA" stroke-width="1.4"/>
+<text x="316.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">Production</text>
+<text x="316.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Stage Track</text>
+<rect x="418" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="418" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="419" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="507.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">03</text>
+<polygon points="507.5,84 533.5,98 507.5,112 481.5,98" fill="#14B8A6" fill-opacity="0.35" stroke="#0F766E" stroke-width="1.4"/>
+<polygon points="481.5,98 507.5,112 507.5,138 481.5,124" fill="#14B8A6" fill-opacity="0.55" stroke="#0F766E" stroke-width="1.4"/>
+<polygon points="533.5,98 507.5,112 507.5,138 533.5,124" fill="#14B8A6" fill-opacity="0.25" stroke="#0F766E" stroke-width="1.4"/>
+<text x="507.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">Web &amp; API</text>
+<text x="507.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Control Panel</text>
+<rect x="609" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="609" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="610" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="698.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">04</text>
+<polygon points="698.5,84 724.5,98 698.5,112 672.5,98" fill="#FBBF24" fill-opacity="0.35" stroke="#B45309" stroke-width="1.4"/>
+<polygon points="672.5,98 698.5,112 698.5,138 672.5,124" fill="#FBBF24" fill-opacity="0.55" stroke="#B45309" stroke-width="1.4"/>
+<polygon points="724.5,98 698.5,112 698.5,138 724.5,124" fill="#FBBF24" fill-opacity="0.25" stroke="#B45309" stroke-width="1.4"/>
+<text x="698.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">Sales Flow</text>
+<text x="698.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Orders &amp; Inv</text>
+<rect x="800" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="800" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="801" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="889.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">05</text>
+<polygon points="889.5,84 915.5,98 889.5,112 863.5,98" fill="#34D399" fill-opacity="0.35" stroke="#047857" stroke-width="1.4"/>
+<polygon points="863.5,98 889.5,112 889.5,138 863.5,124" fill="#34D399" fill-opacity="0.55" stroke="#047857" stroke-width="1.4"/>
+<polygon points="915.5,98 889.5,112 889.5,138 915.5,124" fill="#34D399" fill-opacity="0.25" stroke="#047857" stroke-width="1.4"/>
+<text x="889.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">Content</text>
+<text x="889.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Auto-Publish</text>
+<rect x="991" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="991" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="992" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="1080.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">06</text>
+<polygon points="1080.5,84 1106.5,98 1080.5,112 1054.5,98" fill="#A78BFA" fill-opacity="0.35" stroke="#6D28D9" stroke-width="1.4"/>
+<polygon points="1054.5,98 1080.5,112 1080.5,138 1054.5,124" fill="#A78BFA" fill-opacity="0.55" stroke="#6D28D9" stroke-width="1.4"/>
+<polygon points="1106.5,98 1080.5,112 1080.5,138 1106.5,124" fill="#A78BFA" fill-opacity="0.25" stroke="#6D28D9" stroke-width="1.4"/>
+<text x="1080.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">CRM</text>
+<text x="1080.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">Leads &amp; Data</text>
+<rect x="1182" y="40" width="179" height="172" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="1182" y="34" width="179" height="172" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="1183" y="35" width="177" height="170" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="1271.5" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">07</text>
+<polygon points="1271.5,84 1297.5,98 1271.5,112 1245.5,98" fill="#FB7185" fill-opacity="0.35" stroke="#BE123C" stroke-width="1.4"/>
+<polygon points="1245.5,98 1271.5,112 1271.5,138 1245.5,124" fill="#FB7185" fill-opacity="0.55" stroke="#BE123C" stroke-width="1.4"/>
+<polygon points="1297.5,98 1271.5,112 1271.5,138 1297.5,124" fill="#FB7185" fill-opacity="0.25" stroke="#BE123C" stroke-width="1.4"/>
+<text x="1271.5" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0C2C49" text-anchor="middle">AI Chatbot</text>
+<text x="1271.5" y="184" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="middle">24/7 Service</text>
+</svg>

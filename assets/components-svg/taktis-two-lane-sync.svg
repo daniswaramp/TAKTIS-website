@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 496" width="1200" height="496" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="1152" height="184" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="1152" height="184" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="1150" height="182" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="48" y="44" width="290" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="64" y="62" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0D9488" letter-spacing="0.8">LANE A · OPERATIONS &amp; INFRASTRUCTURE</text>
+<rect x="48" y="92" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="48" y="86" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="49" y="87" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_48_86_356_102"><rect x="48" y="86" width="356" height="102" rx="14"/></clipPath><circle cx="384" cy="106" r="96" fill="url(#glow-teal)" clip-path="url(#clip_48_86_356_102)"/>
+<text x="64" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0D9488">01</text>
+<text x="388" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="64" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">Warehouse &amp; Stock</text>
+<text x="64" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Goods in, SKU mutations, and real-time stock.</text>
+<rect x="420" y="92" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="420" y="86" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="421" y="87" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="436" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0D9488">02</text>
+<text x="760" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="436" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">Production Tracking</text>
+<text x="436" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Stage-by-stage progress and output logs.</text>
+<rect x="792" y="92" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="792" y="86" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="793" y="87" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="808" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0D9488">03</text>
+<text x="1132" y="114" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="808" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">Web &amp; Control Panel</text>
+<text x="808" y="162" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Fast web apps and unified dashboards.</text>
+<rect x="24" y="226" width="1152" height="44" rx="22" fill="#0C2C49" stroke="#133C61" stroke-width="1.2"/>
+<text x="600" y="253" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#5EEAD4" text-anchor="middle">Every order, stock change, and customer inquiry updates one shared record in real time.</text>
+<rect x="24" y="294" width="1152" height="184" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="288" width="1152" height="184" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="289" width="1150" height="182" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="48" y="308" width="278" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="64" y="326" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0284C7" letter-spacing="0.8">LANE B · SALES, CONTENT &amp; SERVICE</text>
+<rect x="48" y="356" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="48" y="350" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="49" y="351" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_48_350_356_102"><rect x="48" y="350" width="356" height="102" rx="14"/></clipPath><circle cx="384" cy="370" r="96" fill="url(#glow-teal)" clip-path="url(#clip_48_350_356_102)"/>
+<text x="64" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0284C7">04</text>
+<text x="388" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="64" y="404" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">Sales &amp; Orders</text>
+<text x="64" y="426" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Order capture, invoicing, and follow-ups.</text>
+<rect x="420" y="356" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="420" y="350" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="421" y="351" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="436" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0284C7">05</text>
+<text x="760" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="436" y="404" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">Content Automation</text>
+<text x="436" y="426" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Automated production and scheduling.</text>
+<rect x="792" y="356" width="356" height="102" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="792" y="350" width="356" height="102" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="793" y="351" width="354" height="100" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="808" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#0284C7">06</text>
+<text x="1132" y="378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0F766E" text-anchor="end">SYNC &#8596;</text>
+<text x="808" y="404" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#0C2C49">CRM &amp; AI Chatbot</text>
+<text x="808" y="426" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#475569">Centralized leads and 24/7 AI responses.</text>
+</svg>

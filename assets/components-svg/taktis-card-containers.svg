@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" width="1200" height="412" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="360" height="220" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="360" height="220" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="358" height="218" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_24_360_220"><rect x="24" y="24" width="360" height="220" rx="24"/></clipPath><circle cx="364" cy="44" r="96" fill="url(#glow-teal)" clip-path="url(#clip_24_24_360_220)"/>
+<text x="48" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.6">T-PANEL · G2 24PX</text>
+<text x="48" y="96" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#0C2C49">Section Container</text>
+<text x="48" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">Outer Crystal 0.47 panel with 24px G2</text>
+<text x="48" y="144" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">corner radius for major page blocks.</text>
+<rect x="416" y="30" width="360" height="220" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="416" y="24" width="360" height="220" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="417" y="25" width="358" height="218" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_416_24_360_220"><rect x="416" y="24" width="360" height="220" rx="18"/></clipPath><circle cx="756" cy="44" r="96" fill="url(#glow-sky)" clip-path="url(#clip_416_24_360_220)"/>
+<text x="440" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0369A1" letter-spacing="1.6">T-CARD · G2 18PX</text>
+<text x="440" y="96" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#0C2C49">Module / Feature Card</text>
+<text x="440" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">Standard card with top-right ambient</text>
+<text x="440" y="144" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">glow orb and 18px G2 radius.</text>
+<rect x="808" y="30" width="368" height="220" rx="14" fill="#0C2C49" fill-opacity="0.07"/><rect x="808" y="24" width="368" height="220" rx="14" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="809" y="25" width="366" height="218" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="832" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.6">T-SUBCARD · G2 14PX</text>
+<text x="832" y="96" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#0C2C49">Nested / Step Tile</text>
+<text x="832" y="124" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">Inner surface tile placed inside</text>
+<text x="832" y="144" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">t-panel containers for steps &amp; specs.</text>
+<rect x="24" y="276" width="1152" height="110" rx="24" fill="#0C2C49" stroke="#133C61" stroke-width="1.2"/>
+<text x="56" y="314" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#2DD4BF" letter-spacing="1.6">T-ANCHOR · DEEP NAVY #0C2C49</text>
+<text x="56" y="348" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#F1F5F9">High-contrast dark navy anchor bar for record summaries and two-lane handoff callouts.</text>
+</svg>

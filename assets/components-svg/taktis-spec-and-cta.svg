@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="720" height="194" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="720" height="194" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="718" height="192" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="42" y="48" width="684" height="44" rx="12" fill="#0C2C49" fill-opacity="0.07"/><rect x="42" y="42" width="684" height="44" rx="12" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="43" y="43" width="682" height="42" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="58" y="69" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.2">TIER</text>
+<text x="710" y="69" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0C2C49" text-anchor="end">Service, built for one business.</text>
+<rect x="42" y="102" width="684" height="44" rx="12" fill="#0C2C49" fill-opacity="0.07"/><rect x="42" y="96" width="684" height="44" rx="12" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="43" y="97" width="682" height="42" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="58" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.2">WARRANTY</text>
+<text x="710" y="123" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0C2C49" text-anchor="end">Up to 2 years.</text>
+<rect x="42" y="156" width="684" height="44" rx="12" fill="#0C2C49" fill-opacity="0.07"/><rect x="42" y="150" width="684" height="44" rx="12" fill="url(#glass-sub)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="43" y="151" width="682" height="42" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="58" y="177" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.2">MAINTENANCE</text>
+<text x="710" y="177" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0C2C49" text-anchor="end">Free, within the service tier.</text>
+<rect x="780" y="28" width="210" height="52" rx="26" fill="url(#navy-btn)" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="885" y="59" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Email Taktis  &#8594;</text>
+<rect x="780" y="102" width="250" height="48" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="780" y="96" width="250" height="48" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="781" y="97" width="248" height="46" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="905" y="125" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0C2C49" text-anchor="middle">See the operational flow</text>
+<rect x="780" y="166" width="160" height="34" rx="17" fill="#0C2C49" fill-opacity="0.07"/><rect x="780" y="160" width="160" height="34" rx="17" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="781" y="161" width="158" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<circle cx="800" cy="177" r="4" fill="#0D9488"/>
+<text x="814" y="181" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0C2C49">01 / Home</text>
+<rect x="24" y="252" width="1152" height="180" rx="24" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="246" width="1152" height="180" rx="24" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="247" width="1150" height="178" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_246_1152_180"><rect x="24" y="246" width="1152" height="180" rx="24"/></clipPath><circle cx="1156" cy="266" r="96" fill="url(#glow-teal)" clip-path="url(#clip_24_246_1152_180)"/>
+<text x="60" y="288" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="1.8">CONTACT</text>
+<text x="60" y="328" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="800" fill="#0C2C49">Start with a description of the work.</text>
+<text x="60" y="362" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#475569">Write what the business does, what you record or publish by hand today,</text>
+<text x="60" y="384" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#475569">and which part of the week you would rather automate.</text>
+<rect x="786" y="314" width="164" height="44" rx="22" fill="url(#navy-btn)" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="868" y="341" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Email Taktis &#8594;</text>
+<rect x="964" y="320" width="184" height="44" rx="22" fill="#0C2C49" fill-opacity="0.07"/><rect x="964" y="314" width="184" height="44" rx="22" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="965" y="315" width="182" height="42" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<text x="1056" y="341" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0C2C49" text-anchor="middle">What to include</text>
+</svg>

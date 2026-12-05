@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="276" height="196" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="276" height="196" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="274" height="194" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_24_276_196"><rect x="24" y="24" width="276" height="196" rx="18"/></clipPath><circle cx="280" cy="44" r="96" fill="url(#glow-teal)" clip-path="url(#clip_24_24_276_196)"/>
+<rect x="44" y="44" width="38" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="63" y="59" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0D9488" text-anchor="middle">01</text>
+<text x="280" y="59" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<text x="44" y="100" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#0C2C49">Discussion</text>
+<text x="44" y="130" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">What the business does, what is</text>
+<text x="44" y="150" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">tracked by hand, and which cost</text>
+<text x="44" y="170" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">workflows time.</text>
+<rect x="316" y="30" width="276" height="196" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="316" y="24" width="276" height="196" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="317" y="25" width="274" height="194" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_316_24_276_196"><rect x="316" y="24" width="276" height="196" rx="18"/></clipPath><circle cx="572" cy="44" r="96" fill="url(#glow-sky)" clip-path="url(#clip_316_24_276_196)"/>
+<rect x="336" y="44" width="38" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="355" y="59" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0284C7" text-anchor="middle">02</text>
+<text x="572" y="59" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<text x="336" y="100" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#0C2C49">Proposal</text>
+<text x="336" y="130" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">Scope, modules, price, and terms</text>
+<text x="336" y="150" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">support agreed in writing before</text>
+<text x="336" y="170" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">work starts.</text>
+<rect x="608" y="30" width="276" height="196" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="608" y="24" width="276" height="196" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="609" y="25" width="274" height="194" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_608_24_276_196"><rect x="608" y="24" width="276" height="196" rx="18"/></clipPath><circle cx="864" cy="44" r="96" fill="url(#glow-indigo)" clip-path="url(#clip_608_24_276_196)"/>
+<rect x="628" y="44" width="38" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="647" y="59" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#4F46E5" text-anchor="middle">03</text>
+<text x="864" y="59" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94A3B8" text-anchor="end">&#8594;</text>
+<text x="628" y="100" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#0C2C49">Build</text>
+<text x="628" y="130" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">The system is built and against</text>
+<text x="628" y="150" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">integrated the agreed scope.</text>
+<rect x="900" y="30" width="276" height="196" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="900" y="24" width="276" height="196" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="901" y="25" width="274" height="194" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_900_24_276_196"><rect x="900" y="24" width="276" height="196" rx="18"/></clipPath><circle cx="1156" cy="44" r="96" fill="url(#glow-navy)" clip-path="url(#clip_900_24_276_196)"/>
+<rect x="920" y="44" width="38" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="939" y="59" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0C2C49" text-anchor="middle">04</text>
+<text x="1156" y="59" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94A3B8" text-anchor="end">&#10003;</text>
+<text x="920" y="100" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#0C2C49">Install &amp; handover</text>
+<text x="920" y="130" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">Installed in your business with</text>
+<text x="920" y="150" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="#475569">SOPs and team walkthroughs.</text>
+</svg>

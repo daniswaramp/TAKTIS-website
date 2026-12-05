@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 298" width="1200" height="298" fill="none">
+  <defs>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="glass-sub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.86"/>
+    </linearGradient>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-navy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+<rect x="24" y="30" width="548" height="250" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="24" y="24" width="548" height="250" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="25" y="25" width="546" height="248" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_24_24_548_250"><rect x="24" y="24" width="548" height="250" rx="18"/></clipPath><circle cx="552" cy="44" r="96" fill="url(#glow-sky)" clip-path="url(#clip_24_24_548_250)"/>
+<rect x="48" y="48" width="268" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="64" y="66" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="0.8">A · OPERATIONS &amp; FULFILLMENT</text>
+<text x="48" y="110" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Warehouse stock, SKU mutations, and goods receiving recorded once.</text>
+<text x="48" y="146" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Production tracking from raw materials to finished output.</text>
+<text x="48" y="182" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Web control panels and custom backends built around your workflow.</text>
+<text x="48" y="218" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Movement and output history you can inspect anytime.</text>
+<rect x="628" y="30" width="548" height="250" rx="18" fill="#0C2C49" fill-opacity="0.07"/><rect x="628" y="24" width="548" height="250" rx="18" fill="url(#glass-fill)" stroke="#CBD5E1" stroke-opacity="0.75" stroke-width="1.2"/><rect x="629" y="25" width="546" height="248" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/><clipPath id="clip_628_24_548_250"><rect x="628" y="24" width="548" height="250" rx="18"/></clipPath><circle cx="1156" cy="44" r="96" fill="url(#glow-teal)" clip-path="url(#clip_628_24_548_250)"/>
+<rect x="652" y="48" width="268" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="668" y="66" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#0F766E" letter-spacing="0.8">B · SALES, CONTENT &amp; SERVICE</text>
+<text x="652" y="110" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Sales &amp; order automation pipelines with invoicing and follow-ups.</text>
+<text x="652" y="146" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Multi-channel content production and scheduled publishing.</text>
+<text x="652" y="182" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  Centralized CRM for leads, customer records, and retention.</text>
+<text x="652" y="218" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#475569">•  24/7 AI customer service chatbots across WhatsApp, Telegram, and Web.</text>
+<text x="600" y="156" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22" font-weight="700" fill="#0D9488" text-anchor="middle">&#8594;</text>
+</svg>
