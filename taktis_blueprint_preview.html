@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taktis — Light Swiss Blueprint</title>
+  <link rel="icon" type="image/svg+xml" href="assets/taktis-favicon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#060E1A', 900: '#0C2C49', 800: '#133C61' },
+            teal: { 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-snap-type: y proximity;
+      overflow-anchor: none;
+    }
+    @media (min-width: 1024px) and (min-height: 760px) {
+      html.home-snap {
+        scroll-snap-type: y mandatory;
+      }
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0C2C49;
+      overflow-x: hidden;
+    }
+    @keyframes meshDrift {
+      0%, 100% { background-position: 0% 0%, 100% 20%, 50% 100%, 0 0, 0 0; }
+      50% { background-position: 18% 12%, 82% 38%, 35% 84%, 0 0, 0 0; }
+    }
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(ellipse 55% 45% at 15% 15%, rgba(20, 184, 166, 0.09), transparent 70%),
+        radial-gradient(ellipse 50% 42% at 86% 24%, rgba(56, 189, 248, 0.085), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 52% 88%, rgba(99, 102, 241, 0.075), transparent 72%),
+        linear-gradient(to right, rgba(12, 44, 73, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 44, 73, 0.045) 1px, transparent 1px);
+      background-size: 130% 130%, 130% 130%, 130% 130%, 32px 32px, 32px 32px;
+      animation: meshDrift 18s ease-in-out infinite;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.47);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px -6px rgba(12, 44, 73, 0.10);
+    }
+    .rail-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0F766E;
+    }
+    /* Standardized G2 Card & Surface System */
+    .g2-lg { border-radius: 24px; }
+    .g2-md { border-radius: 18px; }
+    .g2-sm { border-radius: 12px; }
+    .t-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 42px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      padding: 24px;
+    }
+    .t-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 26px -10px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      padding: 24px;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .t-card::after {
+      content: '';
+      position: absolute;
+      top: -38px;
+      right: -38px;
+      width: 124px;
+      height: 124px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--card-glow, rgba(13, 148, 136, 0.18)) 0%, transparent 70%);
+      opacity: 0.72;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      pointer-events: none;
+    }
+    .t-card:hover {
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow: 0 16px 34px -10px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .t-card:hover::after {
+      opacity: 1;
+      transform: scale(1.9);
+    }
+    .t-panel .t-card {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .t-subcard {
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      padding: 16px;
+    }
+    .btn-primary-navy {
+      border-radius: 9999px !important;
+      background: radial-gradient(circle at 22% 15%, #133E64 0%, #0C2C49 70%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(13, 148, 136, 0.42) !important;
+      box-shadow: 0 10px 24px -6px rgba(12, 44, 73, 0.47), 0 0 20px -4px rgba(13, 148, 136, 0.36);
+      transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .btn-primary-navy:hover {
+      transform: translateY(-1.5px);
+      border-color: rgba(20, 184, 166, 0.68) !important;
+      box-shadow: 0 14px 30px -6px rgba(12, 44, 73, 0.48), 0 0 26px -2px rgba(20, 184, 166, 0.50);
+    }
+    .btn-crystal {
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.38) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 0 0 1px rgba(12, 44, 73, 0.14), 0 6px 16px -6px rgba(12, 44, 73, 0.12);
+      color: #0C2C49 !important;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 180ms ease;
+    }
+    .btn-crystal:hover {
+      transform: translateY(-1.5px);
+      background: rgba(255, 255, 255, 0.58) !important;
+    }
+    .t-anchor {
+      border-radius: 24px;
+      background-color: #0C2C49;
+      border: 1px solid #133C61;
+      color: #FFFFFF;
+    }
+    .t-frosted {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 20px 48px -16px rgba(12, 44, 73, 0.12),
+        0 8px 24px -8px rgba(13, 148, 136, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .flow-line {
+      stroke-dasharray: 4 4;
+      animation: flowDash 1.8s linear infinite;
+    }
+    /* Full-width desktop sections with seamless scroll-snap & eased in/out */
+    html.home-snap main > section,
+    html.home-snap footer {
+      scroll-snap-align: start;
+      scroll-margin-top: 64px;
+    }
+    html.home-snap main > section {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Page Switch Transition */
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: pageFadeIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    /* Micro-interactions */
+    @keyframes isoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .iso-float {
+      animation: isoFloat 5.5s ease-in-out infinite;
+    }
+    /* Unified Interactive Button & Glow Menu System (No 3D Flip) */
+    .btn-micro,
+    .glow-item,
+    .lang-btn,
+    #mobile-menu-btn,
+    .link-micro {
+      position: relative;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.2s ease;
+    }
+    .btn-micro:hover,
+    .glow-item:hover,
+    .lang-btn:hover,
+    #mobile-menu-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 22px -6px rgba(20, 184, 166, 0.32), 0 4px 12px -4px rgba(12, 44, 73, 0.14);
+    }
+    .btn-micro:active,
+    .glow-item:active,
+    .lang-btn:active,
+    #mobile-menu-btn:active,
+    .link-micro:active {
+      transform: translateY(0) scale(0.97);
+    }
+    .link-micro:hover {
+      transform: translateX(3px);
+      text-shadow: 0 0 12px rgba(20, 184, 166, 0.28);
+    }
+    .glow-nav-wrap {
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.47);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 22px -6px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      padding: 4px;
+    }
+    .glow-item {
+      border-radius: 9999px;
+      padding: 7px 14px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .glow-aura {
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      transform: scale(0.9);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-item:hover .glow-aura,
+    .glow-item[aria-current="page"] .glow-aura {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    .glow-item > .glow-label {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .glow-item[aria-current="page"] {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 10px -2px rgba(12, 44, 73, 0.12), inset 0 0 0 1px rgba(13, 148, 136, 0.28);
+      color: #0C2C49;
+      font-weight: 700;
+    }
+    .snap-sec {
+      overflow-x: clip;
+    }
+    .snap-sec .anim-el {
+      will-change: opacity, transform, filter;
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--stagger, 0ms);
+    }
+    .anim-hero .anim-left { opacity: 0; transform: translateX(-36px); }
+    .anim-hero .anim-right { opacity: 0; transform: translateX(36px) scale(0.97); }
+    .anim-hero .anim-bottom { opacity: 0; transform: translateY(24px); }
+    .anim-hero.in-view .anim-left,
+    .anim-hero.in-view .anim-right,
+    .anim-hero.in-view .anim-bottom { opacity: 1; transform: translate(0) scale(1); }
+
+    .anim-pairs .anim-head { opacity: 0; transform: translateY(-20px); }
+    .anim-pairs .anim-card { opacity: 0; transform: perspective(900px) rotateX(8deg) translateY(26px); }
+    .anim-pairs.in-view .anim-head,
+    .anim-pairs.in-view .anim-card { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); }
+
+    .anim-modules .anim-head { opacity: 0; transform: translateX(-24px); }
+    .anim-modules .anim-card { opacity: 0; transform: scale(0.92) translateY(20px); }
+    .anim-modules.in-view .anim-head,
+    .anim-modules.in-view .anim-card { opacity: 1; transform: scale(1) translateY(0); }
+
+    .anim-flow .anim-head { opacity: 0; transform: translateY(18px); }
+    .anim-flow .anim-card { opacity: 0; transform: translateX(-24px) skewX(-2deg); }
+    .anim-flow.in-view .anim-head,
+    .anim-flow.in-view .anim-card { opacity: 1; transform: translateX(0) skewX(0deg); }
+
+    .anim-path .anim-head { opacity: 0; transform: scale(0.96); }
+    .anim-path .anim-card { opacity: 0; transform: translateY(26px); }
+    .anim-path.in-view .anim-head,
+    .anim-path.in-view .anim-card { opacity: 1; transform: translateY(0) scale(1); }
+
+    .anim-spec .anim-head { opacity: 0; transform: translateX(-28px); }
+    .anim-spec .anim-card { opacity: 0; transform: translateX(28px); }
+    .anim-spec.in-view .anim-head,
+    .anim-spec.in-view .anim-card { opacity: 1; transform: translateX(0); }
+
+    .anim-cta .anim-focus { opacity: 0; transform: translateY(30px) scale(0.96); filter: blur(3px); }
+    .anim-cta.in-view .anim-focus { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    .anim-footer .anim-foot { opacity: 0; transform: translateY(16px); }
+    .anim-footer.in-view .anim-foot { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, html.home-snap { scroll-snap-type: none; scroll-behavior: auto; }
+      .snap-sec .anim-el, .page-enter, .iso-float { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; animation: none !important; }
+    }
+  
+    .site-footer {
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 -10px 30px -8px rgba(12, 44, 73, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    #chapter-badge {
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 20px -4px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    #mobile-nav {
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 44px -10px rgba(12, 44, 73, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .cta-wrap { position: relative; }
+    .cta-ambient {
+      position: absolute;
+      inset: 14px 28px -10px 28px;
+      background: linear-gradient(120deg, rgba(12, 44, 73, 0.14), rgba(13, 148, 136, 0.20), rgba(2, 132, 199, 0.14));
+      filter: blur(28px);
+      border-radius: 32px;
+      pointer-events: none;
+    }
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 34px 32px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 46px -12px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .table-wrap {
+      border-radius: 22px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 42px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+  
+    .glass-nav.is-scrolled {
+      box-shadow: 0 12px 32px -6px rgba(12, 44, 73, 0.14), 0 2px 10px -2px rgba(13, 148, 136, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .glow-item[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 9999px;
+      background: #0D9488;
+      z-index: 2;
+    }
+    .lang-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px -4px rgba(12, 44, 73, 0.12), inset 0 1px 2px rgba(12, 44, 73, 0.05);
+      gap: 2px;
+    }
+    .lang-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 6px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .lang-switcher[data-active="id"] .lang-thumb {
+      transform: translateX(100%);
+    }
+    .lang-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: #64748B;
+      min-width: 38px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .lang-btn.is-active { color: #0C2C49; }
+    .chapter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #0D9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+      flex-shrink: 0;
+    }
+    .strip-wrap { position: relative; }
+    .strip-glow {
+      position: absolute;
+      inset: 12px 40px -10px 40px;
+      background: linear-gradient(90deg, rgba(12, 44, 73, 0.14), rgba(13, 148, 136, 0.18), rgba(2, 132, 199, 0.14));
+      filter: blur(24px);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .flow-band {
+      position: relative;
+      z-index: 1;
+      border-radius: 24px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 40px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .flow-step {
+      text-align: left;
+      border-radius: 14px;
+      padding: 13px 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 2px 8px -2px rgba(12, 44, 73, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    .flow-step:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(13, 148, 136, 0.45);
+    }
+    .flow-step.is-active {
+      border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 85% 15%, rgba(13, 148, 136, 0.22), rgba(255, 255, 255, 0.85) 70%);
+      box-shadow: 0 8px 20px -6px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .faq-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 26px -10px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .faq-card.is-open {
+      border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 90% 15%, rgba(13, 148, 136, 0.18), rgba(255, 255, 255, 0.56) 65%);
+    }
+    .faq-card .faq-body { display: none; }
+    .faq-card.is-open .faq-body { display: block; }
+    .faq-card .faq-icon { transition: transform 180ms ease; }
+    .faq-card.is-open .faq-icon { transform: rotate(45deg); color: #0D9488; }
+    .sync-node {
+      border-radius: 14px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 2px 8px -2px rgba(12, 44, 73, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .sync-node:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.92); }
+    .sync-node.is-synced {
+      border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.20), rgba(255, 255, 255, 0.88) 70%);
+      box-shadow: 0 8px 20px -6px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .path-card.is-active::after, .module-card.is-selected::after {
+      opacity: 1;
+      transform: scale(2.8);
+    }
+    .dispatch-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 44px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .dispatch-card::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 180px;
+      height: 180px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #footer-lang-note {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.47);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- Sticky Full-Width Header -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/90">
+    <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 py-3 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="#hero" class="shrink-0 flex items-center">
+          <img src="assets/taktis-logo-header.svg" alt="TAKTIS" class="h-8 sm:h-9 w-auto" />
+        </a>
+        <span id="chapter-badge" class="hidden sm:inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-navy-900">
+          <span class="chapter-dot" aria-hidden="true"></span>
+          <span id="chapter-badge-text">01 / Home</span>
+        </span>
+      </div>
+
+      <!-- Clean Navigation -->
+      <nav id="main-nav" class="hidden lg:flex items-center gap-1 glow-nav-wrap text-xs font-medium text-slate-600">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Language Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="lang-switcher" class="lang-switcher font-mono text-xs" data-active="en" role="group" aria-label="Language switcher">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" data-lang="en" class="lang-btn is-active font-semibold" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" class="lang-btn font-semibold" aria-pressed="false">ID</button>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="inline-flex lg:hidden items-center justify-center rounded-full border border-white/95 bg-white/47 backdrop-blur-md p-2 text-navy-900 shadow-sm">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden mx-3 mb-3 rounded-[20px] px-4 py-4 space-y-2"></div>
+  </header>
+
+  <main id="page-root" class="blueprint-grid w-full min-h-screen">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Full-Width Footer -->
+  <footer class="snap-sec anim-footer site-footer py-10">
+    <div class="anim-el anim-foot w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <img src="assets/taktis-logo-footer.svg" alt="TAKTIS — Solusi Operasional Bisnis" class="h-11 sm:h-12 w-auto" />
+      </div>
+      <div id="footer-index" class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-slate-600"></div>
+      <div class="text-xs text-slate-600 space-y-1 md:text-right">
+        <div id="footer-lang-note">English and Bahasa Indonesia</div>
+        <!-- Provisional email (DECISION-LOG D9) -->
+        <div><a href="mailto:daniswaramp@gmail.com" class="font-mono font-semibold text-navy-900 hover:text-teal-700 underline">daniswaramp@gmail.com</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const EMAIL = 'daniswaramp@gmail.com';
+    const state = { lang: 'en', page: 'home' };
+
+    const NAV_LABELS = {
+      en: [
+        ['home', 'Home'], ['capabilities', 'Capabilities'], ['how-it-works', 'How it works'],
+        ['approach', 'Approach'], ['about', 'About'], ['contact', 'Contact']
+      ],
+      id: [
+        ['home', 'Beranda'], ['capabilities', 'Kapabilitas'], ['how-it-works', 'Cara kerja'],
+        ['approach', 'Pendekatan'], ['about', 'Tentang'], ['contact', 'Kontak']
+      ]
+    };
+
+        // Official Glass-like 3D Isometric Module Vectors (pulled from Notion)
+    const NOTION_ISO = {
+      '01': "assets/iso-module-01.svg",
+      '02': "assets/iso-module-02.svg",
+      '03': "assets/iso-module-03.svg",
+      '04': "assets/iso-module-04.svg",
+      '05': "assets/iso-module-05.svg",
+      '06': "assets/iso-module-06.svg",
+      '07': "assets/iso-module-07.svg"
+    };
+    const isoImg = (k, alt, cls = 'w-20 h-20') => `<img src="${NOTION_ISO[k]}" alt="${alt}" class="${cls} object-contain iso-float" />`;
+    const iso3DRack = () => isoImg('01', 'Warehouse & Stock');
+    const iso3DConveyor = () => isoImg('02', 'Production Tracking');
+    const iso3DPanel = () => isoImg('03', 'Web, API & TAKTIS Core');
+    const iso3DSales = () => isoImg('04', 'Sales & Orders');
+    const iso3DMedia = () => isoImg('05', 'Content Automation');
+    const iso3DCylinder = () => isoImg('06', 'CRM & Database');
+    const iso3DAINode = () => isoImg('07', 'AI Chatbot & Service');
+
+    const ISO_SVGS = {
+      home: `
+        <div class="w-full flex items-center justify-center">
+          <img src="assets/iso-hero-home.svg" alt="TAKTIS operational flow" class="w-full h-auto max-h-[540px] object-contain drop-shadow-[0_18px_36px_rgba(12,44,73,0.08)]" />
+        </div>
+      `,
+
+      capabilities: `
+        <div class="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 items-stretch">
+          ${[
+            ['01', 'Warehouse', 'Stock & SKU', iso3DRack()],
+            ['02', 'Production', 'Stage Track', iso3DConveyor()],
+            ['03', 'Web & API', 'Control Panel', iso3DPanel()],
+            ['04', 'Sales Flow', 'Orders & Inv', iso3DSales()],
+            ['05', 'Content', 'Auto-Publish', iso3DMedia()],
+            ['06', 'CRM', 'Leads & Data', iso3DCylinder()],
+            ['07', 'AI Chatbot', '24/7 Service', iso3DAINode()]
+          ].map(([num, title, sub, svg]) => `
+            <button type="button" data-mod-link="${num}" class="t-subcard btn-micro flex flex-col items-center justify-between text-center gap-2 !p-4 cursor-pointer hover:border-teal-500 focus:outline-none">
+              <span class="font-mono text-[10px] font-bold text-teal-700">${num}</span>
+              ${svg}
+              <div>
+                <div class="font-display text-xs font-bold text-navy-900 leading-tight">${title}</div>
+                <div class="font-mono text-[10px] text-slate-500 mt-0.5">${sub}</div>
+              </div>
+            </button>`).join('')}
+        </div>`,
+
+      'how-it-works': `
+        <div class="w-full flex items-center justify-center">
+          <img src="assets/iso-hero-how-it-works.svg" alt="TAKTIS Two-Lane Sync Architecture" class="w-full h-auto max-h-[600px] object-contain drop-shadow-[0_18px_36px_rgba(12,44,73,0.08)]" />
+        </div>`,
+
+      approach: `
+        <div class="w-full flex items-center justify-center">
+          <img src="assets/iso-hero-approach.svg" alt="TAKTIS 4-Step Delivery Path" class="w-full h-auto max-h-[240px] object-contain drop-shadow-[0_14px_28px_rgba(12,44,73,0.07)]" />
+        </div>`,
+
+      about: `
+        <div class="w-full flex items-center justify-center">
+          <img src="assets/iso-hero-about.svg" alt="TAKTIS Bilingual Partner Hub" class="w-full h-auto max-h-[220px] object-contain drop-shadow-[0_14px_28px_rgba(12,44,73,0.07)]" />
+        </div>`,
+
+      contact: `
+        <div class="w-full flex items-center justify-center">
+          <img src="assets/iso-hero-contact.svg" alt="TAKTIS Direct Dispatch Terminal" class="w-full max-w-[260px] h-auto object-contain drop-shadow-[0_14px_28px_rgba(12,44,73,0.07)]" />
+        </div>`
+    };
+
+    const PAGES = {
+      en: {
+        home: {
+          chapter: '01 / Home',
+          h1: 'Operations, automation, and software, running as one system.',
+          lede: 'Taktis designs and builds end-to-end operational systems—from stock, warehouse, and production tracking to sales pipelines, content automation, CRM, and AI customer service—then installs them in your business.',
+          body: 'Hands-free automation is the point. Your workflows, channels, and records stay synchronized automatically so the day does not end with manual data re-entry.',
+          secLabel: 'See the operational flow',
+          secTarget: '#flow',
+          record: [
+            ['Scope', 'Warehouse, production, web & backend, sales pipelines, content automation, CRM, and AI service.'],
+            ['Channels', 'WhatsApp, Facebook, TikTok, YouTube, Telegram, and Web.'],
+            ['Next', 'An email, a discussion, then a written proposal.']
+          ],
+          flowBand: ['01 Warehouse & Stock', '02 Production Tracking', '03 Web, API & TAKTIS Core', '04 Sales & Orders', '05 Content Automation', '06 CRM & Database'],
+          sections: [
+            {
+              id: 'scope', rail: 'Scope', h2: 'Operations and growth on one shared record.',
+              lede: 'Back-office inventory and production sit on one side. Sales, customer service, and content distribution sit on the other. Taktis connects both sides so every channel reads the same source of truth.',
+              type: 'pairs',
+              pairs: [
+                { code: 'A', title: 'Operations & fulfillment', items: ['Warehouse stock, SKU mutations, and goods receiving recorded once.', 'Production tracking from raw materials to finished output.', 'Web control panels and custom backends built around your workflow.', 'Movement and output history you can inspect anytime.'] },
+                { code: 'B', title: 'Sales, content & service', items: ['Sales & order automation pipelines with invoicing and follow-ups.', 'Multi-channel content production and scheduled publishing.', 'Centralized CRM for leads, customer records, and retention.', '24/7 AI customer service chatbots across WhatsApp, Telegram, and Web.'] }
+              ]
+            },
+            {
+              id: 'capabilities', rail: 'Capabilities', h2: 'Seven modular systems across four core capabilities.',
+              lede: 'Every engagement combines the exact modules your business needs—built around your workflow rather than forcing a rigid template.',
+              type: 'modules',
+              rows: [
+                ['SVC-01', 'Operational & content automation', 'Warehouse management, production tracking, sales pipelines, and automated multi-channel content distribution.', ['Built for the way your business already moves.', 'Connected to WhatsApp, TikTok, Facebook, YouTube, Telegram, and Web.']],
+                ['SVC-02', 'Custom web & software', 'Static or dynamic websites, internal control panels, and API-ready backends where off-the-shelf tools fall short.', ['Built around your process, not a template.', 'Fits alongside the tools you already use.']],
+                ['SVC-03', 'Process design & CRM', 'Workflow mapping, centralized customer databases, and automated lead retention before any code is written.', ['Drawn before anything is built.', 'Removes redundant manual steps first.']],
+                ['SVC-04', 'AI customer service & consultation', '24/7 AI chatbots paired with a structured consultation to map where automation creates the highest leverage.', ['English or Bahasa Indonesia.', 'Ends with a written proposal if the work fits.']]
+              ],
+              linkText: 'Explore all 7 modular systems', linkPage: 'capabilities'
+            },
+            {
+              id: 'flow', rail: 'Flow', h2: 'From goods in and production to orders, content, and service.',
+              lede: 'Operations move inventory and production. Commercial pipelines move orders, content, and customer conversations. Both lanes write to the same record.',
+              type: 'twoLane',
+              laneA: { title: 'Lane A · Operations & infrastructure', nodes: [['01', 'Warehouse & Stock', 'Goods in, SKU mutations, and real-time stock.'], ['02', 'Production Tracking', 'Stage-by-stage progress and output logs.'], ['03', 'Web & Control Panel', 'Fast web apps and unified operational dashboards.']] },
+              handoff: 'Every order, stock change, and customer inquiry updates one shared record in real time.',
+              laneB: { title: 'Lane B · Sales, content & service', nodes: [['04', 'Sales & Orders', 'Order capture, invoicing, and automated follow-ups.'], ['05', 'Content Automation', 'Automated production and multi-channel scheduling.'], ['06', 'CRM & AI Chatbot', 'Centralized leads and 24/7 AI customer responses.']] },
+              linkText: 'Read the full workflow', linkPage: 'how-it-works'
+            },
+            {
+              id: 'engagement', rail: 'Engagement', h2: 'How a project runs.',
+              lede: 'Four steps in a fixed order. Nothing is built before the first two are finished.',
+              type: 'pathBand',
+              steps: [
+                ['01', 'Discussion', 'What the business does, what is tracked by hand, and which workflows cost the most time.'],
+                ['02', 'Proposal', 'Scope, modules, price, and support terms agreed in writing before work starts.'],
+                ['03', 'Build', 'The system is built and integrated against the agreed scope.'],
+                ['04', 'Install & handover', 'Installed in your business with SOPs and team walkthroughs.']
+              ],
+              linkText: 'Read the approach', linkPage: 'approach'
+            },
+            {
+              id: 'support', rail: 'Support', h2: 'Support belongs to the service tier.',
+              body: 'Systems delivered through a consultation and a proposal carry up to two years of warranty and free maintenance. That support applies to the service tier, and it is agreed before work starts.',
+              type: 'spec',
+              specs: [['Tier', 'Service, built for one business.'], ['Warranty', 'Up to 2 years.'], ['Maintenance', 'Free, within the service tier.']]
+            },
+            {
+              id: 'contact', rail: 'Contact', h2: 'Start with a description of the work.',
+              body: 'Write what the business does, what you record or publish by hand today, and which part of the week you would rather automate. A discussion follows, and a proposal after that.',
+              type: 'cta', secText: 'What to include in your message'
+            }
+          ]
+        },
+        capabilities: {
+          chapter: '02 / Capabilities',
+          h1: 'Seven modular systems. Built around your business.',
+          lede: 'Taktis works as an IT solution and automation partner for UMKM, startups, and growing businesses. Each module below can stand alone or connect into one unified suite.',
+          body: 'Nothing here is a rigid ready-made box. Scope and price are agreed in writing after understanding your workflow.',
+          secLabel: 'See the 7-module index', secTarget: '#modules',
+          record: [['Scope', 'Warehouse, production, web, sales, content, CRM, AI chatbot.'], ['Channels', 'WhatsApp, Facebook, TikTok, YouTube, Telegram, Web.'], ['Price', 'Agreed in the proposal. No prices on this site.']],
+          flowBand: ['01–02 Operations', '03 Web & Backend', '04–05 Growth', '06–07 CRM & AI'],
+          sections: [
+            {
+              id: 'modules', rail: 'Modules', h2: 'The 7-module operational suite.',
+              lede: 'An engagement selects the modules your business needs. Every module is configured and connected to your existing channels.',
+              type: 'table',
+              headers: ['Code', 'Module', 'Domain', 'Scope'],
+              tableRows: [
+                ['01', 'Warehouse Management System', 'Operations', 'Real-time stock control, warehouse mutations & SKU tracking'],
+                ['02', 'Production Tracking System', 'Operations', 'Monitor production stages and output per phase'],
+                ['03', 'Static / Dynamic Website + Backend', 'Platform', 'Fast, secure web apps and API-ready backend systems'],
+                ['04', 'Sales & Order Automation Pipeline', 'Commerce', 'Automated order flow, invoicing & customer follow-up'],
+                ['05', 'Content Production & Automation', 'Marketing', 'Automated multi-channel content production & publishing'],
+                ['06', 'Customer Relationship Management (CRM)', 'Customers', 'Centralized customer database, leads & retention'],
+                ['07', 'Chatbot for Customer Services', 'Service', 'AI-powered 24/7 automated customer responses']
+              ],
+              note: 'All modules support API and webhook integrations across WhatsApp, Facebook, TikTok, YouTube, Telegram, and Web Pages.'
+            },
+            {
+              id: 'agreement', rail: 'Agreement', h2: 'How scope and price are agreed.',
+              body: 'No prices appear on this site. A discussion establishes what the work is; the proposal then sets scope, price and support in writing. Work starts after that, not before.',
+              type: 'spec',
+              specs: [['Price', 'Agreed in the proposal. Not published.'], ['Scope', 'Written, with the selected modules named by code.'], ['Support', 'Up to 2 years warranty and free maintenance on the service tier.'], ['Start', 'After the proposal is agreed.']]
+            },
+            {
+              id: 'contact', rail: 'Contact', h2: 'Describe the work, and the proposal follows.',
+              body: 'Say what the business does and which workflows are still manual. If the fit is unclear, the discussion will say so.',
+              type: 'cta', secText: 'What to include in your message'
+            }
+          ]
+        },
+        'how-it-works': {
+          chapter: '03 / How it works',
+          h1: 'From operations and production to sales, content, and service.',
+          lede: 'Six stages across two connected lanes. Each stage removes manual re-entry and keeps every channel in sync.',
+          body: 'The handoff between back-office operations and customer-facing channels is where manual businesses usually lose time.',
+          secLabel: 'See the approach', secPage: 'approach',
+          record: [['Lanes', 'Operations & infrastructure; sales, content & service.'], ['Stages', 'Six, numbered 01 to 06.'], ['Integration', 'API & webhook ready across 6+ channels.']],
+          sections: [
+            {
+              id: 'map', rail: 'Map', h2: 'The whole flow, lane A to lane B.',
+              lede: 'Lane A manages stock, production, and web control panels. Lane B drives orders, content distribution, and AI customer service.',
+              type: 'twoLane',
+              laneA: { title: 'Lane A · Operations & platform', nodes: [['01', 'Warehouse & Stock', 'Goods in, SKU & mutations'], ['02', 'Production Tracking', 'Stage progress & output'], ['03', 'Web & Control Panel', 'Centralized dashboard & API']] },
+              handoff: 'Every stage writes to the same operational record, triggering notifications and updates automatically.',
+              laneB: { title: 'Lane B · Sales, content & service', nodes: [['04', 'Sales & Orders', 'Order capture & invoicing'], ['05', 'Content Automation', 'Multi-channel publishing'], ['06', 'CRM & AI Chatbot', 'Leads & 24/7 customer care']] }
+            },
+            { id: 'questions', rail: 'Questions', h2: 'Questions the system answers.', lede: 'Operational clarity without chasing spreadsheets or manual chat logs.', type: 'questions', items: ['How many units of this SKU are in the warehouse right now?', 'Which production batch is currently at finishing stage?', 'Which orders are confirmed, invoiced, or awaiting follow-up?', 'What content is scheduled across TikTok, IG, and YouTube today?', 'Which leads have not been followed up in CRM?', 'How did the AI chatbot handle customer inquiries overnight?'], note: 'Any custom operational question is mapped during the consultation before the proposal.' },
+            { id: 'contact', rail: 'Contact', h2: 'Bring the flow, not a brief.', body: 'Describe the stage where manual work piles up. That is enough to start a discussion.', type: 'cta', secText: 'What to include in your message' }
+          ]
+        },
+        approach: {
+          chapter: '04 / Approach',
+          h1: 'Discussion, proposal, build, install.',
+          lede: 'Four steps in a fixed order. The first two decide whether the last two should happen at all.',
+          body: 'Taktis implements and installs the system in your business. Nothing in that path is a commitment until the proposal is agreed.',
+          secLabel: 'Read the support terms', secTarget: '#support',
+          record: [['Step 1', 'Discussion. No price agreed yet.'], ['Step 2', 'Proposal. Scope and price in writing.'], ['Steps 3–4', 'Build, then install in your business.']],
+          sections: [
+            { id: 'path', rail: 'Path', h2: 'What you hold at the end of each step.', lede: 'Each step produces something concrete you can review.', type: 'pathBand', steps: [['01', 'Discussion', 'Notes on manual bottlenecks and target integrations.'], ['02', 'Proposal', 'Scope, modules, price and support terms in writing.'], ['03', 'Build', 'The system, built and tested against the proposal.'], ['04', 'Install', 'Installed in your business with team walkthroughs.']] },
+            { id: 'support', rail: 'Support', h2: 'Support terms.', lede: 'Systems that go through consultation and a proposal carry up to two years of warranty and free maintenance.', body: 'Those terms belong to the service tier and are stated in the proposal.', type: 'spec', specs: [['Tier', 'Service, built for one business.'], ['Warranty', 'Up to 2 years.'], ['Maintenance', 'Free, within the tier.'], ['Condition', 'Consultation and proposal first.']] },
+            { id: 'contact', rail: 'Contact', h2: 'Start with the discussion.', body: 'Write what the business does and where manual work slows you down.', type: 'cta', secText: 'What to include in your message' }
+          ]
+        },
+        about: {
+          chapter: '05 / About',
+          h1: 'An IT solution and automation partner for UMKM, startups, and growing businesses.',
+          lede: 'Taktis builds operational, web, content, and AI automation systems—and installs them directly into the business that will run them.',
+          body: 'The work is hands-free system automation, so owners can focus on growing the business rather than repeating manual admin.',
+          secLabel: 'See how a project runs', secPage: 'approach',
+          record: [['Work', 'Automation, web & backend, process design, AI service.'], ['Language', 'English and Bahasa Indonesia.']],
+          sections: [
+            { id: 'what', rail: 'What Taktis is', h2: 'What Taktis is.', body: 'The offer is a service. Each system is built around the business that will run it, and installed there.', type: 'spec', specs: [['Service', 'Individually built systems. Price agreed in the proposal.'], ['Path', 'Consultation, then proposal, then implementation and install.'], ['Support', 'Up to 2 years warranty and free maintenance on the service tier.'], ['Language', 'English and Bahasa Indonesia.']] },
+            { id: 'principles', rail: 'Principles', h2: 'Four principles.', lede: 'How the work is done, in four rules.', type: 'ordered', items: [['01 Map before automate.', 'Redundant manual steps are removed before any workflow is automated.'], ['02 One shared record.', 'Warehouse, production, sales, CRM, and content stay aligned on one source of truth.'], ['03 The owner keeps the decisions.', 'The system executes and reports; strategic calls remain yours.'], ['04 Handover means it runs.', 'Installed where the work happens, with your team shown how to run it.']] },
+            { id: 'contact', rail: 'Contact', h2: 'Write to Taktis.', body: 'Say what the business does and which workflows are still manual.', type: 'cta', secText: 'What to include in your message' }
+          ]
+        },
+        contact: {
+          chapter: '06 / Contact',
+          h1: 'Write to Taktis.',
+          lede: 'One address, read by the person who will answer it.',
+          body: 'Describe your business and the workflows you want to automate. English or Bahasa Indonesia.',
+          record: [['Email', EMAIL], ['Language', 'English and Bahasa Indonesia.'], ['After that', 'A reply, then a discussion.']],
+          sections: [
+            { id: 'email', rail: 'Email', h2: 'The address.', address: EMAIL, body: 'Write in English or Bahasa Indonesia. Detail helps us prepare a sharper discussion.', type: 'spec', specs: [['Channel', 'Email, one address.'], ['Language', 'English and Bahasa Indonesia.'], ['After that', 'A reply, then a discussion.']] },
+            { id: 'message', rail: 'Message', h2: 'What to include.', lede: 'Answering these five points lets us move straight into a focused discussion.', type: 'ordered', items: [['01 The business.', 'What you sell or produce, and your current scale.'], ['02 What is manual.', 'Which records, orders, content, or replies are still handled by hand.'], ['03 Where it breaks.', 'Where delays, stock mismatches, or missed follow-ups happen.'], ['04 What you use now.', 'Spreadsheets, POS, WhatsApp, social channels, or web tools.'], ['05 Your language.', 'English or Bahasa Indonesia.']] }
+          ]
+        }
+      },
+      id: {
+        home: {
+          chapter: '01 / Beranda',
+          h1: 'Operasional, otomatisasi, dan perangkat lunak berjalan dalam satu sistem.',
+          lede: 'Taktis merancang dan membangun sistem operasional menyeluruh—mulai dari stok, gudang, dan pelacakan produksi hingga alur penjualan, otomatisasi konten, CRM, dan chatbot AI—lalu memasangnya di bisnis Anda.',
+          body: 'Otomatisasi tanpa pengawasan manual adalah tujuannya. Alur kerja, kanal komunikasi, dan catatan bisnis tersinkronisasi otomatis sehingga hari Anda tidak habis untuk input ulang.',
+          secLabel: 'Lihat alur operasional',
+          secTarget: '#flow',
+          record: [
+            ['Cakupan', 'Gudang, produksi, web & backend, alur penjualan, otomatisasi konten, CRM, dan layanan AI.'],
+            ['Kanal', 'WhatsApp, Facebook, TikTok, YouTube, Telegram, dan Web.'],
+            ['Langkah', 'Email, diskusi, lalu proposal tertulis.']
+          ],
+          flowBand: ['01 Gudang & Stok', '02 Pelacakan Produksi', '03 Web, API & Inti TAKTIS', '04 Penjualan & Pesanan', '05 Otomatisasi Konten', '06 CRM & Database'],
+          sections: [
+            {
+              id: 'scope', rail: 'Cakupan', h2: 'Operasional dan pertumbuhan dalam satu catatan bersama.',
+              lede: 'Inventaris dan produksi berada di satu sisi. Penjualan, layanan pelanggan, dan distribusi konten berada di sisi lain. Taktis menghubungkan keduanya agar setiap kanal membaca data yang sama.',
+              type: 'pairs',
+              pairs: [
+                { code: 'A', title: 'Operasional & produksi', items: ['Kontrol stok gudang, mutasi, dan SKU secara real-time.', 'Pantau progres produksi dan output di setiap tahap.', 'Website statis/dinamis, control panel, dan backend siap API.', 'Riwayat pergerakan dan produksi yang mudah ditelusuri.'] },
+                { code: 'B', title: 'Penjualan, konten & layanan', items: ['Otomatisasi alur pesanan, invoice, dan follow-up pelanggan.', 'Produksi dan distribusi konten multi-kanal terjadwal.', 'Sistem CRM terpusat untuk database pelanggan, leads & retensi.', 'Chatbot AI 24/7 untuk layanan pelanggan di WhatsApp, Telegram, dan Web.'] }
+              ]
+            },
+            {
+              id: 'capabilities', rail: 'Kapabilitas', h2: 'Tujuh modul sistem dalam empat kapabilitas utama.',
+              lede: 'Setiap proyek menggabungkan modul yang dibutuhkan bisnis Anda—dirancang mengikuti alur kerja nyata, bukan templat kaku.',
+              type: 'modules',
+              rows: [
+                ['SVC-01', 'Otomatisasi operasional & konten', 'Manajemen gudang, pelacakan produksi, alur penjualan, serta produksi & distribusi konten otomatis.', ['Dibangun mengikuti cara bisnis Anda berjalan.', 'Terhubung ke WhatsApp, TikTok, Facebook, YouTube, Telegram, dan Web.']],
+                ['SVC-02', 'Website & perangkat lunak khusus', 'Website cepat, control panel internal, dan backend siap integrasi API saat alat standar tidak lagi memadai.', ['Dibangun mengikuti proses Anda, bukan templat.', 'Berjalan selaras dengan alat yang sudah Anda pakai.']],
+                ['SVC-03', 'Desain proses & CRM', 'Pemetaan alur kerja, sentralisasi database pelanggan, dan retensi leads sebelum sistem dibangun.', ['Digambar sebelum apa pun dibangun.', 'Menghapus langkah manual yang tidak perlu lebih dulu.']],
+                ['SVC-04', 'Chatbot AI & konsultasi', 'Respon pelanggan otomatis 24/7 berbasis AI bersama konsultasi terstruktur untuk memetakan prioritas otomatisasi.', ['Bahasa Indonesia atau Inggris.', 'Berakhir dengan proposal tertulis jika cocok.']]
+              ],
+              linkText: 'Lihat seluruh 7 modul sistem', linkPage: 'capabilities'
+            },
+            {
+              id: 'flow', rail: 'Alur', h2: 'Dari gudang dan produksi hingga pesanan, konten, dan layanan.',
+              lede: 'Jalur operasional menggerakkan stok dan produksi. Jalur komersial menggerakkan pesanan, konten, dan percakapan pelanggan pada satu catatan yang sama.',
+              type: 'twoLane',
+              laneA: { title: 'Jalur A · Operasional & platform', nodes: [['01', 'Gudang & Stok', 'Barang masuk, SKU, dan mutasi real-time.'], ['02', 'Pelacakan Produksi', 'Progres tahap produksi dan output.'], ['03', 'Web & Control Panel', 'Dashboard terpusat dan integrasi API.']] },
+              handoff: 'Setiap pesanan, perubahan stok, dan pesan pelanggan memperbarui satu catatan yang sama secara real-time.',
+              laneB: { title: 'Jalur B · Penjualan, konten & layanan', nodes: [['04', 'Penjualan & Pesanan', 'Alur order, invoice, dan follow-up otomatis.'], ['05', 'Otomatisasi Konten', 'Produksi dan jadwal tayang multi-kanal.'], ['06', 'CRM & Chatbot AI', 'Database pelanggan & respon otomatis 24/7.']] },
+              linkText: 'Baca alur lengkapnya', linkPage: 'how-it-works'
+            },
+            {
+              id: 'engagement', rail: 'Langkah', h2: 'Cara sebuah proyek berjalan.',
+              lede: 'Empat langkah dengan urutan tetap. Tidak ada yang dibangun sebelum dua langkah pertama selesai.',
+              type: 'pathBand',
+              steps: [
+                ['01', 'Diskusi', 'Apa yang dijalankan bisnis, apa yang masih manual, dan alur mana yang paling menyita waktu.'],
+                ['02', 'Proposal', 'Cakupan, modul, harga, dan dukungan disepakati tertulis sebelum pekerjaan mulai.'],
+                ['03', 'Pembangunan', 'Sistem dibangun dan diintegrasikan sesuai cakupan yang disepakati.'],
+                ['04', 'Pemasangan & serah terima', 'Dipasang di bisnis Anda lengkap dengan SOP dan panduan tim.']
+              ],
+              linkText: 'Baca pendekatannya', linkPage: 'approach'
+            },
+            {
+              id: 'support', rail: 'Dukungan', h2: 'Dukungan termasuk dalam tingkat layanan.',
+              body: 'Sistem yang melewati konsultasi dan proposal membawa garansi hingga dua tahun serta perawatan gratis. Dukungan itu berlaku untuk tingkat layanan tersebut.',
+              type: 'spec',
+              specs: [['Tingkat', 'Layanan, dibangun untuk satu bisnis.'], ['Garansi', 'Hingga 2 tahun.'], ['Perawatan', 'Gratis, dalam tingkat layanan.']]
+            },
+            {
+              id: 'contact', rail: 'Kontak', h2: 'Mulai dari penjelasan tentang pekerjaannya.',
+              body: 'Tuliskan apa yang dijalankan bisnis, bagian mana yang masih dicatat atau diposting manual, dan apa yang ingin diotomatisasi. Setelah itu ada diskusi, lalu proposal.',
+              type: 'cta', secText: 'Apa yang perlu disertakan'
+            }
+          ]
+        },
+        capabilities: {
+          chapter: '02 / Kapabilitas',
+          h1: 'Tujuh modul sistem. Dibangun mengikuti bisnis Anda.',
+          lede: 'Taktis bekerja sebagai mitra solusi TI dan otomatisasi untuk UMKM, startup, dan bisnis berkembang. Setiap modul di bawah bisa berdiri sendiri atau terhubung menjadi satu ekosistem.',
+          body: 'Tidak ada paket kaku. Cakupan dan harga disepakati tertulis setelah memahami alur kerja Anda.',
+          secLabel: 'Lihat indeks 7 modul', secTarget: '#modules',
+          record: [['Cakupan', 'Gudang, produksi, web, penjualan, konten, CRM, chatbot AI.'], ['Kanal', 'WhatsApp, Facebook, TikTok, YouTube, Telegram, Web.'], ['Harga', 'Disepakati dalam proposal. Tidak ada harga di situs ini.']],
+          flowBand: ['01–02 Operasional', '03 Web & Backend', '04–05 Pertumbuhan', '06–07 CRM & AI'],
+          sections: [
+            {
+              id: 'modules', rail: 'Modul', h2: 'Daftar 7 modul operasional Taktis.',
+              lede: 'Setiap proyek memilih modul yang dibutuhkan bisnis Anda dan menghubungkannya ke kanal yang sudah Anda gunakan.',
+              type: 'table',
+              headers: ['Kode', 'Modul', 'Bidang', 'Cakupan'],
+              tableRows: [
+                ['01', 'Warehouse Management System', 'Operasional', 'Kontrol stok, mutasi gudang & SKU real-time'],
+                ['02', 'Production Tracking Management System', 'Operasional', 'Pantau progres produksi & output per tahap'],
+                ['03', 'Static / Dynamic Website + Backend', 'Platform', 'Web cepat, aman & siap integrasi API'],
+                ['04', 'Sales & Order Automation Pipeline', 'Penjualan', 'Otomasi alur order, invoice & follow-up'],
+                ['05', 'Content Production & Automation', 'Pemasaran', 'Produksi & distribusi konten multi-kanal otomatis'],
+                ['06', 'Customer Relationship Management (CRM)', 'Pelanggan', 'Database pelanggan, leads & retensi terpusat'],
+                ['07', 'Chatbot for Customer Services', 'Layanan', 'Respon pelanggan otomatis 24/7 berbasis AI']
+              ],
+              note: 'Seluruh modul mendukung integrasi API & webhook ke WhatsApp, Facebook, TikTok, YouTube, Telegram, dan Web Page.'
+            },
+            { id: 'agreement', rail: 'Kesepakatan', h2: 'Cara cakupan dan harga disepakati.', body: 'Tidak ada harga di situs ini. Diskusi menetapkan pekerjaannya; proposal kemudian menuliskan cakupan, harga, dan dukungan.', type: 'spec', specs: [['Harga', 'Disepakati dalam proposal. Tidak diterbitkan.'], ['Cakupan', 'Tertulis, dengan modul yang disebut memakai kode.'], ['Dukungan', 'Garansi hingga 2 tahun dan perawatan gratis pada tingkat layanan.'], ['Mulai', 'Setelah proposal disepakati.']] },
+            { id: 'contact', rail: 'Kontak', h2: 'Jelaskan pekerjaannya, proposal menyusul.', body: 'Sebutkan apa yang dijalankan bisnis dan alur mana yang masih manual.', type: 'cta', secText: 'Apa yang perlu disertakan' }
+          ]
+        },
+        'how-it-works': {
+          chapter: '03 / Cara kerja',
+          h1: 'Dari operasional dan produksi hingga penjualan, konten, dan layanan.',
+          lede: 'Enam tahap di dua jalur yang saling terhubung untuk menghapus input ulang manual.',
+          body: 'Titik serah terima antara operasional internal dan kanal pelanggan adalah tempat bisnis manual biasanya kehilangan waktu.',
+          secLabel: 'Lihat pendekatannya', secPage: 'approach',
+          record: [['Jalur', 'Operasional & platform; penjualan, konten & layanan.'], ['Tahap', 'Enam, bernomor 01 sampai 06.'], ['Integrasi', 'Siap API & webhook di 6+ kanal.']],
+          sections: [
+            {
+              id: 'map', rail: 'Peta', h2: 'Seluruh alur, jalur A ke jalur B.',
+              lede: 'Jalur A mengelola stok, produksi, dan web control panel. Jalur B menggerakkan pesanan, distribusi konten, dan layanan pelanggan AI.',
+              type: 'twoLane',
+              laneA: { title: 'Jalur A · Operasional & platform', nodes: [['01', 'Gudang & Stok', 'Barang masuk, SKU & mutasi'], ['02', 'Pelacakan Produksi', 'Progres tahap & output'], ['03', 'Web & Control Panel', 'Dashboard terpusat & API']] },
+              handoff: 'Setiap tahap menulis ke catatan yang sama, memicu notifikasi dan pembaruan otomatis.',
+              laneB: { title: 'Jalur B · Penjualan, konten & layanan', nodes: [['04', 'Penjualan & Pesanan', 'Alur order & tagihan'], ['05', 'Otomatisasi Konten', 'Jadwal tayang multi-kanal'], ['06', 'CRM & Chatbot AI', 'Leads & respon 24/7']] }
+            },
+            { id: 'questions', rail: 'Pertanyaan', h2: 'Pertanyaan yang dijawab sistem.', lede: 'Kejelasan operasional tanpa membongkar spreadsheet atau riwayat chat manual.', type: 'questions', items: ['Berapa unit SKU ini yang tersedia di gudang sekarang?', 'Batch produksi mana yang sedang berada di tahap akhir?', 'Pesanan mana yang sudah dikonfirmasi, ditagih, atau perlu follow-up?', 'Konten apa saja yang terjadwal tayang di TikTok, IG, dan YouTube hari ini?', 'Leads mana yang belum di-follow-up di CRM?', 'Bagaimana chatbot AI menjawab pertanyaan pelanggan semalam?'], note: 'Setiap kebutuhan khusus dipetakan saat konsultasi sebelum proposal.' },
+            { id: 'contact', rail: 'Kontak', h2: 'Bawa alurnya, bukan ringkasan singkat.', body: 'Jelaskan tahap tempat pekerjaan manual menumpuk. Itu cukup untuk memulai diskusi.', type: 'cta', secText: 'Apa yang perlu disertakan' }
+          ]
+        },
+        approach: {
+          chapter: '04 / Pendekatan',
+          h1: 'Diskusi, proposal, pembangunan, pemasangan.',
+          lede: 'Empat langkah dengan urutan tetap. Dua langkah pertama menentukan apakah dua langkah berikutnya perlu terjadi.',
+          body: 'Taktis mengimplementasikan dan memasang sistem di bisnis Anda. Tidak ada yang mengikat sebelum proposal disepakati.',
+          secLabel: 'Baca ketentuan dukungan', secTarget: '#support',
+          record: [['Langkah 1', 'Diskusi. Belum ada harga.'], ['Langkah 2', 'Proposal. Cakupan dan harga tertulis.'], ['Langkah 3–4', 'Pembangunan, lalu pemasangan di bisnis Anda.']],
+          sections: [
+            { id: 'path', rail: 'Jalur', h2: 'Yang Anda pegang di akhir setiap langkah.', lede: 'Setiap langkah menghasilkan dokumen atau sistem nyata yang bisa Anda tinjau.', type: 'pathBand', steps: [['01', 'Diskusi', 'Catatan hambatan manual dan target integrasi.'], ['02', 'Proposal', 'Cakupan, modul, harga, dan ketentuan dukungan tertulis.'], ['03', 'Pembangunan', 'Sistem dibangun dan diuji sesuai proposal.'], ['04', 'Pemasangan', 'Dipasang di bisnis Anda beserta panduan tim.']] },
+            { id: 'support', rail: 'Dukungan', h2: 'Ketentuan dukungan.', lede: 'Sistem yang melewati konsultasi dan proposal membawa garansi hingga dua tahun dan perawatan gratis.', body: 'Ketentuan itu bagian dari tingkat layanan dan dituliskan dalam proposal.', type: 'spec', specs: [['Tingkat', 'Layanan, dibangun untuk satu bisnis.'], ['Garansi', 'Hingga 2 tahun.'], ['Perawatan', 'Gratis, dalam tingkat layanan.'], ['Syarat', 'Konsultasi dan proposal lebih dulu.']] },
+            { id: 'contact', rail: 'Kontak', h2: 'Mulai dari diskusi.', body: 'Tuliskan apa yang dijalankan bisnis dan di mana pekerjaan manual memperlambat tim Anda.', type: 'cta', secText: 'Apa yang perlu disertakan' }
+          ]
+        },
+        about: {
+          chapter: '05 / Tentang',
+          h1: 'Mitra solusi TI dan otomatisasi untuk UMKM, startup, dan bisnis berkembang.',
+          lede: 'Taktis membangun sistem operasional, web, konten otomatis, CRM, dan layanan AI—lalu memasangnya langsung di bisnis Anda.',
+          body: 'Pekerjaannya adalah otomatisasi sistem tanpa pengawasan manual, supaya pemilik bisa fokus mengembangkan bisnis.',
+          secLabel: 'Lihat cara proyek berjalan', secPage: 'approach',
+          record: [['Bidang', 'Otomatisasi, web & backend, desain proses, layanan AI.'], ['Bahasa', 'Bahasa Indonesia dan Inggris.']],
+          sections: [
+            { id: 'what', rail: 'Apa itu Taktis', h2: 'Apa itu Taktis.', body: 'Yang ditawarkan adalah layanan. Setiap sistem dibangun mengikuti bisnis yang akan menjalankannya, lalu dipasang di sana.', type: 'spec', specs: [['Layanan', 'Sistem yang dibangun khusus. Harga disepakati dalam proposal.'], ['Jalur', 'Konsultasi, proposal, lalu implementasi dan pemasangan.'], ['Dukungan', 'Garansi hingga 2 tahun dan perawatan gratis pada tingkat layanan.'], ['Bahasa', 'Bahasa Indonesia dan Inggris.']] },
+            { id: 'principles', rail: 'Prinsip', h2: 'Empat prinsip.', lede: 'Beginilah pekerjaannya dijalankan, dalam empat aturan.', type: 'ordered', items: [['01 Petakan sebelum otomatisasi.', 'Langkah manual yang tidak perlu dihapus sebelum alur diotomatisasi.'], ['02 Satu catatan bersama.', 'Gudang, produksi, penjualan, CRM, dan konten membaca sumber data yang sama.'], ['03 Pemilik memegang keputusan.', 'Sistem mengeksekusi dan melaporkan; keputusan strategis tetap di tangan Anda.'], ['04 Serah terima berarti berjalan.', 'Dipasang di tempat kerja nyata, dengan tim Anda ditunjukkan cara pakainya.']] },
+            { id: 'contact', rail: 'Kontak', h2: 'Tulis ke Taktis.', body: 'Sebutkan apa yang dijalankan bisnis dan alur mana yang masih manual.', type: 'cta', secText: 'Apa yang perlu disertakan' }
+          ]
+        },
+        contact: {
+          chapter: '06 / Kontak',
+          h1: 'Tulis ke Taktis.',
+          lede: 'Satu alamat, dibaca oleh orang yang akan menjawabnya.',
+          body: 'Jelaskan bisnis Anda dan alur yang ingin diotomatisasi. Bahasa Indonesia atau Inggris.',
+          record: [['Email', EMAIL], ['Bahasa', 'Bahasa Indonesia dan Inggris.'], ['Setelah itu', 'Balasan, lalu diskusi.']],
+          sections: [
+            { id: 'email', rail: 'Email', h2: 'Alamatnya.', address: EMAIL, body: 'Tulis dalam bahasa Indonesia atau Inggris. Detail membantu kami menyiapkan diskusi yang lebih tepat.', type: 'spec', specs: [['Saluran', 'Email, satu alamat.'], ['Bahasa', 'Bahasa Indonesia dan Inggris.'], ['Setelah itu', 'Balasan, lalu diskusi.']] },
+            { id: 'message', rail: 'Pesan', h2: 'Yang perlu disertakan.', lede: 'Menjawab lima hal ini membuat diskusi langsung terarah.', type: 'ordered', items: [['01 Bisnisnya.', 'Apa yang Anda jual atau produksi, dan skala saat ini.'], ['02 Yang masih manual.', 'Catatan, pesanan, konten, atau balasan pelanggan yang masih manual.'], ['03 Di mana putusnya.', 'Di mana keterlambatan, selisih stok, atau follow-up terlewat terjadi.'], ['04 Yang dipakai sekarang.', 'Spreadsheet, POS, WhatsApp, media sosial, atau web.'], ['05 Bahasa Anda.', 'Bahasa Indonesia atau Inggris.']] }
+          ]
+        }
+      }
+    };
+
+    let observer = null;
+
+    function setupScrollAnimations() {
+      const isHome = state.page === 'home';
+      document.documentElement.classList.toggle('home-snap', isHome);
+      if (observer) observer.disconnect();
+
+      const targets = Array.from(document.querySelectorAll('#page-root > section, footer'));
+      if (!isHome) {
+        targets.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            entry.target.classList.toggle('in-view', entry.isIntersecting);
+          });
+        }, { threshold: 0.14, rootMargin: '-3% 0px -3% 0px' });
+        targets.forEach((el, idx) => {
+          if (idx === 0) el.classList.add('in-view');
+          observer.observe(el);
+        });
+      } else {
+        targets.forEach(el => el.classList.add('in-view'));
+      }
+    }
+
+    function render() {
+      const p = PAGES[state.lang][state.page];
+      const cbText = document.getElementById('chapter-badge-text');
+      if (cbText) cbText.textContent = p.chapter;
+      const lsw = document.getElementById('lang-switcher');
+      if (lsw) lsw.dataset.active = state.lang;
+      document.getElementById('footer-lang-note').textContent = state.lang === 'en' ? 'English and Bahasa Indonesia' : 'Bahasa Indonesia dan Inggris';
+
+      const NAV_META = {
+        home:           { icon: 'home',       glow: 'radial-gradient(circle, rgba(20,184,166,0.32) 0%, transparent 72%)', text: 'text-teal-700' },
+        capabilities:   { icon: 'layers',     glow: 'radial-gradient(circle, rgba(14,165,233,0.30) 0%, transparent 72%)', text: 'text-sky-700' },
+        'how-it-works': { icon: 'git-branch', glow: 'radial-gradient(circle, rgba(99,102,241,0.28) 0%, transparent 72%)', text: 'text-indigo-700' },
+        approach:       { icon: 'compass',    glow: 'radial-gradient(circle, rgba(245,158,11,0.28) 0%, transparent 72%)', text: 'text-amber-700' },
+        about:          { icon: 'book-open',  glow: 'radial-gradient(circle, rgba(16,185,129,0.28) 0%, transparent 72%)', text: 'text-emerald-700' },
+        contact:        { icon: 'mail',       glow: 'radial-gradient(circle, rgba(139,92,246,0.28) 0%, transparent 72%)', text: 'text-violet-700' }
+      };
+
+      const desktopNav = NAV_LABELS[state.lang].map(([id, label]) => {
+        const meta = NAV_META[id];
+        const active = state.page === id;
+        return `
+        <button type="button" data-page="${id}" ${active ? 'aria-current="page"' : ''} class="glow-item whitespace-nowrap text-slate-600 hover:text-navy-900 focus:outline-none">
+          <span class="glow-aura" style="background:${meta.glow};"></span>
+          <span class="glow-label">
+            <i data-lucide="${meta.icon}" class="h-3.5 w-3.5 ${active ? meta.text : 'text-slate-500'}"></i>
+            <span>${label}</span>
+          </span>
+        </button>`;
+      }).join('');
+
+      const footerNav = NAV_LABELS[state.lang].map(([id, label], idx) => `
+        <button type="button" data-page="${id}" class="link-micro inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${state.page === id ? 'text-navy-900 font-semibold underline decoration-teal-600 decoration-2 underline-offset-4' : 'hover:text-navy-900'}"><span class="font-mono text-[11px] text-teal-700">0${idx + 1}</span><span>${label}</span></button>
+      `).join('');
+      const mobileNav = NAV_LABELS[state.lang].map(([id, label], idx) => `
+        <button type="button" data-page="${id}" class="mobile-page-btn flex items-center justify-between w-full text-left rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${state.page === id ? 'bg-white/85 text-navy-900 font-semibold shadow-sm' : 'text-slate-700 hover:bg-white/60'}">
+          <span class="inline-flex items-center gap-2.5"><span class="font-mono text-[11px] font-semibold text-teal-700">0${idx + 1}</span><span>${label}</span></span>
+          <span class="text-xs text-slate-400">→</span>
+        </button>
+      `).join('') + `
+        <div class="border-t border-slate-300/50 pt-2.5 mt-2">
+          <button type="button" data-page="contact" class="mobile-page-btn btn-primary-navy w-full py-2.5 px-4 text-sm font-semibold flex items-center justify-center gap-2">${state.lang === 'en' ? 'Start Consultation →' : 'Mulai Konsultasi →'}</button>
+        </div>`;
+      document.getElementById('main-nav').innerHTML = desktopNav;
+      document.getElementById('mobile-nav').innerHTML = mobileNav;
+      document.getElementById('footer-index').innerHTML = footerNav;
+
+      const secAction = p.secLabel
+        ? (p.secPage
+            ? `<button type="button" data-page="${p.secPage}" class="btn-micro btn-crystal inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">${p.secLabel}</button>`
+            : `<a href="${p.secTarget}" class="btn-micro btn-crystal inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">${p.secLabel}</a>`)
+        : '';
+
+      const flowBandHtml = p.flowBand ? `
+        <div class="anim-el anim-bottom mt-8 strip-wrap" style="--stagger:140ms">
+          <div class="strip-glow" aria-hidden="true"></div>
+          <div class="flow-band">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              ${p.flowBand.map((cell, i) => {
+                const num = cell.slice(0, 2);
+                const label = cell.slice(3);
+                return `
+                <button type="button" data-flow-step="${i}" class="flow-step ${i === 0 ? 'is-active' : ''} flex flex-col gap-1.5">
+                  <span class="flex items-center justify-between w-full">
+                    <span class="font-mono text-[11px] font-semibold text-teal-700 bg-teal-500/10 px-2 py-0.5 rounded-full">${num}</span>
+                    <span class="text-xs text-slate-400">${i === p.flowBand.length - 1 ? '✓' : '→'}</span>
+                  </span>
+                  <span class="text-xs font-semibold text-navy-900 leading-snug">${label}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>` : '';
+
+      const isHomeHero = state.page === 'home';
+      const ctaClsPrimary = isHomeHero
+        ? 'btn-micro btn-primary-navy inline-flex items-center gap-2 px-8 py-4 text-base font-bold'
+        : 'btn-micro btn-primary-navy inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold';
+      const secActionHero = p.secLabel
+        ? (p.secPage
+            ? `<button type="button" data-page="${p.secPage}" class="btn-micro btn-crystal inline-flex items-center gap-2 ${isHomeHero ? 'px-7 py-4 text-base font-bold' : 'px-5 py-2.5 text-sm font-semibold'}">${p.secLabel}</button>`
+            : `<a href="${p.secTarget}" class="btn-micro btn-crystal inline-flex items-center gap-2 ${isHomeHero ? 'px-7 py-4 text-base font-bold' : 'px-5 py-2.5 text-sm font-semibold'}">${p.secLabel}</a>`)
+        : '';
+
+      const ctas = `
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <!-- Provisional email (DECISION-LOG D9) -->
+          <a href="mailto:${EMAIL}" class="${ctaClsPrimary}"><span>Email Taktis</span>${isHomeHero ? '<span class="text-teal-300">→</span>' : ''}</a>
+          ${secActionHero}
+        </div>`;
+
+      const recordRow = `
+        <dl class="anim-el anim-bottom grid grid-cols-1 sm:grid-cols-3 gap-4 t-anchor p-6 shadow-sm max-w-5xl" style="--stagger:80ms">
+          ${p.record.map(([k, v]) => `<div><dt class="font-mono text-[11px] uppercase tracking-wider text-teal-400 font-semibold">${k}</dt><dd class="text-sm text-slate-100 mt-1">${v}</dd></div>`).join('')}
+        </dl>`;
+
+      const recordStack = `
+        <div class="t-panel space-y-2.5">
+          ${p.record.map(([k, v]) => `<div class="spec-row"><span class="font-mono text-[11px] uppercase tracking-wider text-teal-700 font-semibold shrink-0">${k}</span><span class="text-sm font-medium text-navy-900 text-right">${v}</span></div>`).join('')}
+        </div>`;
+
+      let heroHtml = '';
+      if (state.page === 'home') {
+        // Archetype 01: Split Editorial Sheet + Flow Band
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 space-y-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-10 items-center">
+                <div class="lg:col-span-6 anim-el anim-left space-y-6">
+                  <div class="inline-flex items-center gap-2 rounded-full border border-teal-600/25 bg-white/80 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-teal-800 uppercase">
+                    <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+                    <span>${state.lang === 'en' ? 'IT Solution & Automation Partner' : 'Mitra Solusi TI & Otomatisasi'}</span>
+                  </div>
+                  <h1 class="font-display text-3xl sm:text-5xl xl:text-[3.35rem] font-extrabold tracking-tight text-navy-900 leading-[1.08]">${p.h1}</h1>
+                  <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">${p.lede}</p>
+                  ${ctas}
+                </div>
+                <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+                <div class="lg:col-span-6 anim-el anim-right flex items-center justify-center" style="--stagger:100ms">
+                  ${ISO_SVGS[state.page]}
+                </div>
+              </div>
+              ${flowBandHtml}
+            </div>
+          </section>`;
+      } else if (state.page === 'capabilities') {
+        // Archetype 02: Catalogue Header + Full-Width Frieze + 4-Code Band
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16 bg-white/50">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 space-y-8">
+              <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-900 max-w-5xl leading-[1.08]">${p.h1}</h1>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <p class="lg:col-span-6 text-base sm:text-lg font-medium text-navy-900/85">${p.lede}</p>
+                <div class="lg:col-span-6 space-y-4">
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.body}</p>
+                  ${ctas}
+                </div>
+              </div>
+              <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+              <div class="w-full t-panel flex items-center justify-center flex items-center justify-center px-4">
+                ${ISO_SVGS.capabilities}
+              </div>
+              ${recordRow}
+              ${flowBandHtml}
+            </div>
+          </section>`;
+      } else if (state.page === 'how-it-works') {
+        // Archetype 03: Left Stack + Tall Right Isometric Blueprint Field
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+              <div class="lg:col-span-7 space-y-6">
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-900 leading-[1.08]">${p.h1}</h1>
+                <p class="text-base sm:text-lg font-medium text-navy-900/85">${p.lede}</p>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.body}</p>
+                ${ctas}
+                ${recordStack}
+              </div>
+              <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+              <div class="lg:col-span-5 flex items-center justify-center min-h-[340px]">
+                ${ISO_SVGS["how-it-works"]}
+              </div>
+            </div>
+          </section>`;
+      } else if (state.page === 'approach') {
+        // Archetype 04: Numbered Path + Right Route Ticket
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-7 space-y-6">
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-900 leading-[1.08]">${p.h1}</h1>
+                <p class="text-base sm:text-lg font-medium text-navy-900/85">${p.lede}</p>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.body}</p>
+                ${ctas}
+              </div>
+              <div class="lg:col-span-5 space-y-4">
+                <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+                <div class="t-panel flex items-center justify-center min-h-[160px] flex items-center justify-center p-4">
+                  ${ISO_SVGS[state.page]}
+                </div>
+                <div class="border-l-2 border-teal-600 pl-4">${recordStack}</div>
+              </div>
+            </div>
+          </section>`;
+      } else if (state.page === 'about') {
+        // Archetype 05: Editorial Profile / Ledger + Closing Frieze
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16 bg-white/60">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 space-y-8">
+              <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-900 max-w-5xl leading-[1.08]">${p.h1}</h1>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                  <p class="text-base sm:text-lg font-medium text-navy-900/85">${p.lede}</p>
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.body}</p>
+                  ${ctas}
+                </div>
+                <div class="lg:col-span-5">${recordStack}</div>
+              </div>
+              <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+              <div class="w-full t-panel flex items-center justify-center flex items-center justify-center px-4">
+                ${ISO_SVGS.about}
+              </div>
+            </div>
+          </section>`;
+      } else {
+        // Archetype 06: Correspondence / Letterhead with Dateline
+        heroHtml = `
+          <section id="hero" class="snap-sec anim-hero border-b border-slate-200/50 py-12 sm:py-16 bg-white">
+            <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-6 space-y-6">
+                <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-navy-900 leading-[1.08]">${p.h1}</h1>
+                <p class="text-lg font-medium text-navy-900/85">${p.lede}</p>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${p.body}</p>
+                ${ctas}
+              </div>
+              <div class="lg:col-span-6 space-y-5">
+                ${recordStack}
+                <!-- VISUAL SLOT: isometric opener (deferred, R8) -->
+                <div class="t-panel flex items-center justify-center min-h-[160px] flex items-center justify-center p-4">
+                  ${ISO_SVGS.contact}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      const secHtml = p.sections.map(s => renderSection(s)).join('');
+      const root = document.getElementById('page-root');
+      root.classList.remove('page-enter');
+      void root.offsetWidth;
+      root.innerHTML = heroHtml + secHtml;
+      root.classList.add('page-enter');
+      if (state.page === 'contact') {
+        const emailSec = document.getElementById('email');
+        if (emailSec && !document.getElementById('dispatch-form')) {
+          const isId = state.lang === 'id';
+          const mods = ['01 Stock', '02 Production', '03 Web & API', '04 Sales', '05 Content', '06 CRM', '07 AI Service'];
+          const dispatchHtml = `
+            <div class="dispatch-card max-w-4xl mt-8">
+              <form id="dispatch-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="block space-y-1.5">
+                    <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-900">${isId ? 'Nama' : 'Name'}</span>
+                    <input id="d-name" type="text" required placeholder="Andi Pratama" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/80 border border-slate-300/90 focus:bg-white focus:border-teal-600 outline-none" />
+                  </label>
+                  <label class="block space-y-1.5">
+                    <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-900">${isId ? 'Email Kerja' : 'Work Email'}</span>
+                    <input id="d-email" type="email" required placeholder="andi@company.co.id" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/80 border border-slate-300/90 focus:bg-white focus:border-teal-600 outline-none" />
+                  </label>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-900">${isId ? 'Modul yang Diminati' : 'Modules of Interest'}</span>
+                  <div class="flex flex-wrap gap-2">
+                    ${mods.map((m, i) => `<button type="button" class="mod-chip rounded-full px-3 py-1 font-mono text-[11px] font-medium border transition-colors ${i === 0 || i === 3 ? 'is-selected bg-navy-900 text-white border-navy-900' : 'bg-white/75 text-slate-600 border-slate-300'}">${m}</button>`).join('')}
+                  </div>
+                </div>
+                <label class="block space-y-1.5">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-900">${isId ? 'Konteks Operasional' : 'Operational Context'}</span>
+                  <textarea id="d-notes" rows="3" placeholder="${isId ? 'Ceritakan alur stok, pesanan, atau tim Anda saat ini...' : 'Tell us about your current stock, order channels, or team size...'}" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/80 border border-slate-300/90 focus:bg-white focus:border-teal-600 outline-none"></textarea>
+                </label>
+                <button type="submit" class="btn-primary-navy w-full py-3 px-6 text-sm font-semibold">${isId ? 'Siapkan Email Konsultasi →' : 'Prepare Blueprint Inquiry →'}</button>
+                <div id="dispatch-status" class="text-xs font-semibold text-teal-700 min-h-[18px]"></div>
+              </form>
+            </div>`;
+          const inner = emailSec.querySelector('.lg\\:col-span-8');
+          if (inner) inner.insertAdjacentHTML('beforeend', dispatchHtml);
+        }
+      }
+
+      document.querySelectorAll('[data-flow-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-flow-step]').forEach(b => b.classList.toggle('is-active', b === btn));
+        });
+      });
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.module-card').forEach(c => c.classList.toggle('is-selected', c === card));
+        });
+      });
+      document.querySelectorAll('.path-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.path-card').forEach(c => c.classList.toggle('is-active', c === card));
+        });
+      });
+      document.querySelectorAll('.sync-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const idx = node.dataset.syncIdx;
+          document.querySelectorAll('.sync-node').forEach(n => n.classList.toggle('is-synced', n.dataset.syncIdx === idx));
+        });
+      });
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.faq-card');
+          const open = card.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+      document.querySelectorAll('.mod-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const sel = chip.classList.toggle('is-selected');
+          chip.classList.toggle('bg-navy-900', sel);
+          chip.classList.toggle('text-white', sel);
+          chip.classList.toggle('border-navy-900', sel);
+          chip.classList.toggle('bg-white/75', !sel);
+          chip.classList.toggle('text-slate-600', !sel);
+          chip.classList.toggle('border-slate-300', !sel);
+        });
+      });
+      const dForm = document.getElementById('dispatch-form');
+      if (dForm) {
+        dForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('d-name').value.trim();
+          const selected = Array.from(document.querySelectorAll('.mod-chip.is-selected')).map(c => c.textContent);
+          document.getElementById('dispatch-status').textContent = (state.lang === 'id'
+            ? `Siap dikirim untuk ${name || 'tim Anda'} (${selected.length} modul dipilih) ke ${EMAIL}.`
+            : `Ready to dispatch for ${name || 'your team'} (${selected.length} modules selected) to ${EMAIL}.`);
+        });
+      }
+
+      lucide.createIcons();
+      setupScrollAnimations();
+    }
+
+    function renderSection(s) {
+      if (s.type === 'cta') {
+        return `
+          <section id="${s.id}" class="snap-sec anim-cta py-16">
+            <div class="anim-el anim-focus w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+              <div class="cta-wrap max-w-5xl mx-auto">
+                <div class="cta-ambient" aria-hidden="true"></div>
+                <div class="cta-banner grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div class="lg:col-span-8 space-y-4">
+                    <span class="rail-label">${s.rail}</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">${s.h2}</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">${s.body}</p>
+                  </div>
+                  <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+                    <!-- Provisional email (DECISION-LOG D9) -->
+                    <a href="mailto:${EMAIL}" class="btn-micro btn-primary-navy inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold">Email Taktis →</a>
+                    <button type="button" data-page="contact" class="btn-micro btn-crystal inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">${s.secText}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      const animClassMap = {
+        pairs: 'anim-pairs',
+        modules: 'anim-modules',
+        twoLane: 'anim-flow',
+        pathBand: 'anim-path',
+        spec: 'anim-spec'
+      };
+      const secAnim = animClassMap[s.type] || 'anim-path';
+
+      let body = '';
+      if (s.type === 'pairs') {
+        const pairGlows = ['rgba(2, 132, 199, 0.18)', 'rgba(13, 148, 136, 0.22)'];
+        body = `<div class="grid grid-cols-1 md:grid-cols-[1fr_28px_1fr] gap-4 items-stretch max-w-5xl">
+          ${s.pairs.map((pr, i) => `
+            ${i === 1 ? '<div class="hidden md:flex items-center justify-center font-mono text-lg font-bold text-teal-600" aria-hidden="true">→</div>' : ''}
+            <div class="anim-el anim-card t-card space-y-3" style="--stagger:${80 + i * 90}ms;--card-glow:${pairGlows[i % 2]};">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/85 border border-slate-200/90 text-teal-700">${pr.code} · ${pr.title}</span>
+              <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">${pr.items.map(it => `<li>• ${it}</li>`).join('')}</ul>
+            </div>`).join('')}
+        </div>`;
+      } else if (s.type === 'modules') {
+        const modMeta = [
+          ['#0369A1', 'rgba(56,189,248,0.22)', 'rgba(56,189,248,0.12)', 'package', 'Lane A · Ops'],
+          ['#4338CA', 'rgba(129,140,248,0.22)', 'rgba(129,140,248,0.12)', 'cpu', 'Lane A · Ops'],
+          ['#0F766E', 'rgba(20,184,166,0.22)', 'rgba(20,184,166,0.12)', 'globe', 'Core · API'],
+          ['#B45309', 'rgba(251,191,36,0.22)', 'rgba(251,191,36,0.12)', 'shopping-cart', 'Lane B · Sales'],
+          ['#047857', 'rgba(52,211,153,0.22)', 'rgba(52,211,153,0.12)', 'sparkles', 'Lane B · Growth'],
+          ['#6D28D9', 'rgba(167,139,250,0.22)', 'rgba(167,139,250,0.12)', 'database', 'Lane B · CRM'],
+          ['#BE123C', 'rgba(251,113,133,0.22)', 'rgba(251,113,133,0.12)', 'message-square', 'Lane B · AI']
+        ];
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">${s.rows.map(([code, title, note, list], i) => {
+          const [acc, glow, tint, iconName, laneTag] = modMeta[i % modMeta.length];
+          return `
+          <div class="module-card anim-el anim-card t-card flex flex-col gap-3.5 cursor-pointer ${i === 0 ? 'is-selected' : ''}" style="--stagger:${60 + i * 70}ms;--card-glow:${glow};">
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-[10px] inline-flex items-center justify-center shrink-0" style="color:${acc};background:${tint};border:1px solid ${glow};">
+                  <i data-lucide="${iconName}" class="h-4 w-4"></i>
+                </span>
+                <span class="font-mono text-xs font-bold" style="color:${acc};">${code}</span>
+              </div>
+              <span class="font-mono text-[10.5px] font-medium text-slate-500 px-2.5 py-0.5 rounded-full border border-slate-300/70 bg-white/65">${laneTag}</span>
+            </div>
+            <div>
+              <h3 class="font-display text-base font-bold text-navy-900 mb-1">${title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${note}</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-600">
+                ${list.map(x => `<span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full" style="background:${acc};"></span>${x}</span>`).join('')}
+              </div>
+              <span class="text-sm text-slate-400">→</span>
+            </div>
+          </div>`;
+        }).join('')}</div>`;
+      } else if (s.type === 'twoLane') {
+        const laneCard = (ln, idx, accent) => `
+          <div class="anim-el anim-card t-panel space-y-4" style="--stagger:${80 + idx * 100}ms">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/85 border border-slate-200/90" style="color:${accent};">${ln.title}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${ln.nodes.map(([num, t, d], ni) => `
+                <button type="button" data-sync-idx="${ni}" class="sync-node text-left ${ni === 0 ? 'is-synced' : ''} flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono text-[11px] font-bold" style="color:${accent};">${num}</span>
+                      <span class="font-mono text-[10px] font-semibold text-teal-700">SYNC ↔</span>
+                    </div>
+                    <div class="font-display text-sm font-bold text-navy-900">${t}</div>
+                    ${d ? `<p class="text-xs text-slate-600 leading-relaxed mt-1">${d}</p>` : ''}
+                  </div>
+                </button>`).join('')}
+            </div>
+          </div>`;
+        body = `<div class="space-y-4 max-w-5xl">${laneCard(s.laneA, 0, '#0D9488')}<div class="anim-el anim-card t-anchor !rounded-full px-6 py-3 text-xs font-mono font-semibold text-teal-300 text-center shadow-lg" style="--stagger:140ms">${s.handoff}</div>${laneCard(s.laneB, 2, '#0284C7')}</div>`;
+      } else if (s.type === 'pathBand') {
+        if (state.page === 'approach') {
+          body = `<div class="border-l-2 border-teal-600 pl-6 space-y-6 max-w-3xl">
+            ${s.steps.map(([num, t, d], i) => `
+              <div class="anim-el anim-card relative pb-5 border-b border-slate-200 last:border-b-0 space-y-1" style="--stagger:${60 + i * 70}ms">
+                <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-teal-600 ring-4 ring-slate-50"></span>
+                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">${num}</div>
+                <h3 class="font-display text-lg font-bold text-navy-900">${t}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${d}</p>
+              </div>`).join('')}
+          </div>`;
+        } else {
+          const stColors = [
+            ['#0D9488', 'rgba(13,148,136,0.22)'],
+            ['#0284C7', 'rgba(2,132,199,0.22)'],
+            ['#4F46E5', 'rgba(79,70,229,0.22)'],
+            ['#0C2C49', 'rgba(12,44,73,0.22)']
+          ];
+          body = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl">
+            ${s.steps.map(([num, t, d], i) => {
+              const [acc, glow] = stColors[i % stColors.length];
+              return `
+              <div class="path-card anim-el anim-card t-card flex flex-col gap-3 cursor-pointer ${i === 0 ? 'is-active' : ''}" style="--stagger:${60 + i * 70}ms;--card-glow:${glow};">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/85 border border-slate-200/90" style="color:${acc};">${num}</span>
+                  <span class="text-xs text-slate-400">${i === s.steps.length - 1 ? '✓' : '→'}</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-navy-900">${t}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${d}</p>
+              </div>`;
+            }).join('')}
+          </div>`;
+        }
+      } else if (s.type === 'spec') {
+        body = `<div class="anim-el anim-card t-panel space-y-2.5 max-w-4xl" style="--stagger:90ms">
+          ${s.specs.map(([k, v]) => `<div class="spec-row"><span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-teal-700 shrink-0">${k}</span><span class="text-sm font-semibold text-navy-900 text-right">${v}</span></div>`).join('')}
+        </div>`;
+      } else if (s.type === 'table') {
+        body = `<div class="anim-el anim-card table-wrap max-w-5xl" style="--stagger:90ms"><div class="table-scroll"><table class="w-full text-left text-sm"><thead><tr class="bg-slate-50/80 border-b border-slate-300/70 font-mono text-[11px] uppercase tracking-wider text-navy-900">${s.headers.map(h => `<th class="px-5 py-3.5 font-semibold">${h}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-200/75">${s.tableRows.map(r => `<tr data-mod-row="${r[0]}" class="hover:bg-white/85 transition-colors"><td class="px-5 py-3.5 font-mono text-xs font-bold text-teal-700">${r[0]}</td><td class="px-5 py-3.5 font-semibold text-navy-900">${r[1]}</td><td class="px-5 py-3.5 text-slate-600">${r[2]}</td><td class="px-5 py-3.5 text-xs text-slate-600">${r[3]}</td></tr>`).join('')}</tbody></table></div></div>${s.note ? `<p class="text-xs text-slate-500 pt-2">${s.note}</p>` : ''}`;
+      } else if (s.type === 'questions') {
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-w-5xl">${s.items.map((q, i) => `
+          <article class="faq-card anim-el anim-card ${i === 0 ? 'is-open' : ''}" style="--stagger:${50 + i * 50}ms">
+            <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left" aria-expanded="${i === 0}">
+              <span class="flex items-center gap-3">
+                <span class="font-mono text-[11px] font-semibold text-teal-700 bg-teal-500/10 px-2.5 py-1 rounded-full shrink-0">Q${i + 1}</span>
+                <span class="text-sm font-semibold text-navy-900 leading-snug">${q}</span>
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white/80 border border-slate-200 inline-flex items-center justify-center font-mono text-sm text-navy-900 shrink-0">+</span>
+            </button>
+            <div class="faq-body px-5 pb-4 pl-14 text-xs text-slate-600 leading-relaxed">${s.note || ''}</div>
+          </article>`).join('')}</div>`;
+      } else if (s.type === 'ordered') {
+        body = `<div class="anim-el anim-card t-panel space-y-2.5 max-w-4xl" style="--stagger:90ms">${s.items.map(([t, d], i) => `<div class="t-subcard flex items-start gap-3.5"><span class="font-mono text-[11px] font-bold text-teal-700 bg-teal-500/10 px-2.5 py-1 rounded-full shrink-0">0${i + 1}</span><div><div class="font-display text-sm font-bold text-navy-900 mb-0.5">${t}</div><p class="text-sm text-slate-600 leading-relaxed">${d}</p></div></div>`).join('')}</div>${s.note ? `<p class="text-xs font-mono text-slate-500 pt-3">${s.note}</p>` : ''}`;
+      }
+
+      return `
+        <section id="${s.id}" class="snap-sec ${secAnim}  border-b border-slate-200/50 py-14 sm:py-16">
+          <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-2 anim-el anim-head"><span class="rail-label">${s.rail}</span></div>
+            <div class="lg:col-span-10 space-y-5">
+              <div class="anim-el anim-head space-y-3">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">${s.h2}</h2>
+                ${s.address ? `<div class="font-mono text-2xl sm:text-3xl font-bold text-teal-700"><a href="mailto:${s.address}" class="underline">${s.address}</a></div>` : ''}
+                ${s.lede ? `<p class="text-base text-slate-700 max-w-3xl">${s.lede}</p>` : ''}
+                ${s.body ? `<p class="text-sm text-slate-600 max-w-3xl leading-relaxed">${s.body}</p>` : ''}
+              </div>
+              ${body}
+              ${s.linkText ? `<div class="pt-2"><button type="button" data-page="${s.linkPage}" class="link-micro inline-flex items-center gap-1 font-mono text-xs font-semibold text-teal-700">${s.linkText} →</button></div>` : ''}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('scroll', () => { const hdr = document.querySelector('header.glass-nav'); if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8); }, { passive: true });
+    render();
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+      const highlightMod = (code) => {
+        document.querySelectorAll('[data-mod-link]').forEach(el => {
+          const match = el.dataset.modLink === code;
+          el.classList.toggle('ring-2', match);
+          el.classList.toggle('ring-teal-600', match);
+          el.classList.toggle('bg-teal-50/70', match);
+        });
+        document.querySelectorAll('[data-mod-row]').forEach(row => {
+          const match = row.dataset.modRow === code;
+          row.classList.toggle('bg-teal-50', match);
+          row.classList.toggle('ring-1', match);
+          row.classList.toggle('ring-inset', match);
+          row.classList.toggle('ring-teal-500', match);
+        });
+      };
+
+      document.addEventListener('mouseover', e => {
+        const ml = e.target.closest('[data-mod-link]');
+        if (ml) highlightMod(ml.dataset.modLink);
+        const mr = e.target.closest('[data-mod-row]');
+        if (mr) highlightMod(mr.dataset.modRow);
+      });
+
+      document.addEventListener('click', e => {
+        const ml = e.target.closest('[data-mod-link]');
+        if (ml) {
+          const code = ml.dataset.modLink;
+          highlightMod(code);
+          const row = document.querySelector(`[data-mod-row="${code}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const lb = e.target.closest('.lang-btn');
+        if (lb) {
+          state.lang = lb.dataset.lang;
+          document.querySelectorAll('.lang-btn').forEach(b => {
+            const act = b.dataset.lang === state.lang;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          const lsw = document.getElementById('lang-switcher');
+          if (lsw) lsw.dataset.active = state.lang;
+          render();
+          return;
+        }
+        const anchor = e.target.closest('a[href^="#"]');
+        if (anchor) {
+          const target = document.querySelector(anchor.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+        const pb = e.target.closest('[data-page]');
+        if (pb) {
+          state.page = pb.dataset.page;
+          document.getElementById('mobile-nav').classList.add('hidden');
+          const htmlEl = document.documentElement;
+          htmlEl.classList.remove('home-snap');
+          htmlEl.style.scrollSnapType = 'none';
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          htmlEl.scrollTop = 0;
+          document.body.scrollTop = 0;
+          render();
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          htmlEl.scrollTop = 0;
+          document.body.scrollTop = 0;
+          requestAnimationFrame(() => {
+            htmlEl.style.scrollSnapType = '';
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
