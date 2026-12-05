@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Language Switcher Pill (.lang-btn) Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grid: #F8FAFC;
+      --navy: #0C2C49;
+      --teal: #0D9488;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+
+      /* Pill track tokens (Crystal default) */
+      --pill-bg: rgba(255, 255, 255, 0.47);
+      --pill-blur: 22px;
+      --pill-sat: 180%;
+      --pill-border: rgba(255, 255, 255, 0.95);
+      --pill-shadow: 0 4px 14px -4px rgba(12, 44, 73, 0.12), inset 0 1px 2px rgba(12, 44, 73, 0.05);
+      --btn-active-bg: rgba(255, 255, 255, 0.96);
+      --btn-active-color: #0C2C49;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--bg-grid);
+      min-height: 100vh;
+    }
+
+    /* Untouched 32px x 32px Blueprint Grid */
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Crystal .glass-nav context bar */
+    .glass-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px -6px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary-navy {
+      background: radial-gradient(circle at 22% 15%, #133E64 0%, #0C2C49 70%);
+      color: #FFFFFF;
+      border: 1px solid rgba(13, 148, 136, 0.40);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       COMPONENT 3: LANGUAGE SWITCHER PILL (.lang-btn)
+       ========================================================= */
+    .lang-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      -webkit-backdrop-filter: blur(var(--pill-blur)) saturate(var(--pill-sat));
+      backdrop-filter: blur(var(--pill-blur)) saturate(var(--pill-sat));
+      border: 1px solid var(--pill-border);
+      box-shadow: var(--pill-shadow);
+      gap: 2px;
+    }
+
+    .lang-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: var(--btn-active-bg);
+      box-shadow: 0 2px 6px rgba(12, 44, 73, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+      pointer-events: none;
+    }
+
+    .lang-switcher[data-active="id"] .lang-thumb {
+      transform: translateX(100%);
+    }
+
+    .lang-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      min-width: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 160ms ease;
+      text-align: center;
+    }
+
+    .lang-btn:hover {
+      color: var(--navy);
+    }
+
+    .lang-btn.is-active {
+      color: var(--btn-active-color);
+    }
+
+    /* Stage Layout */
+    .stage {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 140px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.15;
+      color: var(--navy);
+    }
+
+    .stage-sub {
+      margin: 0 0 32px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 58ch;
+    }
+
+    /* Specimen Showcase */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .specimen-grid { grid-template-columns: 1fr; }
+    }
+
+    .specimen-box {
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .specimen-box.dark-backdrop {
+      background: linear-gradient(135deg, rgba(12, 44, 73, 0.90), rgba(13, 148, 136, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .specimen-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .zoom-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 84px;
+    }
+
+    .zoom-2x {
+      transform: scale(1.65);
+      transform-origin: center;
+    }
+
+    /* Live Bilingual Preview Card */
+    .bilingual-card {
+      margin-top: 24px;
+      border-radius: 20px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 28px -8px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .bilingual-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .bilingual-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .bilingual-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--slate-600);
+    }
+
+    /* HUD */
+    .hud {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 16px 36px -8px rgba(12, 44, 73, 0.18);
+      max-width: 350px;
+      width: calc(100vw - 40px);
+    }
+
+    .hud-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .hud-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .hud-pill {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hud-pill.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .hud-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-600);
+      background: #F1F5F9;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .hud-copy {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <!-- Header Context -->
+  <header class="glass-nav">
+    <div class="glass-nav-inner">
+      <div class="nav-brand">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" fill="#0C2C49" />
+          <path d="M8 10H20M14 10V20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="20" cy="18" r="2.2" fill="#14B8A6" />
+        </svg>
+        <span>TAKTIS</span>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-switcher" data-active="en" role="group" aria-label="Language switcher">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="btn-primary-navy" id="header-cta" data-en="Book Call" data-id="Jadwalkan">Book Call</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="eyebrow">COMPONENT 03 · LANGUAGE SWITCHER PILL (.LANG-BTN)</div>
+    <h1 class="stage-title" id="stage-title">Crystal pill track with sliding thumb.</h1>
+    <p class="stage-sub" id="stage-sub">Click EN or ID in any pill below to test the sliding active thumb, aria-pressed state, and bilingual copy sync.</p>
+
+    <div class="specimen-grid">
+      <div class="specimen-box">
+        <span class="specimen-label">1.65× Zoom · Over 32px Blueprint Grid</span>
+        <div class="zoom-wrap">
+          <div class="zoom-2x">
+            <div class="lang-switcher" data-active="en" role="group" aria-label="Language switcher zoomed">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen-box dark-backdrop">
+        <span class="specimen-label">1.65× Zoom · Over Navy/Teal Surface</span>
+        <div class="zoom-wrap">
+          <div class="zoom-2x">
+            <div class="lang-switcher" data-active="en" role="group" aria-label="Language switcher dark backdrop">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="bilingual-card" aria-live="polite">
+      <span class="bilingual-badge" id="lang-badge">ACTIVE LOCALE: EN</span>
+      <h2 id="preview-heading">One operational blueprint across warehouse, finance, and AI service.</h2>
+      <p id="preview-body">Switching between EN and ID updates all header links, pill states, and page copy without a layout shift.</p>
+    </section>
+  </main>
+
+  <!-- Variant Switcher HUD -->
+  <aside class="hud" aria-label="Pill style switcher">
+    <div class="hud-title">.lang-btn Track Preset</div>
+    <div class="hud-pills">
+      <button type="button" class="hud-pill is-active" data-preset="crystal">Crystal Track</button>
+      <button type="button" class="hud-pill" data-preset="navyThumb">Crystal + Navy Thumb</button>
+      <button type="button" class="hud-pill" data-preset="slate">Slate Track</button>
+    </div>
+    <div class="hud-meta" id="hud-meta">
+      track: rgba(255, 255, 255, 0.47) · blur(22px)<br />
+      thumb: rgba(255, 255, 255, 0.96) · text: #0C2C49
+    </div>
+    <button type="button" class="hud-copy" id="hud-copy">Copy .lang-btn CSS</button>
+  </aside>
+
+  <script>
+    const root = document.documentElement;
+    const hudMeta = document.getElementById('hud-meta');
+    const copyBtn = document.getElementById('hud-copy');
+    let activePreset = 'crystal';
+
+    const presets = {
+      crystal: {
+        bg: 'rgba(255, 255, 255, 0.47)',
+        blur: '22px',
+        sat: '180%',
+        border: 'rgba(255, 255, 255, 0.95)',
+        thumbBg: 'rgba(255, 255, 255, 0.96)',
+        thumbColor: '#0C2C49',
+        meta: 'track: rgba(255, 255, 255, 0.47) · blur(22px)\nthumb: rgba(255, 255, 255, 0.96) · text: #0C2C49'
+      },
+      navyThumb: {
+        bg: 'rgba(255, 255, 255, 0.47)',
+        blur: '22px',
+        sat: '180%',
+        border: 'rgba(255, 255, 255, 0.95)',
+        thumbBg: '#0C2C49',
+        thumbColor: '#FFFFFF',
+        meta: 'track: rgba(255, 255, 255, 0.47) · blur(22px)\nthumb: #0C2C49 (solid navy) · text: #FFFFFF'
+      },
+      slate: {
+        bg: 'rgba(241, 245, 249, 0.85)',
+        blur: '12px',
+        sat: '120%',
+        border: 'rgba(203, 213, 225, 0.85)',
+        thumbBg: '#FFFFFF',
+        thumbColor: '#0C2C49',
+        meta: 'track: rgba(241, 245, 249, 0.85) · blur(12px)\nthumb: #FFFFFF · text: #0C2C49'
+      }
+    };
+
+    const copy = {
+      en: {
+        badge: 'ACTIVE LOCALE: EN',
+        title: 'Crystal pill track with sliding thumb.',
+        sub: 'Click EN or ID in any pill below to test the sliding active thumb, aria-pressed state, and bilingual copy sync.',
+        heading: 'One operational blueprint across warehouse, finance, and AI service.',
+        body: 'Switching between EN and ID updates all header links, pill states, and page copy without a layout shift.'
+      },
+      id: {
+        badge: 'BAHASA AKTIF: ID',
+        title: 'Pil Crystal dengan indikator geser.',
+        sub: 'Klik EN atau ID pada pil di bawah untuk menguji animasi geser, status aria-pressed, dan sinkronisasi teks dua bahasa.',
+        heading: 'Satu cetak biru operasional untuk gudang, keuangan, dan layanan AI.',
+        body: 'Berpindah antara EN dan ID memperbarui seluruh tautan header, status pil, dan teks halaman tanpa pergeseran tata letak.'
+      }
+    };
+
+    // Sync all language switchers together
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll('.lang-switcher').forEach(sw => {
+          sw.dataset.active = lang;
+        });
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === lang;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('[data-en][data-id]').forEach(el => {
+          el.textContent = el.dataset[lang];
+        });
+        document.getElementById('lang-badge').textContent = copy[lang].badge;
+        document.getElementById('stage-title').textContent = copy[lang].title;
+        document.getElementById('stage-sub').textContent = copy[lang].sub;
+        document.getElementById('preview-heading').textContent = copy[lang].heading;
+        document.getElementById('preview-body').textContent = copy[lang].body;
+      });
+    });
+
+    // Preset switching
+    document.querySelectorAll('.hud-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePreset = btn.dataset.preset;
+        const p = presets[activePreset];
+        root.style.setProperty('--pill-bg', p.bg);
+        root.style.setProperty('--pill-blur', p.blur);
+        root.style.setProperty('--pill-sat', p.sat);
+        root.style.setProperty('--pill-border', p.border);
+        root.style.setProperty('--btn-active-bg', p.thumbBg);
+        root.style.setProperty('--btn-active-color', p.thumbColor);
+        hudMeta.innerText = p.meta;
+        document.querySelectorAll('.hud-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    // Copy CSS
+    copyBtn.addEventListener('click', () => {
+      const p = presets[activePreset];
+      const css = `.lang-switcher {\n  position: relative;\n  display: inline-flex;\n  padding: 3px;\n  border-radius: 999px;\n  background: ${p.bg};\n  -webkit-backdrop-filter: blur(${p.blur}) saturate(${p.sat});\n  backdrop-filter: blur(${p.blur}) saturate(${p.sat});\n  border: 1px solid ${p.border};\n}\n.lang-thumb {\n  background: ${p.thumbBg};\n  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.lang-btn.is-active { color: ${p.thumbColor}; }`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).catch(() => fallbackCopy(css));
+      } else {
+        fallbackCopy(css);
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy .lang-btn CSS'; }, 1500);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
