@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Two-Lane Sync Panels (twoLane) Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grid: #F8FAFC;
+      --navy: #0C2C49;
+      --teal: #0D9488;
+      --amber: #D97706;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+
+      /* Translucent Crystal default */
+      --lane-bg: rgba(255, 255, 255, 0.47);
+      --lane-blur: 22px;
+      --lane-sat: 185%;
+      --lane-border: rgba(255, 255, 255, 0.95);
+      --node-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--bg-grid);
+      min-height: 100vh;
+    }
+
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .stage {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 24px 120px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 62ch;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .pill-btn {
+      border: 1px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .pill-btn.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* =========================================================
+       COMPONENT 8: TWO-LANE SYNC PANELS (twoLane)
+       ========================================================= */
+    .two-lane-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .two-lane-grid {
+        grid-template-columns: 1fr;
+      }
+      .sync-bridge {
+        transform: rotate(90deg);
+        margin: -10px auto;
+      }
+    }
+
+    .lane-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 24px;
+      background: var(--lane-bg);
+      -webkit-backdrop-filter: blur(var(--lane-blur)) saturate(var(--lane-sat));
+      backdrop-filter: blur(var(--lane-blur)) saturate(var(--lane-sat));
+      border: 1px solid var(--lane-border);
+      box-shadow: 0 18px 42px -12px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lane-panel::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--lane-glow, rgba(13, 148, 136, 0.20)) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lane-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--lane-accent, var(--teal));
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lane-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .lane-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--slate-600);
+    }
+
+    .lane-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .sync-node {
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      border-radius: 14px;
+      padding: 13px 15px;
+      background: var(--node-bg);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 2px 8px -2px rgba(12, 44, 73, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .sync-node:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .sync-node.is-synced {
+      background: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.20), rgba(255, 255, 255, 0.88) 70%);
+      box-shadow: 0 8px 20px -6px rgba(12, 44, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .node-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .node-meta {
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    .node-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--lane-accent, var(--teal));
+      flex-shrink: 0;
+    }
+
+    /* Cardless transparent how_it_works_sync.svg bridge (Guardrail) */
+    .sync-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 8px 0;
+    }
+
+    .sync-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .sync-status {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--slate-600);
+    }
+
+    .sync-status strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <main class="stage">
+    <div class="eyebrow">SECTION 03 · TWO-LANE SYNC PANELS (TWOLANE)</div>
+    <h1>Lane A (Operations) ↔ Lane B (Growth &amp; AI) over the grid.</h1>
+    <p class="lead">Translucent Crystal <code>.t-panel</code> containers (<code>24px</code>) flanking a cardless, transparent <code>how_it_works_sync.svg</code> bridge. Click any item in either lane to highlight its live sync pair.</p>
+
+    <div class="controls-bar">
+      <button type="button" class="pill-btn is-active" data-preset="translucent">Translucent (0.47 / 22px)</button>
+      <button type="button" class="pill-btn" data-preset="crystal">Crystal (0.54 / 22px)</button>
+      <button type="button" class="pill-btn" data-preset="frosted">.t-frosted (0.68 / 18px)</button>
+      <button type="button" class="pill-btn" id="copy-btn">Copy twoLane CSS</button>
+    </div>
+
+    <section class="two-lane-grid">
+      <!-- Lane A: Operations -->
+      <div class="lane-panel" style="--lane-accent:#0D9488;--lane-glow:rgba(13,148,136,0.22);">
+        <div class="lane-head">
+          <span class="lane-badge">Lane A · Operations</span>
+        </div>
+        <h2 class="lane-title">Core Execution Ledger</h2>
+        <p class="lane-sub">Source of truth for inventory, purchasing, fulfillment, and finance.</p>
+        <div class="lane-nodes">
+          <button type="button" class="sync-node is-synced" data-sync="stock">
+            <span><span class="node-name">01 · Warehouse &amp; Stock</span><span class="node-meta">Live SKU &amp; bin availability</span></span>
+            <span class="node-code">SYNC ↔</span>
+          </button>
+          <button type="button" class="sync-node" data-sync="orders">
+            <span><span class="node-name">03 · Sales &amp; Orders</span><span class="node-meta">Reservation, dispatch, tracking</span></span>
+            <span class="node-code">SYNC ↔</span>
+          </button>
+          <button type="button" class="sync-node" data-sync="finance">
+            <span><span class="node-name">04 · Finance &amp; KPIs</span><span class="node-meta">Invoices, COGS &amp; margin state</span></span>
+            <span class="node-code">SYNC ↔</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cardless Isometric Sync Bridge (Guardrail) -->
+      <div class="sync-bridge" aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+          <path d="M44 10L76 28L44 46L12 28L44 10Z" fill="rgba(255,255,255,0.45)" stroke="#0C2C49" stroke-width="1.6" />
+          <path d="M12 44L44 62L76 44" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4 3" />
+          <path d="M18 28H70" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="44" cy="28" r="5" fill="#0D9488" />
+        </svg>
+        <span class="sync-label">LIVE<br />EVENT BUS</span>
+      </div>
+
+      <!-- Lane B: Growth & AI -->
+      <div class="lane-panel" style="--lane-accent:#0284C7;--lane-glow:rgba(2,132,199,0.22);">
+        <div class="lane-head">
+          <span class="lane-badge">Lane B · Growth &amp; AI</span>
+        </div>
+        <h2 class="lane-title">Customer &amp; AI Layer</h2>
+        <p class="lane-sub">Grounded responses and retention triggers powered directly by Lane A.</p>
+        <div class="lane-nodes">
+          <button type="button" class="sync-node is-synced" data-sync="stock">
+            <span><span class="node-name">AI Stock &amp; Catalog Answers</span><span class="node-meta">Answers availability without hallucination</span></span>
+            <span class="node-code">↔ 01</span>
+          </button>
+          <button type="button" class="sync-node" data-sync="orders">
+            <span><span class="node-name">WhatsApp Order Concierge</span><span class="node-meta">Instant status &amp; ETA lookup</span></span>
+            <span class="node-code">↔ 03</span>
+          </button>
+          <button type="button" class="sync-node" data-sync="finance">
+            <span><span class="node-name">CRM Reorder Campaigns</span><span class="node-meta">Triggered from paid invoice cadence</span></span>
+            <span class="node-code">↔ 04</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sync-status" aria-live="polite">
+      <strong id="sync-pair-title">Active Sync: 01 Warehouse &amp; Stock ↔ AI Stock &amp; Catalog Answers</strong>
+      <span id="sync-pair-desc">Every stock movement in Lane A immediately updates AI chatbot availability in Lane B.</span>
+    </div>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const copyBtn = document.getElementById('copy-btn');
+    let activePreset = 'translucent';
+
+    const presets = {
+      translucent: { bg: 'rgba(255, 255, 255, 0.47)', blur: '22px', sat: '185%', border: 'rgba(255, 255, 255, 0.95)', node: 'rgba(255, 255, 255, 0.78)' },
+      crystal: { bg: 'rgba(255, 255, 255, 0.47)', blur: '22px', sat: '180%', border: 'rgba(255, 255, 255, 0.95)', node: 'rgba(255, 255, 255, 0.84)' },
+      frosted: { bg: 'rgba(255, 255, 255, 0.68)', blur: '18px', sat: '160%', border: 'rgba(255, 255, 255, 0.92)', node: 'rgba(255, 255, 255, 0.90)' }
+    };
+
+    const syncCopy = {
+      stock: ['Active Sync: 01 Warehouse & Stock ↔ AI Stock & Catalog Answers', 'Every stock movement in Lane A immediately updates AI chatbot availability in Lane B.'],
+      orders: ['Active Sync: 03 Sales & Orders ↔ WhatsApp Order Concierge', 'Order status and dispatch tracking flow directly into automated customer updates.'],
+      finance: ['Active Sync: 04 Finance & KPIs ↔ CRM Reorder Campaigns', 'Paid invoice cadence triggers timely repeat-order nudges in CRM.']
+    };
+
+    document.querySelectorAll('.sync-node').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sync;
+        document.querySelectorAll('.sync-node').forEach(n => n.classList.toggle('is-synced', n.dataset.sync === key));
+        document.getElementById('sync-pair-title').textContent = syncCopy[key][0];
+        document.getElementById('sync-pair-desc').textContent = syncCopy[key][1];
+      });
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePreset = btn.dataset.preset;
+        const p = presets[activePreset];
+        root.style.setProperty('--lane-bg', p.bg);
+        root.style.setProperty('--lane-blur', p.blur);
+        root.style.setProperty('--lane-sat', p.sat);
+        root.style.setProperty('--lane-border', p.border);
+        root.style.setProperty('--node-bg', p.node);
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const p = presets[activePreset];
+      const css = `.lane-panel {\n  position: relative;\n  overflow: hidden;\n  border-radius: 24px;\n  background: ${p.bg};\n  -webkit-backdrop-filter: blur(${p.blur}) saturate(${p.sat});\n  backdrop-filter: blur(${p.blur}) saturate(${p.sat});\n  border: 1px solid ${p.border};\n}\n.sync-node {\n  border-radius: 14px;\n  background: ${p.node};\n}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).catch(() => fallbackCopy(css));
+      } else {
+        fallbackCopy(css);
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy twoLane CSS'; }, 1500);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
