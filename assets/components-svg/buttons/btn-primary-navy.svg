@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" fill="none">
+  <defs>
+    <radialGradient id="navy-btn" cx="22%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#133E64"/>
+      <stop offset="70%" stop-color="#0C2C49"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="8" width="232" height="48" rx="24" fill="#0C2C49" fill-opacity="0.22"/>
+  <rect x="4" y="4" width="232" height="48" rx="24" fill="url(#navy-btn)" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.2"/>
+</svg>
