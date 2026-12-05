@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — FAQ / Prompt Cards (questions) Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grid: #F8FAFC;
+      --navy: #0C2C49;
+      --teal: #0D9488;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--bg-grid);
+      min-height: 100vh;
+    }
+
+    .blueprint-grid {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .stage {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 120px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-600);
+      max-width: 58ch;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      border: 1px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       COMPONENT 13: FAQ / PROMPT CARDS (questions)
+       ========================================================= */
+    .faq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.47);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 26px -10px rgba(12, 44, 73, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .faq-card.is-open {
+      background: rgba(255, 255, 255, 0.60);
+      border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 90% 15%, rgba(13, 148, 136, 0.18), rgba(255, 255, 255, 0.56) 65%);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .faq-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      background: rgba(13, 148, 136, 0.10);
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .faq-q {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: transform 180ms ease;
+    }
+
+    .faq-card.is-open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--teal);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 20px 18px 62px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--slate-600);
+    }
+
+    .faq-card.is-open .faq-body {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .faq-body { padding-left: 20px; }
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <main class="stage">
+    <div class="eyebrow">SECTION 03 · FAQ / PROMPT CARDS (QUESTIONS)</div>
+    <h1>Expandable Crystal Q&amp;A and intake prompt cards.</h1>
+    <p class="lead">Uses the Crystal translucent surface (<code>0.47</code> / <code>22px</code> blur) and brightens to <code>0.60</code> when expanded.</p>
+
+    <div class="controls-bar">
+      <button type="button" class="pill-btn" id="toggle-all">Expand All</button>
+      <button type="button" class="pill-btn" id="copy-btn">Copy questions CSS</button>
+    </div>
+
+    <section class="faq-stack">
+      <article class="faq-card is-open">
+        <button type="button" class="faq-trigger" aria-expanded="true">
+          <span class="faq-left"><span class="faq-num">Q1</span><span class="faq-q">Do we have to adopt all 7 modules at once?</span></span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body">No. Most teams start with 01 Warehouse &amp; Stock and 03 Sales &amp; Orders, then layer Finance, KPIs, or AI Service as operations stabilize.</div>
+      </article>
+
+      <article class="faq-card">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-left"><span class="faq-num">Q2</span><span class="faq-q">How does the AI Chatbot stay accurate on stock counts?</span></span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body">Module 07 queries Lane A's live stock and order ledger via structured API calls—it never guesses availability from static text.</div>
+      </article>
+
+      <article class="faq-card">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-left"><span class="faq-num">Q3</span><span class="faq-q">Can we run bilingual EN / ID workflows for staff and customers?</span></span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body">Yes. Both the internal operational UI and customer-facing AI responses support English and Bahasa Indonesia natively.</div>
+      </article>
+
+      <article class="faq-card">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-left"><span class="faq-num">Q4</span><span class="faq-q">How long does a typical 01 Discuss → 04 Install rollout take?</span></span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body">Core operations roll out in 3–6 weeks depending on SKU migration and channel integrations, with zero downtime during cutover.</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll('.faq-card');
+    const toggleAllBtn = document.getElementById('toggle-all');
+    const copyBtn = document.getElementById('copy-btn');
+
+    cards.forEach(card => {
+      const btn = card.querySelector('.faq-trigger');
+      btn.addEventListener('click', () => {
+        const open = card.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const anyClosed = Array.from(cards).some(c => !c.classList.contains('is-open'));
+      cards.forEach(c => {
+        c.classList.toggle('is-open', anyClosed);
+        c.querySelector('.faq-trigger').setAttribute('aria-expanded', String(anyClosed));
+      });
+      toggleAllBtn.textContent = anyClosed ? 'Collapse All' : 'Expand All';
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const css = `.faq-card {\n  border-radius: 18px;\n  background: rgba(255, 255, 255, 0.47);\n  -webkit-backdrop-filter: blur(22px) saturate(185%);\n  backdrop-filter: blur(22px) saturate(185%);\n  border: 1px solid rgba(255, 255, 255, 0.95);\n}\n.faq-card.is-open {\n  background: rgba(255, 255, 255, 0.60);\n  border-color: rgba(255, 255, 255, 0.98);
+      background: radial-gradient(circle at 90% 15%, rgba(13, 148, 136, 0.18), rgba(255, 255, 255, 0.56) 65%);\n}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).catch(() => fallbackCopy(css));
+      } else {
+        fallbackCopy(css);
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy questions CSS'; }, 1500);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
