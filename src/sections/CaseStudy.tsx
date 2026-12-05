@@ -1,3 +1,4 @@
+import { AppMockups } from '../components/AppMockups';
 import { useContent } from '../i18n';
 
 const List = ({ title, items }: { title: string; items: string[] }) => (
@@ -21,19 +22,7 @@ export function CaseStudy() {
         <List title={c.beforeLabel} items={c.before} />
         <List title={c.afterLabel} items={c.after} />
       </div>
-      {c.screenshots.length > 0 && (
-        <div className="mt-10">
-          <h3 className="text-xl">{c.screenshotsTitle}</h3>
-          <div className="mt-4 grid gap-5 md:grid-cols-2">
-            {c.screenshots.map((s) => (
-              <figure key={s.src} className="overflow-hidden rounded-g2-md border border-border bg-white">
-                <img src={s.src} alt={s.alt} loading="lazy" className="w-full" />
-                <figcaption className="px-4 py-3 font-sans text-sm text-body">{s.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      )}
+      <AppMockups />
       <p className="mt-4 font-sans text-sm text-body">{c.note}</p>
     </section>
   );

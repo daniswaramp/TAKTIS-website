@@ -14,7 +14,6 @@ export type Plan = {
   includes: string[];
 };
 export type Faq = { q: string; a: string };
-export type Screenshot = { src: string; alt: string; caption: string };
 
 export const content = {
   seo: {
@@ -90,8 +89,13 @@ export const content = {
     eyebrow: 'Studi kasus',
     beforeLabel: 'Sebelum',
     afterLabel: 'Sesudah',
-    screenshotsTitle: 'Tampilan aplikasi',
-    screenshots: [] as Screenshot[],
+    screens: {
+      title: 'Contoh tampilan aplikasi',
+      note: 'Ilustrasi tampilan, bukan data nyata.',
+      login: { caption: 'Masuk dengan akun masing-masing', alt: 'Ilustrasi halaman masuk aplikasi opname stok', title: 'Opname Stok', subtitle: 'Portal rekonsiliasi', user: 'Nama pengguna', pass: 'Kata sandi', button: 'Masuk' },
+      overview: { caption: 'Ringkasan status rekonsiliasi secara langsung', alt: 'Ilustrasi dasbor ringkasan status rekonsiliasi stok', title: 'Ringkasan dasbor', live: 'Langsung', stats: ['Sinkron', 'Data hilang', 'Tidak tersedia'], progress: 'Progres keseluruhan' },
+      search: { caption: 'Cari barang, lalu catat temuan beserta foto', alt: 'Ilustrasi halaman pencarian barang untuk mencatat hasil opname', title: 'Cari atau masukkan kode barang', placeholder: 'Masukkan kode barang untuk mencari...', actions: ['Sinkron', 'Data hilang', 'Tidak tersedia'] },
+    },
   },
   about: {
     title: 'Tentang kami',

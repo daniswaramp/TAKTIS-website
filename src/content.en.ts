@@ -74,8 +74,13 @@ export const contentEn: Content = {
     eyebrow: 'Case study',
     beforeLabel: 'Before',
     afterLabel: 'After',
-    screenshotsTitle: 'App screens',
-    screenshots: [],
+    screens: {
+      title: 'Example app screens',
+      note: 'Illustrative screens, not real data.',
+      login: { caption: 'Sign in with your own account', alt: 'Illustration of the stock count app sign-in page', title: 'Stock Count', subtitle: 'Reconciliation portal', user: 'Username', pass: 'Password', button: 'Sign in' },
+      overview: { caption: 'Live summary of reconciliation status', alt: 'Illustration of the dashboard summarising stock reconciliation status', title: 'Dashboard overview', live: 'Live', stats: ['Synchronized', 'Missing data', 'Not available'], progress: 'Overall progress' },
+      search: { caption: 'Look up an item, then record the finding with a photo', alt: 'Illustration of the item search page for recording count results', title: 'Search or enter an item code', placeholder: 'Enter an item code to search...', actions: ['Synchronized', 'Missing data', 'Not available'] },
+    },
   },
   about: {
     title: 'About us',

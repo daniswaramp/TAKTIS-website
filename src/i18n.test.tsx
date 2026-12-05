@@ -31,6 +31,10 @@ describe('English content', () => {
   it('contains no confidential terms', () => {
     expect(leaks(JSON.stringify(contentEn))).toEqual([]);
   });
+  it('has no numbers in the app-screen mockup text, in either language', () => {
+    expect(JSON.stringify(content.caseStudy.screens)).not.toMatch(/\d/);
+    expect(JSON.stringify(contentEn.caseStudy.screens)).not.toMatch(/\d/);
+  });
 });
 
 describe('language switcher', () => {

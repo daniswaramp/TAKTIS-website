@@ -75,6 +75,17 @@ describe('sections', () => {
     expect(leaks(container.innerHTML)).toEqual([]);
   });
 
+  it('CaseStudy shows three neutral app screens with captions and no digits', () => {
+    const { container } = render(<CaseStudy />);
+    const figs = container.querySelectorAll('figure');
+    expect(figs).toHaveLength(3);
+    figs.forEach((f) => {
+      expect(f.querySelector('figcaption')?.textContent).toBeTruthy();
+      expect(f.querySelector('[role="img"]')?.getAttribute('aria-label')).toBeTruthy();
+      expect(f.textContent).not.toMatch(/\d/);
+    });
+  });
+
   it('About renders without name or photo', () => {
     const { container } = render(<About />);
     expect(container.querySelector('section#tentang')).not.toBeNull();
