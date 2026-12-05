@@ -584,9 +584,22 @@
       border: 1px solid rgba(255, 255, 255, 0.92);
     }
 
+    #glyph-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #page-root, footer {
+      position: relative;
+      z-index: 1;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-teal-600 selection:text-white">
+<body class="blueprint-grid antialiased selection:bg-teal-600 selection:text-white">
+  <canvas id="glyph-bg" aria-hidden="true"></canvas>
 
   <!-- Sticky Full-Width Header -->
   <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/90">
@@ -622,7 +635,7 @@
     <div id="mobile-nav" class="hidden lg:hidden mx-3 mb-3 rounded-[20px] px-4 py-4 space-y-2"></div>
   </header>
 
-  <main id="page-root" class="blueprint-grid w-full min-h-screen">
+  <main id="page-root" class="w-full min-h-screen">
     <!-- Rendered dynamically by JS -->
   </main>
 
@@ -1655,6 +1668,173 @@
         }
       });
     });
+
+    // Interactive Glyph Background (vanilla JS Canvas adaptation of @skyleen77/backgrounds-glyph)
+    (function initGlyphBackground() {
+      const canvas = document.getElementById('glyph-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const CHARS = 'TAKTIS0123456789/+.:=<>#';
+      const CELL = 20;
+      const FONT_SIZE = 10;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0, height = 0, dpr = 1, cols = 0, rows = 0;
+      let grid = [];
+      let glows = [];
+      const trails = [];
+      const ripples = [];
+      let lastTime = performance.now();
+      let rafId = null;
+
+      function initGlows() {
+        const w = Math.max(width, 1024);
+        const h = Math.max(height, 768);
+        glows = [
+          { x: w * 0.22, y: h * 0.24, r: 280, rgb: '13,148,136', strength: 0.95, phase: 0.0 },
+          { x: w * 0.78, y: h * 0.30, r: 310, rgb: '2,132,199',  strength: 0.85, phase: 2.1 },
+          { x: w * 0.48, y: h * 0.72, r: 290, rgb: '99,102,241', strength: 0.72, phase: 4.2 },
+          { x: w * 0.88, y: h * 0.82, r: 240, rgb: '12,44,73',   strength: 0.78, phase: 1.2 }
+        ];
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(width / CELL) + 1;
+        rows = Math.ceil(height / CELL) + 1;
+        grid = new Array(cols * rows);
+        for (let i = 0; i < grid.length; i++) {
+          grid[i] = CHARS[Math.floor(Math.random() * CHARS.length)];
+        }
+        if (glows.length === 0) initGlows();
+      }
+
+      function drawFrame(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        if (!reducedMotion) {
+          // Drift glows ~30px/s toward bottom-left with gentle reshaping
+          const vx = -22 * dt;
+          const vy = 20 * dt;
+          for (const g of glows) {
+            g.x += vx;
+            g.y += vy;
+            g.phase += dt * 0.8;
+            if (g.x < -g.r) g.x = width + g.r;
+            if (g.y > height + g.r) g.y = -g.r;
+          }
+          // Random character flicker
+          const swaps = Math.max(2, Math.floor(grid.length * 0.004));
+          for (let s = 0; s < swaps; s++) {
+            const idx = Math.floor(Math.random() * grid.length);
+            grid[idx] = CHARS[Math.floor(Math.random() * CHARS.length)];
+          }
+          // Age cursor trails
+          for (let i = trails.length - 1; i >= 0; i--) {
+            trails[i].life -= dt * 1.45;
+            if (trails[i].life <= 0) trails.splice(i, 1);
+          }
+          // Expand click ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            ripples[i].r += 340 * dt;
+            ripples[i].life -= dt * 0.95;
+            if (ripples[i].life <= 0) ripples.splice(i, 1);
+          }
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.font = `600 ${FONT_SIZE}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let row = 0; row < rows; row++) {
+          const y = row * CELL + CELL * 0.5;
+          for (let col = 0; col < cols; col++) {
+            const x = col * CELL + CELL * 0.5;
+            let bestI = 0;
+            let bestRgb = '12,44,73';
+
+            for (let k = 0; k < glows.length; k++) {
+              const g = glows[k];
+              const rad = g.r * (1 + 0.08 * Math.sin(g.phase));
+              const dx = x - g.x, dy = y - g.y;
+              const d = Math.hypot(dx, dy);
+              if (d < rad) {
+                const t = Math.pow(1 - d / rad, 1.8) * g.strength;
+                if (t > bestI) { bestI = t; bestRgb = g.rgb; }
+              }
+            }
+
+            for (let k = 0; k < trails.length; k++) {
+              const tr = trails[k];
+              const d = Math.hypot(x - tr.x, y - tr.y);
+              if (d < 130) {
+                const t = Math.pow(1 - d / 130, 1.6) * tr.life * 1.05;
+                if (t > bestI) { bestI = t; bestRgb = '13,148,136'; }
+              }
+            }
+
+            for (let k = 0; k < ripples.length; k++) {
+              const rp = ripples[k];
+              const d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rp.r);
+              if (d < 34) {
+                const t = (1 - d / 34) * rp.life * 1.15;
+                if (t > bestI) { bestI = t; bestRgb = '20,184,166'; }
+              }
+            }
+
+            if (bestI > 0.08) {
+              const alpha = Math.min(0.42, bestI * 0.36);
+              ctx.fillStyle = `rgba(${bestRgb},${alpha.toFixed(3)})`;
+              ctx.fillText(grid[row * cols + col], x, y);
+            }
+          }
+        }
+
+        if (!reducedMotion && !document.hidden) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      if (!reducedMotion) {
+        let lastMove = 0;
+        window.addEventListener('pointermove', (e) => {
+          const now = performance.now();
+          if (now - lastMove < 22) return;
+          lastMove = now;
+          trails.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+          if (trails.length > 28) trails.shift();
+        }, { passive: true });
+
+        window.addEventListener('click', (e) => {
+          ripples.push({ x: e.clientX, y: e.clientY, r: 12, life: 1.0 });
+          if (ripples.length > 5) ripples.shift();
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !rafId) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(drawFrame);
+          } else if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      rafId = requestAnimationFrame(drawFrame);
+    })();
+
   </script>
 </body>
 </html>
