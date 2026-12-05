@@ -1,6 +1,6 @@
 -- TAKTIS Website & CRM/CMS Schema (Supabase PostgreSQL)
--- Architecture: Structured Block Editor (Approach 1)
--- Compatible with Cloudflare Pages static frontend + /admin block editor + n8n webhook
+-- Architecture: Open-Source Visual Canvas (Approach 2 — Puck + Supabase)
+-- Compatible with Cloudflare Pages + Puck visual editor (/admin) + n8n webhook
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- 2. Pages (one row per slug + language: en | id)
+-- 2. Pages (one row per slug + language: en | id, plus Puck visual canvas JSON)
 CREATE TABLE IF NOT EXISTS public.pages (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   slug TEXT NOT NULL CHECK (slug IN ('home', 'capabilities', 'how-it-works', 'approach', 'about', 'contact')),
@@ -25,13 +25,14 @@ CREATE TABLE IF NOT EXISTS public.pages (
   sec_page TEXT,
   record_json JSONB NOT NULL DEFAULT '[]'::jsonb,
   flow_band_json JSONB,
+  puck_data JSONB NOT NULL DEFAULT '{}'::jsonb,
   sort_order INTEGER NOT NULL DEFAULT 0,
   is_published BOOLEAN NOT NULL DEFAULT true,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (slug, lang)
 );
 
--- 3. Sections (ordered Crystal blocks belonging to a page)
+-- 3. Sections (structured Crystal blocks / fallback & modular data per page)
 CREATE TABLE IF NOT EXISTS public.sections (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   page_id UUID NOT NULL REFERENCES public.pages(id) ON DELETE CASCADE,

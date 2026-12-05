@@ -11,14 +11,14 @@ Notion Hub: [Website](https://app.notion.com/p/42bd928e771080ed90b7c398b553b82e)
 | **M2** | Crystal UI Design System & Component Library | Done | 2026-12-05 | Crystal (`0.47`) glassmorphism system, G2 radius tokens (`24px`/`18px`/`12px`), `components/` library |
 | **M3** | Bilingual Website Prototype + Glyph Background | Done | 2026-12-05 | `taktis_blueprint_preview.html` (EN/ID, 6 pages, interactive Glyph Canvas, `32px` grid removed) + 4 Glyph SVGs (`1600×900`, `3:4`, `9:16`, `16:9` at 1080p) |
 | **M4** | Brand Guidelines Typography & Cross-Platform Sync | Done | 2026-12-05 | Exact per-role font weights (`Plus Jakarta Sans` `700`/`800`, `Inter` `400`–`700`, `JetBrains Mono` `400`–`700`) documented in Notion; assets synced to GitHub & Notion |
-| **M5** | Supabase CRM + Structured Block Editor & Production Deploy | To Do | 2026-12-14 | **Supabase** (`pages`, `sections`, `modules`, `leads`) + `/admin` **Structured Block Editor** (`SortableJS`/`dnd-kit`), replace provisional email (`DECISION-LOG D9`), SEO/OG metadata, form webhook, Cloudflare Pages deploy |
+| **M5** | Supabase CRM + Visual Canvas (Puck) & Production Deploy | To Do | 2026-12-14 | **Supabase** (`site_settings`, `pages.puck_data`, `sections`, `leads`) + **Puck Visual Canvas** (`/admin` Wix-like drag-and-drop editor), replace provisional email (`DECISION-LOG D9`), SEO/OG metadata, form webhook, Cloudflare Pages deploy |
 
 ## Next Up (M5)
 
-- [ ] Set up Supabase schema (`pages`, `sections`, `modules`, `leads`) with RLS policies
-- [ ] Build lightweight `/admin` Structured Block Editor (`SortableJS` / `dnd-kit`) to reorder sections and edit EN/ID content without rebuilding the site
-- [ ] Update `index.html` to hydrate `PAGES` from Supabase (preserving Crystal `0.47` & Glyph Background)
+- [x] Draft Supabase schema (`supabase/schema.sql` with `puck_data` JSONB + RLS) and EN/ID seed (`supabase/seed.sql`)
+- [ ] Build `/admin` **Puck Visual Canvas** registering Crystal (`0.47`) components as draggable blocks, saving `puck_data` to Supabase
+- [ ] Update public site to render live `puck_data` from Supabase (with static fallback) while preserving Crystal `0.47` & Glyph Background
 - [ ] Connect contact inquiry dispatch form to Supabase `leads` + n8n webhook endpoint
 - [ ] Replace provisional contact email (`daniswaramp@gmail.com`) with official TAKTIS domain address
 - [ ] Configure Open Graph / social preview metadata and `sitemap.xml` / `robots.txt`
-- [ ] Deploy `index.html`, `/admin`, and `assets/` to Cloudflare Pages
+- [ ] Deploy public site, `/admin` Puck editor, and `assets/` to Cloudflare Pages
