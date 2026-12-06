@@ -1,8 +1,10 @@
 import '@measured/puck/puck.css';
+import '../styles/puck-crystal.css';
 import { Puck, type Data } from '@measured/puck';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Lang } from '../i18n';
+import { BlockThumbnail } from '../puck/BlockThumbnail';
 import { puckConfig } from '../puck/config';
 import { getDefaultPuckData, PUCK_PAGES, type PuckPageSlug } from '../puck/defaults';
 
@@ -115,24 +117,24 @@ export default function AdminPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-deep-navy">
-      <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-white px-4 py-3">
+    <div className="taktis-puck-shell min-h-screen bg-canvas font-sans text-deep-navy">
+      <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-white/90 bg-white/60 px-4 py-3 backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <Link to="/" className="font-display text-base font-extrabold tracking-tight text-deep-navy">
             TAKTIS <span className="font-mono text-xs font-semibold text-logo-teal">STUDIO</span>
           </Link>
-          <div className="flex rounded-g2-sm border border-border bg-slate-50 p-0.5 text-xs font-semibold">
+          <div className="flex rounded-full border border-white/90 bg-white/60 p-0.5 text-xs font-semibold shadow-sm backdrop-blur">
             <button
               type="button"
               onClick={() => setTab('editor')}
-              className={`rounded-md px-3 py-1.5 ${tab === 'editor' ? 'bg-deep-navy text-white' : 'text-body'}`}
+              className={`rounded-full px-3.5 py-1.5 transition ${tab === 'editor' ? 'bg-deep-navy text-white shadow-sm' : 'text-body hover:text-deep-navy'}`}
             >
               Visual Editor
             </button>
             <button
               type="button"
               onClick={() => setTab('leads')}
-              className={`rounded-md px-3 py-1.5 ${tab === 'leads' ? 'bg-deep-navy text-white' : 'text-body'}`}
+              className={`rounded-full px-3.5 py-1.5 transition ${tab === 'leads' ? 'bg-deep-navy text-white shadow-sm' : 'text-body hover:text-deep-navy'}`}
             >
               CRM Leads
             </button>
@@ -145,7 +147,7 @@ export default function AdminPage() {
               aria-label="Select page"
               value={slug}
               onChange={(e) => setSlug(e.target.value as PuckPageSlug)}
-              className="rounded-g2-sm border border-border bg-white px-2.5 py-1.5 font-medium text-deep-navy"
+              className="rounded-g2-sm border border-border bg-white/80 px-2.5 py-1.5 font-medium text-deep-navy"
             >
               {PUCK_PAGES.map((p) => (
                 <option key={p.slug} value={p.slug}>
@@ -154,27 +156,27 @@ export default function AdminPage() {
               ))}
             </select>
 
-            <div className="flex rounded-g2-sm border border-border bg-slate-50 p-0.5 font-semibold">
+            <div className="flex rounded-full border border-border bg-white/70 p-0.5 font-semibold">
               {(['id', 'en'] as const).map((l) => (
                 <button
                   key={l}
                   type="button"
                   onClick={() => setLang(l)}
-                  className={`rounded-md px-2.5 py-1 uppercase ${lang === l ? 'bg-logo-teal text-white' : 'text-body'}`}
+                  className={`rounded-full px-2.5 py-1 uppercase ${lang === l ? 'bg-logo-teal text-white' : 'text-body'}`}
                 >
                   {l}
                 </button>
               ))}
             </div>
 
-            <span className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold ${source === 'd1' ? 'bg-teal-50 text-logo-teal' : 'bg-slate-100 text-body'}`}>
+            <span className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold ${source === 'd1' ? 'bg-teal-50 text-logo-teal' : 'bg-white/80 text-body'}`}>
               {source === 'd1' ? 'D1 Published' : 'Default'}
             </span>
 
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-g2-sm border border-border bg-white px-3 py-1.5 font-semibold text-deep-navy hover:bg-slate-50"
+              className="rounded-g2-sm border border-border bg-white/80 px-3 py-1.5 font-semibold text-deep-navy hover:bg-white"
             >
               Reset Default
             </button>
@@ -183,7 +185,7 @@ export default function AdminPage() {
               to={PUCK_PAGES.find((p) => p.slug === slug)?.path ?? '/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-g2-sm border border-border bg-white px-3 py-1.5 font-semibold text-logo-teal hover:bg-slate-50"
+              className="rounded-g2-sm border border-border bg-white/80 px-3 py-1.5 font-semibold text-logo-teal hover:bg-white"
             >
               View Live ↗
             </Link>
@@ -192,7 +194,7 @@ export default function AdminPage() {
       </header>
 
       {statusMsg && (
-        <div className="border-b border-border bg-teal-50 px-4 py-2 text-xs font-medium text-deep-navy">
+        <div className="border-b border-border bg-teal-50/90 px-4 py-2 text-xs font-medium text-deep-navy">
           {statusMsg}
         </div>
       )}
@@ -201,7 +203,17 @@ export default function AdminPage() {
         loading ? (
           <div className="p-8 text-center text-sm text-body">Memuat tata letak halaman...</div>
         ) : (
-          <Puck key={`${slug}-${lang}-${source}`} config={puckConfig} data={puckData} onPublish={handlePublish} />
+          <Puck
+            key={`${slug}-${lang}-${source}`}
+            config={puckConfig}
+            data={puckData}
+            onPublish={handlePublish}
+            overrides={{
+              componentItem: ({ name }) => (
+                <BlockThumbnail name={name} label={puckConfig.components[name]?.label ?? name} />
+              ),
+            }}
+          />
         )
       ) : (
         <div className="mx-auto max-w-6xl px-4 py-8">
@@ -228,9 +240,9 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="mt-6 overflow-x-auto rounded-g2-md border border-border bg-white">
+          <div className="mt-6 overflow-x-auto rounded-g2-md border border-white/90 bg-white/75 shadow-sm backdrop-blur-xl">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-slate-50 font-mono text-xs uppercase text-body">
+              <thead className="border-b border-border bg-white/70 font-mono text-xs uppercase text-body">
                 <tr>
                   <th className="px-4 py-3">Tanggal</th>
                   <th className="px-4 py-3">Nama</th>
@@ -254,7 +266,7 @@ export default function AdminPage() {
                   </tr>
                 ) : (
                   filteredLeads.map((lead) => (
-                    <tr key={lead.id} className="hover:bg-slate-50">
+                    <tr key={lead.id} className="hover:bg-white/60">
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-body">
                         {new Date(lead.created_at).toLocaleString('id-ID')}
                       </td>
@@ -263,7 +275,7 @@ export default function AdminPage() {
                         <div>{lead.email}</div>
                         <div className="font-mono text-logo-teal">{lead.phone}</div>
                       </td>
-                      <td className="max-w-md px-4 py-3 text-body">{lead.message}</td>
+                      <td class="max-w-md px-4 py-3 text-body">{lead.message}</td>
                       <td className="px-4 py-3 font-mono text-xs uppercase">{lead.lang}</td>
                     </tr>
                   ))
