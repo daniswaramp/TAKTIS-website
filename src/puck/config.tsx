@@ -1,5 +1,7 @@
 import { DropZone, type Config, type Fields } from '@measured/puck';
+import type { ReactNode } from 'react';
 import { BLOCK_RENDERERS, StyleShell } from './render';
+import { ResizeFrame } from './ResizeFrame';
 
 const LAYOUT_FIELDS: Fields = {
   maxWidth: {
@@ -13,6 +15,8 @@ const LAYOUT_FIELDS: Fields = {
       { label: 'Full Width', value: 'full' },
     ],
   },
+  customWidthPx: { type: 'number', label: 'Custom Width (px, or drag edges)', min: 280, max: 1400 },
+  customHeightPx: { type: 'number', label: 'Min Height (px, or drag bottom)', min: 80, max: 1200 },
   paddingY: {
     type: 'select',
     label: 'Vertical Padding',
@@ -24,6 +28,8 @@ const LAYOUT_FIELDS: Fields = {
       { label: 'Spacious', value: 'spacious' },
     ],
   },
+  padTopPx: { type: 'number', label: 'Top Padding (px, or drag top)', min: 0, max: 200 },
+  padBottomPx: { type: 'number', label: 'Bottom Padding (px)', min: 0, max: 200 },
   bgStyle: {
     type: 'select',
     label: 'Section Background',
@@ -46,6 +52,12 @@ const LAYOUT_FIELDS: Fields = {
     ],
   },
 };
+
+const wrap = (props: Record<string, unknown>, node: ReactNode) => (
+  <ResizeFrame id={String(props.id ?? '')} puckProps={props}>
+    {node}
+  </ResizeFrame>
+);
 
 export const puckConfig: Config = {
   categories: {
@@ -75,7 +87,7 @@ export const puckConfig: Config = {
   },
   components: {
     GridBlock: {
-      label: 'Columns Grid (DropZone)',
+      label: 'Columns Grid',
       fields: {
         columns: {
           type: 'select',
@@ -108,7 +120,8 @@ export const puckConfig: Config = {
           4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
         };
         const gapMap: Record<string, string> = { sm: 'gap-3', md: 'gap-6', lg: 'gap-10' };
-        return (
+        return wrap(
+          props,
           <StyleShell props={props}>
             <div className={`mx-auto grid max-w-6xl px-4 ${colCls[cols]} ${gapMap[String(props.gap ?? 'md')] ?? 'gap-6'}`}>
               {Array.from({ length: cols }, (_, i) => (
@@ -165,10 +178,10 @@ export const puckConfig: Config = {
         ...LAYOUT_FIELDS,
       },
       defaultProps: { text: 'Judul Bagian', level: 'h2', size: 'md', color: 'navy', align: 'left', paddingY: 'compact' },
-      render: (props) => <>{BLOCK_RENDERERS.HeadingBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.HeadingBlock(props)),
     },
     TextBlock: {
-      label: 'Paragraph Text',
+      label: 'Paragraph',
       fields: {
         text: { type: 'textarea', label: 'Text' },
         size: {
@@ -201,7 +214,7 @@ export const puckConfig: Config = {
         ...LAYOUT_FIELDS,
       },
       defaultProps: { text: 'Tulis paragraf atau deskripsi di sini.', size: 'base', color: 'body', align: 'left', paddingY: 'compact' },
-      render: (props) => <>{BLOCK_RENDERERS.TextBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.TextBlock(props)),
     },
     ButtonBlock: {
       label: 'Button / CTA',
@@ -247,10 +260,10 @@ export const puckConfig: Config = {
         ...LAYOUT_FIELDS,
       },
       defaultProps: { label: 'Konsultasi Gratis', href: '/kontak', variant: 'primary-teal', size: 'md', fullWidth: 'false', align: 'left', paddingY: 'compact' },
-      render: (props) => <>{BLOCK_RENDERERS.ButtonBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.ButtonBlock(props)),
     },
     ImageBlock: {
-      label: 'Image / Illustration',
+      label: 'Image',
       fields: {
         src: { type: 'text', label: 'Image URL or /assets/... path' },
         alt: { type: 'text', label: 'Alt Text' },
@@ -297,10 +310,10 @@ export const puckConfig: Config = {
         ...LAYOUT_FIELDS,
       },
       defaultProps: { src: '/assets/iso-hero-home.svg', alt: 'Ilustrasi TAKTIS', width: 'md', aspect: 'auto', rounded: 'md', align: 'center', paddingY: 'compact' },
-      render: (props) => <>{BLOCK_RENDERERS.ImageBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.ImageBlock(props)),
     },
     SpacerBlock: {
-      label: 'Spacer / Divider',
+      label: 'Spacer',
       fields: {
         height: {
           type: 'select',
@@ -336,7 +349,7 @@ export const puckConfig: Config = {
         ctaSecondary: { type: 'text', label: 'Secondary CTA' },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.HeroBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.HeroBlock(props)),
     },
     ProblemBlock: {
       label: 'Problem',
@@ -349,7 +362,7 @@ export const puckConfig: Config = {
         },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.ProblemBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.ProblemBlock(props)),
     },
     HowItWorksBlock: {
       label: 'How It Works',
@@ -366,10 +379,10 @@ export const puckConfig: Config = {
         },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.HowItWorksBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.HowItWorksBlock(props)),
     },
     ServicesBlock: {
-      label: 'Services (7 Modules)',
+      label: 'Services (7)',
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
@@ -396,10 +409,10 @@ export const puckConfig: Config = {
         },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.ServicesBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.ServicesBlock(props)),
     },
     PlansBlock: {
-      label: 'Plans (3 Tiers)',
+      label: 'Plans (3)',
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
@@ -424,10 +437,10 @@ export const puckConfig: Config = {
         },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.PlansBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.PlansBlock(props)),
     },
     CaseStudyBlock: {
-      label: 'Case Study + App Mockups',
+      label: 'Case Study',
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
@@ -436,7 +449,7 @@ export const puckConfig: Config = {
         note: { type: 'textarea', label: 'Note' },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.CaseStudyBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.CaseStudyBlock(props)),
     },
     AboutBlock: {
       label: 'About',
@@ -446,7 +459,7 @@ export const puckConfig: Config = {
         bodyText: { type: 'textarea', label: 'Paragraphs (separate with blank line)' },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.AboutBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.AboutBlock(props)),
     },
     FaqBlock: {
       label: 'FAQ',
@@ -462,30 +475,30 @@ export const puckConfig: Config = {
         },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.FaqBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.FaqBlock(props)),
     },
     ContactBlock: {
-      label: 'Contact + Form',
+      label: 'Contact',
       fields: {
         title: { type: 'text', label: 'Heading' },
         lede: { type: 'textarea', label: 'Lede' },
         privacyNote: { type: 'text', label: 'Privacy Note' },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.ContactBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.ContactBlock(props)),
     },
     CtaBarBlock: {
-      label: 'Closing CTA Banner',
+      label: 'Closing CTA',
       fields: {
         title: { type: 'text', label: 'Heading' },
         text: { type: 'textarea', label: 'Body Text' },
         secondary: { type: 'text', label: 'Secondary Button Label' },
         ...LAYOUT_FIELDS,
       },
-      render: (props) => <>{BLOCK_RENDERERS.CtaBarBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.CtaBarBlock(props)),
     },
     CustomCardBlock: {
-      label: 'Custom Content Card',
+      label: 'Custom Card',
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         heading: { type: 'text', label: 'Heading' },
@@ -501,7 +514,7 @@ export const puckConfig: Config = {
         ctaLabel: '',
         ctaHref: '/kontak',
       },
-      render: (props) => <>{BLOCK_RENDERERS.CustomCardBlock(props)}</>,
+      render: (props) => wrap(props, BLOCK_RENDERERS.CustomCardBlock(props)),
     },
   },
 };

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CtaBar } from '../components/CtaBar';
 import type { Module, Plan } from '../content';
@@ -44,10 +44,31 @@ export function StyleShell({ props, children }: { props: Record<string, unknown>
   const padY = typeof props.paddingY === 'string' && PAD_Y[props.paddingY] ? PAD_Y[props.paddingY] : '';
   const bg = typeof props.bgStyle === 'string' && BG_STYLE[props.bgStyle] ? BG_STYLE[props.bgStyle] : '';
   const align = typeof props.textAlign === 'string' && ALIGN[props.textAlign] ? ALIGN[props.textAlign] : '';
-  if (!maxW && !padY && !bg && !align) return <>{children}</>;
+
+  const cw = Number(props.customWidthPx);
+  const ch = Number(props.customHeightPx);
+  const pt = props.padTopPx !== undefined && props.padTopPx !== '' ? Number(props.padTopPx) : NaN;
+  const pb = props.padBottomPx !== undefined && props.padBottomPx !== '' ? Number(props.padBottomPx) : NaN;
+
+  const outerStyle: CSSProperties = {};
+  if (!Number.isNaN(pt) && pt >= 0) outerStyle.paddingTop = `${pt}px`;
+  if (!Number.isNaN(pb) && pb >= 0) outerStyle.paddingBottom = `${pb}px`;
+  if (ch > 0) outerStyle.minHeight = `${ch}px`;
+
+  const innerStyle: CSSProperties = {};
+  if (cw > 0) {
+    innerStyle.maxWidth = `min(100%, ${cw}px)`;
+    innerStyle.marginLeft = 'auto';
+    innerStyle.marginRight = 'auto';
+  }
+
+  const hasOuter = Boolean(bg || padY || Object.keys(outerStyle).length);
+  const hasInner = Boolean(maxW || align || Object.keys(innerStyle).length);
+  if (!hasOuter && !hasInner) return <>{children}</>;
+
   return (
-    <div className={`${bg} ${padY}`.trim()}>
-      <div className={`${maxW} ${align}`.trim()}>{children}</div>
+    <div style={outerStyle} className={`${bg} ${padY}`.trim()}>
+      <div style={innerStyle} className={`${maxW} ${align}`.trim()}>{children}</div>
     </div>
   );
 }
