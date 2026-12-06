@@ -49,8 +49,7 @@ export const contentEn: Content = {
     ctaSecondary: 'Free Consultation',
   },
   problem: {
-    title: 'The problem is not effort. It is a lack of hands.',
-    points: [
+    title: 'The problem is not effort. It is a lack of hands.',    points: [
       'Counting and recording by hand makes the numbers in your records drift from what is actually there.',
       'Small business owners do everything themselves, and one person cannot do many things at once.',
       'Automation takes over the repetitive part, so your time goes back to customers and growth.',
@@ -104,6 +103,7 @@ export const contentEn: Content = {
     eyebrow: 'Case study',
     beforeLabel: 'Before',
     afterLabel: 'After',
+    compareLabel: 'Drag to compare before and after',
     screens: {
       title: 'Example app screens',
       note: 'Illustrative screens, not real data.',
@@ -121,6 +121,15 @@ export const contentEn: Content = {
     ],
     name: null,
     photo: null,
+    eyebrow: 'IT & automation partner',
+    bubble: "Tell us the process. The coffee's ready.",
+    mascotAlt: 'The TAKTIS mascot: a friendly robot in headphones holding a cup of coffee',
+    pillarsTitle: 'How we work with you',
+    pillars: [
+      { title: 'Listening', text: 'We start from your story: which process eats the most time, not from a list of features.' },
+      { title: 'Mapping', text: 'We map out the flow, then give you a proposal, a time estimate and the exact price before any work starts.' },
+      { title: 'Staying with you', text: 'We build the system and hand it over, then stay with you until it runs. Maintenance afterwards is optional.' },
+    ],
   },
   faq: [
     { q: 'Do I need to understand technology?', a: 'No. Just tell us which process is the most troublesome, and we design and set up the system.' },

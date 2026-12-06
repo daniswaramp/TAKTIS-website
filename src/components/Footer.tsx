@@ -14,7 +14,7 @@ export function Footer() {
         <img src={assets.logoTagline} alt="TAKTIS" className="h-12 w-auto" />
         <nav aria-label={c.ui.footerNavLabel} className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm font-medium text-body">
           {pages.map((p, i) => (
-            <Link key={p.id} to={p.path} className="link-micro hover:text-logo-teal">
+            <Link key={p.id} to={p.path} viewTransition className="link-micro hover:text-logo-teal">
               {c.ui.nav[i]}
             </Link>
           ))}

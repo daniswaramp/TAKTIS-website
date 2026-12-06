@@ -19,7 +19,7 @@ export function Hero() {
     o.id === 'whatsapp' ? hero.ctaPrimary : o.id === 'booking' ? hero.ctaSecondary : o.label;
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-      <div>
+      <div className="min-w-0">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{hero.eyebrow}</p>
         <h1 className="mt-3 text-4xl md:text-5xl">{hero.title}</h1>
         <p className="mt-4 font-sans text-lg font-medium text-body">{hero.lede}</p>
@@ -31,7 +31,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track(event[o.id], { where: 'hero' })}
-              className={`inline-flex items-center gap-2 rounded-g2-sm px-5 py-3 font-sans text-sm font-bold ${i === 0 ? 'bg-logo-teal text-white' : 'border border-border bg-white text-deep-navy'}`}
+              className={`btn-micro inline-flex items-center gap-2 rounded-g2-sm px-5 py-3 font-sans text-sm font-bold ${i === 0 ? 'btn-shine bg-logo-teal text-white' : 'border border-border bg-white text-deep-navy'}`}
             >
               {o.id === 'whatsapp' && <BrandIcon id="whatsapp" className="h-4 w-4" />}
               {label(o)}
@@ -41,7 +41,7 @@ export function Hero() {
         <p className="mt-3 font-sans text-sm text-body">{hero.note}</p>
         <ToolsStrip />
       </div>
-      <img src={assets.heroHome} alt={c.ui.heroAlt} className="w-full" />
+      <img src={assets.heroHome} alt={c.ui.heroAlt} className="hero-float w-full" />
     </section>
   );
 }

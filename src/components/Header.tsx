@@ -7,6 +7,7 @@ import { pages, type PageId } from '../lib/pages';
 import { track } from '../lib/analytics';
 import { site } from '../site.config';
 import { BrandIcon } from './BrandIcon';
+import { ScrollProgress } from './ScrollProgress';
 
 const langs: [Lang, string, string][] = [
   ['id', 'ID', 'Bahasa Indonesia'],
@@ -47,7 +48,7 @@ export function Header() {
   return (
     <header className={`site-header sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link to="/" aria-label="TAKTIS, ke beranda">
+        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda">
           <img src={assets.logoTitle} alt="TAKTIS" className="h-8 w-auto" />
         </Link>
         <button
@@ -69,6 +70,7 @@ export function Header() {
                 key={p.id}
                 to={p.path}
                 end={p.path === '/'}
+                viewTransition
                 onClick={() => setOpen(false)}
                 className="glow-item whitespace-nowrap font-sans text-sm font-medium text-navy"
               >
@@ -79,8 +81,9 @@ export function Header() {
           </nav>
           <Link
             to="/kontak"
+            viewTransition
             onClick={() => setOpen(false)}
-            className="btn-micro rounded-g2-sm bg-logo-teal px-4 py-3 text-center font-sans text-sm font-semibold text-white md:hidden"
+            className="btn-micro btn-shine rounded-g2-sm bg-logo-teal px-4 py-3 text-center font-sans text-sm font-semibold text-white md:hidden"
           >
             {c.ui.menuCta}
           </Link>
@@ -106,12 +109,13 @@ export function Header() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp_clicked', { where: 'header' })}
-          className="btn-micro hidden rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white md:inline-flex md:items-center md:gap-2"
+          className="btn-micro btn-shine hidden rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white md:inline-flex md:items-center md:gap-2"
         >
           <BrandIcon id="whatsapp" className="h-4 w-4" />
           WhatsApp
         </a>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

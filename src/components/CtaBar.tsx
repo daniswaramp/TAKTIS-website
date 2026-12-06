@@ -27,13 +27,14 @@ export function CtaBar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track('whatsapp_clicked', { where: 'cta' })}
-                className="btn-micro inline-flex items-center gap-2 rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-bold text-white"
+                className="btn-micro btn-shine inline-flex items-center gap-2 rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-bold text-white"
               >
                 <BrandIcon id="whatsapp" className="h-4 w-4" />
                 {wa.label}
               </a>
               <Link
                 to="/kontak"
+                viewTransition
                 className="btn-micro inline-flex items-center rounded-g2-sm border border-border bg-white px-5 py-3 font-sans text-sm font-bold text-deep-navy"
               >
                 {c.cta.secondary}

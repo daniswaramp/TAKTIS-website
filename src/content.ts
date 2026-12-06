@@ -64,8 +64,7 @@ export const content = {
     ctaSecondary: 'Konsultasi Gratis',
   },
   problem: {
-    title: 'Masalahnya bukan kurang semangat, tapi kurang tangan.',
-    points: [
+    title: 'Masalahnya bukan kurang semangat, tapi kurang tangan.',    points: [
       'Menghitung dan mencatat secara manual membuat angka di catatan sering berbeda dengan kondisi sebenarnya.',
       'Pemilik usaha kecil harus mengerjakan semuanya sendiri, dan satu orang tidak bisa mengerjakan banyak hal sekaligus.',
       'Otomasi mengambil alih bagian yang berulang, sehingga waktu Anda kembali untuk pelanggan dan pertumbuhan.',
@@ -119,6 +118,7 @@ export const content = {
     eyebrow: 'Studi kasus',
     beforeLabel: 'Sebelum',
     afterLabel: 'Sesudah',
+    compareLabel: 'Geser untuk membandingkan sebelum dan sesudah',
     screens: {
       title: 'Contoh tampilan aplikasi',
       note: 'Ilustrasi tampilan, bukan data nyata.',
@@ -136,6 +136,15 @@ export const content = {
     ],
     name: null as string | null,
     photo: null as string | null,
+    eyebrow: 'Mitra IT dan otomasi',
+    bubble: 'Ceritakan prosesnya. Kopinya sudah siap.',
+    mascotAlt: 'Maskot TAKTIS: robot ramah berheadset yang memegang secangkir kopi',
+    pillarsTitle: 'Cara kami bekerja bersama Anda',
+    pillars: [
+      { title: 'Mendengarkan', text: 'Kami mulai dari cerita Anda: proses mana yang paling menyita waktu, bukan dari daftar fitur.' },
+      { title: 'Memetakan', text: 'Kami petakan alurnya, lalu beri usulan, perkiraan waktu, dan harga pasti sebelum pekerjaan dimulai.' },
+      { title: 'Menemani', text: 'Sistem kami bangun dan serahkan, lalu kami tetap menemani sampai berjalan. Perawatan setelahnya opsional.' },
+    ],
   },
   faq: [
     { q: 'Apakah saya perlu paham teknologi?', a: 'Tidak. Anda cukup menceritakan proses yang paling merepotkan, dan kami yang merancang serta menyiapkan sistemnya.' },
