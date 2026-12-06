@@ -117,7 +117,7 @@ export const contentEn: Content = {
     body: [
       'We are an IT and automation partner for small business owners in Indonesia. Many small businesses and solopreneurs still count and record by hand, so the numbers drift from reality and time disappears into repetitive work.',
       'We are here to take over the tiring part. With automation, we design and build systems that fit how you work: stock, orders, content, customers, even a service chatbot.',
-      'Whatever stage your business is at, from one small process to a full system, we are ready to listen, map it out and stay with you until it runs. Tell us the process that bothers you most, and your first consultation is on us.',
+      'We start with the process that bothers you most, then stay with you until the system runs. The first consultation is free.',
     ],
     name: null,
     photo: null,

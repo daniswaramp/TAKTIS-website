@@ -132,7 +132,7 @@ export const content = {
     body: [
       'Kami adalah mitra IT dan otomasi untuk pemilik usaha kecil di Indonesia. Banyak UMKM dan solopreneur masih menghitung dan mencatat secara manual, sehingga angka di catatan sering berbeda dengan kenyataan dan waktu habis untuk pekerjaan berulang.',
       'Kami hadir untuk mengambil alih bagian yang melelahkan itu. Dengan otomasi, kami merancang dan membangun sistem yang pas untuk cara kerja Anda: stok, pesanan, konten, pelanggan, sampai chatbot layanan.',
-      'Apa pun tahap usaha Anda, dari satu proses kecil sampai sistem lengkap, kami siap mendengarkan, memetakan, dan menemani sampai sistemnya berjalan. Ceritakan proses yang paling merepotkan, dan konsultasi pertama kami berikan gratis.',
+      'Kami mulai dari proses yang paling merepotkan bagi Anda, lalu mendampingi sampai sistemnya berjalan. Konsultasi pertama tidak dikenakan biaya.',
     ],
     name: null as string | null,
     photo: null as string | null,
