@@ -74,6 +74,7 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'services-1',
           eyebrow: c.sections.services.eyebrow,
           title: c.sections.services.title,
+          modules: c.modules.map((m) => ({ code: m.code, title: m.title, summary: m.summary })),
         },
       },
       {
@@ -93,6 +94,13 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'plans-1',
           eyebrow: c.sections.plans.eyebrow,
           title: c.sections.plans.title,
+          plans: c.plans.map((p) => ({
+            id: p.id,
+            name: p.name,
+            priceRange: p.priceRange,
+            forWho: p.forWho,
+            includesText: p.includes.join('\n'),
+          })),
         },
       },
       {
@@ -120,6 +128,8 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'case-1',
           eyebrow: c.caseStudy.eyebrow,
           title: c.caseStudy.title,
+          beforeText: c.caseStudy.before.join('\n'),
+          afterText: c.caseStudy.after.join('\n'),
           note: c.caseStudy.note,
         },
       },

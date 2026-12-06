@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CtaBar } from '../components/CtaBar';
+import type { Module, Plan } from '../content';
 import { ContentOverrideProvider, useContent } from '../i18n';
 import { About } from '../sections/About';
 import { CaseStudy } from '../sections/CaseStudy';
@@ -74,17 +75,33 @@ function HowItWorksBlockView(p: Record<string, unknown>) {
 }
 
 function ServicesBlockView(p: Record<string, unknown>) {
-  const base = useContent().sections;
+  const c = useContent();
+  const baseModules = c.modules;
+  const raw = Array.isArray(p.modules) ? p.modules : [];
+  const modules: Module[] = raw
+    .map((item, idx) => {
+      if (!item || typeof item !== 'object') return null;
+      const obj = item as { code?: unknown; title?: unknown; summary?: unknown };
+      const fallback = baseModules.find((m) => m.code === obj.code) ?? baseModules[idx % baseModules.length];
+      return {
+        ...fallback,
+        title: typeof obj.title === 'string' && obj.title ? obj.title : fallback.title,
+        summary: typeof obj.summary === 'string' && obj.summary ? obj.summary : fallback.summary,
+      };
+    })
+    .filter((m): m is Module => m !== null);
+
   return (
     <ContentOverrideProvider
       value={{
         sections: {
-          ...base,
+          ...c.sections,
           services: {
-            eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : base.services.eyebrow,
-            title: typeof p.title === 'string' && p.title ? p.title : base.services.title,
+            eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : c.sections.services.eyebrow,
+            title: typeof p.title === 'string' && p.title ? p.title : c.sections.services.title,
           },
         },
+        modules: modules.length ? modules : baseModules,
       }}
     >
       <Services />
@@ -93,17 +110,41 @@ function ServicesBlockView(p: Record<string, unknown>) {
 }
 
 function PlansBlockView(p: Record<string, unknown>) {
-  const base = useContent().sections;
+  const c = useContent();
+  const basePlans = c.plans;
+  const raw = Array.isArray(p.plans) ? p.plans : [];
+  const validIds = new Set<Plan['id']>(['starter', 'bertumbuh', 'custom']);
+  const plans: Plan[] = raw
+    .map((item, idx) => {
+      if (!item || typeof item !== 'object') return null;
+      const obj = item as { id?: unknown; name?: unknown; priceRange?: unknown; forWho?: unknown; includesText?: unknown };
+      const fallback = basePlans.find((bp) => bp.id === obj.id) ?? basePlans[idx % basePlans.length];
+      const id = typeof obj.id === 'string' && validIds.has(obj.id as Plan['id']) ? (obj.id as Plan['id']) : fallback.id;
+      const includes =
+        typeof obj.includesText === 'string' && obj.includesText.trim()
+          ? obj.includesText.split('\n').map((s) => s.trim()).filter(Boolean)
+          : fallback.includes;
+      return {
+        id,
+        name: typeof obj.name === 'string' && obj.name ? obj.name : fallback.name,
+        priceRange: typeof obj.priceRange === 'string' && obj.priceRange ? obj.priceRange : fallback.priceRange,
+        forWho: typeof obj.forWho === 'string' && obj.forWho ? obj.forWho : fallback.forWho,
+        includes,
+      };
+    })
+    .filter((pl): pl is Plan => pl !== null);
+
   return (
     <ContentOverrideProvider
       value={{
         sections: {
-          ...base,
+          ...c.sections,
           plans: {
-            eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : base.plans.eyebrow,
-            title: typeof p.title === 'string' && p.title ? p.title : base.plans.title,
+            eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : c.sections.plans.eyebrow,
+            title: typeof p.title === 'string' && p.title ? p.title : c.sections.plans.title,
           },
         },
+        plans: plans.length ? plans : basePlans,
       }}
     >
       <Plans />
@@ -113,6 +154,14 @@ function PlansBlockView(p: Record<string, unknown>) {
 
 function CaseStudyBlockView(p: Record<string, unknown>) {
   const base = useContent().caseStudy;
+  const before =
+    typeof p.beforeText === 'string' && p.beforeText.trim()
+      ? p.beforeText.split('\n').map((s) => s.trim()).filter(Boolean)
+      : base.before;
+  const after =
+    typeof p.afterText === 'string' && p.afterText.trim()
+      ? p.afterText.split('\n').map((s) => s.trim()).filter(Boolean)
+      : base.after;
   return (
     <ContentOverrideProvider
       value={{
@@ -120,6 +169,8 @@ function CaseStudyBlockView(p: Record<string, unknown>) {
           ...base,
           eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : base.eyebrow,
           title: typeof p.title === 'string' && p.title ? p.title : base.title,
+          before,
+          after,
           note: typeof p.note === 'string' && p.note ? p.note : base.note,
         },
       }}

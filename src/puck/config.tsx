@@ -50,6 +50,27 @@ export const puckConfig: Config = {
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
+        modules: {
+          type: 'array',
+          label: 'Modules',
+          arrayFields: {
+            code: {
+              type: 'select',
+              label: 'Module Code',
+              options: [
+                { label: '01 Warehouse & Stock', value: '01' },
+                { label: '02 Production', value: '02' },
+                { label: '03 Web & API', value: '03' },
+                { label: '04 Sales & Orders', value: '04' },
+                { label: '05 Content Automation', value: '05' },
+                { label: '06 CRM & Database', value: '06' },
+                { label: '07 AI Chatbot', value: '07' },
+              ],
+            },
+            title: { type: 'text', label: 'Title' },
+            summary: { type: 'textarea', label: 'Summary' },
+          },
+        },
       },
       render: (props) => <>{BLOCK_RENDERERS.ServicesBlock(props)}</>,
     },
@@ -58,6 +79,25 @@ export const puckConfig: Config = {
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
+        plans: {
+          type: 'array',
+          label: 'Pricing Tiers',
+          arrayFields: {
+            id: {
+              type: 'select',
+              label: 'Tier Style',
+              options: [
+                { label: 'Starter', value: 'starter' },
+                { label: 'UMKM Bertumbuh (Highlighted)', value: 'bertumbuh' },
+                { label: 'Full Custom', value: 'custom' },
+              ],
+            },
+            name: { type: 'text', label: 'Plan Name' },
+            priceRange: { type: 'text', label: 'Price Range' },
+            forWho: { type: 'textarea', label: 'For Who' },
+            includesText: { type: 'textarea', label: 'Includes (one item per line)' },
+          },
+        },
       },
       render: (props) => <>{BLOCK_RENDERERS.PlansBlock(props)}</>,
     },
@@ -66,6 +106,8 @@ export const puckConfig: Config = {
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
+        beforeText: { type: 'textarea', label: 'Before (one bullet per line)' },
+        afterText: { type: 'textarea', label: 'After (one bullet per line)' },
         note: { type: 'textarea', label: 'Note' },
       },
       render: (props) => <>{BLOCK_RENDERERS.CaseStudyBlock(props)}</>,
