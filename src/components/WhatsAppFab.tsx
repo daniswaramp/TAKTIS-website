@@ -14,7 +14,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track('whatsapp_clicked', { where: 'fab' })}
-      className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-logo-teal px-5 py-3 font-sans text-sm font-bold text-white shadow-lg md:hidden"
+      className="fab-pulse fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-logo-teal px-5 py-3 font-sans text-sm font-bold text-white shadow-lg md:hidden"
     >
       <BrandIcon id="whatsapp" className="h-5 w-5" />
       {wa.label}

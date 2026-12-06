@@ -6,7 +6,7 @@ import { site } from '../site.config';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-const inputClass = 'mt-1 w-full rounded-g2-sm border border-border bg-white px-3 py-2 font-sans text-base text-deep-navy';
+const inputClass = 'field-input w-full rounded-g2-sm border border-border bg-white px-3 py-2 font-sans text-base text-deep-navy';
 const inputType: Record<Exclude<Field, 'message'>, string> = { name: 'text', email: 'email', phone: 'tel' };
 const autoComplete: Record<Exclude<Field, 'message'>, string> = { name: 'name', email: 'email', phone: 'tel' };
 
@@ -76,16 +76,18 @@ export function ContactForm() {
           } as const;
           return (
             <div key={field}>
-              <label htmlFor={id} className="font-sans text-sm font-semibold text-deep-navy">
-                {f[field]}
-              </label>
-              {field === 'message' ? (
-                <textarea {...shared} rows={4} maxLength={2000} />
-              ) : (
-                <input {...shared} type={inputType[field]} autoComplete={autoComplete[field]} maxLength={254} />
-              )}
+              <div className="field">
+                {field === 'message' ? (
+                  <textarea {...shared} rows={4} maxLength={2000} placeholder=" " />
+                ) : (
+                  <input {...shared} type={inputType[field]} autoComplete={autoComplete[field]} maxLength={254} placeholder=" " />
+                )}
+                <label htmlFor={id} className="field-label font-sans text-base">
+                  {f[field]}
+                </label>
+              </div>
               {err && (
-                <p id={`${id}-error`} className="mt-1 font-sans text-sm text-red-700">
+                <p id={`${id}-error`} className="fade-up mt-1 font-sans text-sm text-red-700">
                   {err === 'required' ? f.errors.required : f.errors[field]}
                 </p>
               )}
@@ -103,18 +105,22 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-semibold text-white disabled:opacity-60"
+            className="btn-micro btn-shine rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-semibold text-white disabled:opacity-60"
           >
+            {status === 'sending' && <span className="spinner" aria-hidden="true" />}
             {status === 'sending' ? f.sending : f.submit}
           </button>
         </div>
         {status === 'sent' && (
-          <p role="status" className="font-sans text-sm font-semibold text-logo-teal">
+          <p role="status" className="fade-up flex items-center gap-2 font-sans text-sm font-semibold text-logo-teal">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="draw-check h-5 w-5">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
             {f.success}
           </p>
         )}
         {status === 'failed' && (
-          <p role="alert" className="font-sans text-sm font-semibold text-red-700">
+          <p role="alert" className="fade-up font-sans text-sm font-semibold text-red-700">
             {f.failed}
           </p>
         )}

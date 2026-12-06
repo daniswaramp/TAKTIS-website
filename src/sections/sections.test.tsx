@@ -87,6 +87,11 @@ describe('sections', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(content.problem.points.length);
   });
 
+  it('Problem has the chart-pointing mascot as a decorative image', () => {
+    const { container } = render(<Problem />);
+    expect(container.querySelector('img.mascot-chart')).toHaveAttribute('alt', '');
+  });
+
   it('Services has id layanan and 7 cards with codes', () => {
     const { container } = render(<Services />);
     expect(container.querySelector('section#layanan')).not.toBeNull();
@@ -124,11 +129,15 @@ describe('sections', () => {
     });
   });
 
-  it('About renders without name or photo', () => {
+  it('About shows the mascot, three pillars and the closing promise, with no founder photo', () => {
     const { container } = render(<About />);
     expect(container.querySelector('section#tentang')).not.toBeNull();
     expect(heading(content.about.title)).toBeInTheDocument();
-    expect(container.querySelector('img')).toBeNull();
+    expect(screen.getByRole('img', { name: content.about.mascotAlt })).toBeInTheDocument();
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    content.about.pillars.forEach((p) => expect(screen.getByRole('heading', { name: p.title })).toBeInTheDocument());
+    expect(screen.getByText(content.about.body[2])).toBeInTheDocument();
+    expect(container.querySelectorAll('h1')).toHaveLength(1);
   });
 
   it('Faq toggles aria-expanded and tracks opens', () => {

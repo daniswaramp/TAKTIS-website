@@ -202,6 +202,409 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.page-enter {
-  animation: page-enter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Page changes crossfade through the browser's view transition (links ask for it); browsers
+   without it keep the plain fade-in. */
+@supports not (view-transition-name: none) {
+  .page-enter {
+    animation: page-enter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Living background: three soft colour blooms drift slowly behind the glyph pattern, and the
+   pattern itself glides (or follows the scroll where the browser supports it). Transform only,
+   so it stays cheap; the reduced-motion rule above freezes all of it. */
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.bg-orb-a {
+  top: -12%;
+  left: -10%;
+  width: 52vmax;
+  height: 52vmax;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.3) 0%, transparent 68%);
+  animation: orb-a 28s ease-in-out infinite alternate;
+}
+.bg-orb-b {
+  top: 18%;
+  right: -14%;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, transparent 68%);
+  animation: orb-b 34s ease-in-out infinite alternate;
+}
+.bg-orb-c {
+  bottom: -20%;
+  left: 22%;
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 68%);
+  animation: orb-c 40s ease-in-out infinite alternate;
+}
+.bg-glyph {
+  position: absolute;
+  inset: -5%;
+  will-change: transform;
+  animation: glyph-drift 70s ease-in-out infinite alternate;
+}
+@keyframes orb-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14vw, 10vh, 0) scale(1.18); }
+}
+@keyframes orb-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-16vw, 14vh, 0) scale(0.9); }
+}
+@keyframes orb-c {
+  from { transform: translate3d(0, 0, 0) scale(0.95); }
+  to { transform: translate3d(12vw, -12vh, 0) scale(1.2); }
+}
+@keyframes glyph-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+}
+@keyframes glyph-scroll {
+  from { transform: translate3d(0, 3%, 0) scale(1.04); }
+  to { transform: translate3d(0, -5%, 0) scale(1.04); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .bg-glyph {
+      animation: glyph-scroll linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ---- Motion layer: staggered reveals, cards, tools marquee, FAQ, buttons, form, compare ---- */
+
+/* Children of a .stagger grid reveal one after another instead of the whole grid at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > section > .stagger,
+    main > section > :has(.stagger) {
+      animation: none;
+    }
+    .stagger > * {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .stagger > :nth-child(2) { animation-range: entry 4% entry 44%; }
+    .stagger > :nth-child(3) { animation-range: entry 8% entry 48%; }
+    .stagger > :nth-child(4) { animation-range: entry 12% entry 52%; }
+    .stagger > :nth-child(5) { animation-range: entry 16% entry 56%; }
+    .stagger > :nth-child(6) { animation-range: entry 20% entry 60%; }
+    .stagger > :nth-child(n + 7) { animation-range: entry 24% entry 64%; }
+  }
+}
+
+/* Cards: lift and a glow that follows the mouse (position set by useSpotlight). `translate`, not
+   `transform`, so the reveal animation above does not cancel the lift. */
+.spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 30%), rgba(20, 184, 166, 0.16), transparent 62%);
+  transition: opacity 0.3s ease;
+}
+.spot:hover {
+  translate: 0 -3px;
+  box-shadow: 0 16px 34px -14px rgba(12, 44, 73, 0.22);
+  border-color: rgba(20, 184, 166, 0.5);
+}
+.spot[data-featured='true']:hover {
+  border-color: #1c737f;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* Tools strip: two identical lists slide by half the track, so the loop has no seam. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { width: auto; }
+  .marquee-track > ul { flex-wrap: wrap; padding-right: 0; }
+  .marquee-track > ul[aria-hidden='true'] { display: none; }
+}
+
+/* FAQ: the answer's row grows from 0fr to 1fr; hidden from assistive tech while closed. */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+}
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.faq-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.faq-chevron {
+  transition: rotate 0.25s ease;
+}
+button[aria-expanded='true'] .faq-chevron {
+  rotate: 180deg;
+}
+
+/* How-it-works dots: grey until the progress line reaches them. */
+.step-dot {
+  background: #cbd5e1;
+  transition: background-color 0.25s ease;
+}
+.step-dot[data-on='true'] {
+  background: #14b8a6;
+}
+
+/* Primary buttons: a light sweep on hover. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Floating WhatsApp button: one gentle ring, twice, after eight seconds. */
+.fab-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #1c737f;
+  opacity: 0;
+  pointer-events: none;
+  animation: fab-ring 1.8s ease-out 8s 2;
+}
+@keyframes fab-ring {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+.hero-float {
+  animation: hero-float 8s ease-in-out infinite alternate;
+}
+@keyframes hero-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* About: the mascot is a transparent cut-out, so a soft glow, a faint ring and a blurred shadow
+   under its feet make it sit in the page instead of on top of it. */
+.mascot-glow,
+.mascot-ring {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.mascot-glow {
+  width: 135%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.34) 0%, rgba(14, 165, 233, 0.14) 45%, transparent 70%);
+}
+.mascot-ring {
+  width: 92%;
+  border: 1.5px dashed rgba(13, 148, 136, 0.28);
+}
+.mascot-shadow {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  width: 52%;
+  height: 1.1rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(15, 42, 67, 0.3), transparent 70%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+.mascot-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 13rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 42, 67, 0.08);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.about-promise {
+  background-image: radial-gradient(ellipse at 100% 0%, rgba(20, 184, 166, 0.4), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(14, 165, 233, 0.22), transparent 55%);
+}
+
+/* Contact form: floating labels, error fade-in, spinner and a check that draws itself. */
+.field {
+  position: relative;
+}
+.field-input {
+  padding-top: 1.4rem;
+  padding-bottom: 0.4rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field-input:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+}
+.field-label {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.8rem;
+  transform-origin: left top;
+  pointer-events: none;
+  color: #64748b;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+.field-input:focus ~ .field-label,
+.field-input:not(:placeholder-shown) ~ .field-label {
+  transform: translateY(-0.6rem) scale(0.78);
+  color: #0d9488;
+}
+.fade-up {
+  animation: fade-up 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5rem;
+  vertical-align: -0.125em;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 9999px;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.draw-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw-check 0.45s ease 0.1s forwards;
+}
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-check path { stroke-dashoffset: 0; }
+}
+
+/* Before/after: both cards share one cell; the "after" card is revealed from the divider rightwards.
+   shortcut: the divider moves with `left` (one 2px element), upgrade to transform if it ever janks. */
+.compare {
+  --v: 50%;
+  position: relative;
+  display: grid;
+}
+.compare > .compare-pane {
+  grid-area: 1 / 1;
+}
+.compare-after {
+  clip-path: inset(0 0 0 var(--v));
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--v);
+  width: 2px;
+  margin-left: -1px;
+  background: #14b8a6;
+  pointer-events: none;
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.compare[data-drag='true'] .compare-after,
+.compare[data-drag='true'] .compare-handle {
+  transition: none;
+}
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: #fff;
+  color: #0c2c49;
+  box-shadow: 0 4px 14px rgba(12, 44, 73, 0.25);
+}
+.compare:has(.compare-range:focus-visible) .compare-knob {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+}
+.compare-range {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.compare-range::-webkit-slider-runnable-track { height: 100%; }
+.compare-range::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100vh; }
+.compare-range::-moz-range-thumb { width: 1px; height: 100%; border: 0; }

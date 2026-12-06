@@ -9,8 +9,12 @@ import mod05 from '../../assets/iso/05_content_automation.svg';
 import mod06 from '../../assets/iso/06_crm_database.svg';
 import mod07 from '../../assets/iso/07_ai_chatbot_service.svg';
 import heroHome from '../../assets/iso-hero-home.svg';
+import mascot from '../../assets/taktis-mascot.webp';
+import mascotChart from '../../assets/taktis-mascot-chart.webp';
 
 export const assets = {
+  mascot,
+  mascotChart,
   logoTitle,
   logoTagline,
   glyph,
