@@ -11,6 +11,7 @@ export type PuckBlockItem = {
 
 export type PuckPageData = {
   content: PuckBlockItem[];
+  zones?: Record<string, PuckBlockItem[]>;
   root: { props?: Record<string, unknown> };
 };
 
@@ -178,6 +179,7 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
 
   return {
     content: blocksBySlug[slug],
+    zones: {},
     root: { props: {} },
   };
 }
