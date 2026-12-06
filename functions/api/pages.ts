@@ -1,6 +1,9 @@
-const VALID_SLUGS = new Set(['beranda', 'layanan', 'paket', 'studi-kasus', 'tentang', 'kontak']);
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,48}$/;
+const RESERVED_SLUGS = new Set(['admin', 'api']);
 const VALID_LANGS = new Set(['id', 'en']);
 const MAX_BYTES = 250_000;
+
+const isValidSlug = (s: string) => SLUG_RE.test(s) && !RESERVED_SLUGS.has(s);
 
 type D1Prepared = {
   bind(...a: unknown[]): {
@@ -26,7 +29,7 @@ export async function handlePagesGet(request: Request, env: PagesEnv): Promise<R
   const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'id';
 
   if (slug) {
-    if (!VALID_SLUGS.has(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
+    if (!isValidSlug(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
     try {
       const row = await env.DB.prepare('SELECT slug, lang, puck_data, updated_at FROM pages WHERE slug = ? AND lang = ?')
         .bind(slug, lang)
@@ -82,7 +85,7 @@ export async function handlePagesPut(request: Request, env: PagesEnv): Promise<R
   const lang = body.lang === 'en' ? 'en' : body.lang === 'id' ? 'id' : '';
   const puckData = body.puck_data;
 
-  if (!VALID_SLUGS.has(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
+  if (!isValidSlug(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
   if (!VALID_LANGS.has(lang)) return json({ ok: false, error: 'invalid_lang' }, 400);
   if (!puckData || typeof puckData !== 'object' || Array.isArray(puckData) || !Array.isArray((puckData as Record<string, unknown>).content)) {
     return json({ ok: false, error: 'invalid_puck_data' }, 400);
@@ -107,7 +110,7 @@ export async function handlePagesDelete(request: Request, env: PagesEnv): Promis
   const url = new URL(request.url);
   const slug = url.searchParams.get('slug') ?? '';
   const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'id';
-  if (!VALID_SLUGS.has(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
+  if (!isValidSlug(slug)) return json({ ok: false, error: 'invalid_slug' }, 400);
 
   try {
     await env.DB.prepare('DELETE FROM pages WHERE slug = ? AND lang = ?').bind(slug, lang).run();
