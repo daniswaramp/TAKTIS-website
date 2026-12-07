@@ -18,6 +18,10 @@ npm run build      # build + sitemap/robots + pemeriksaan hasil build
 - **Halaman:** situs terdiri dari tujuh halaman utama (Beranda, Layanan, Solusi, Paket, Studi Kasus, Tentang, Kontak) ditambah satu halaman per bidang di `/solusi/<id>`, tiap halaman jadi file HTML sendiri saat build. Daftarnya ada di `src/lib/pages.ts` (urutan sama dengan `ui.nav`) dan susunan isinya di `src/pages/Pages.tsx`. Menambah halaman: tambah di `pages.ts`, `src/routes.tsx`, `Pages.tsx`, label di `ui.nav` dan `seo.pages` kedua file konten; sitemap dan pemeriksaan build mengikuti otomatis.
 - **Analitik (opsional):** set `VITE_GA_ID` (ID GA4) saat build. Analitik hanya jalan setelah pengunjung menekan Setuju.
 
+## Deploy otomatis (GitHub Actions)
+
+Setiap perubahan yang masuk ke `main` otomatis di-build dan di-deploy ke proyek Pages `taktis` lewat `.github/workflows/deploy.yml` (menjalankan tes, typecheck, build, dan pemeriksaan kerahasiaan dulu). Syaratnya satu secret di repo GitHub: Settings, Secrets and variables, Actions, tambah `CLOUDFLARE_API_TOKEN` (token Cloudflare dengan izin "Cloudflare Pages: Edit"). Bisa juga dijalankan manual dari tab Actions dengan "Run workflow". File `.confidential-terms` tidak ada di GitHub, jadi pemeriksaan di sana hanya memakai daftar bawaan.
+
 ## Deploy ke Cloudflare Pages
 
 ```powershell
