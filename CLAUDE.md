@@ -21,7 +21,7 @@ npm run build                                 # SSG build + sitemap/robots + che
 npm run check:confidential                    # scan published folders for forbidden terms
 ```
 
-Preview deploy: `npx wrangler pages deploy dist --project-name taktis --branch feat-react-site`. Production is the same command with `--branch main`.
+Preview deploy: `npx wrangler pages deploy dist --project-name taktis --branch feat-react-site`. Production is the same command with `--branch main`; `.github/workflows/deploy.yml` also does that on every push to `main` (needs the `CLOUDFLARE_API_TOKEN` repo secret; it cannot see the untracked `.confidential-terms`).
 
 ## Architecture
 
