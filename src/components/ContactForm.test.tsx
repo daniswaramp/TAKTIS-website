@@ -81,4 +81,27 @@ describe('ContactForm', () => {
     expect(trap.tabIndex).toBe(-1);
     expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
   });
+
+  it('offers every sector plus "other", optional, and sends the chosen one', async () => {
+    const fetchMock = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    const select = screen.getByLabelText(f.sector.label);
+    expect(select).not.toBeRequired();
+    expect(screen.getAllByRole('option')).toHaveLength(content.sectors.length + 2);
+    await user.selectOptions(select, 'eksportir');
+    await fillValid(user);
+    await user.click(screen.getByRole('button', { name: f.submit }));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(f.success));
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string)).toMatchObject({ sector: 'eksportir' });
+  });
+
+  it('preselects the sector from the ?sektor= link on a sector page', async () => {
+    window.history.pushState({}, '', '/kontak?sektor=riset');
+    render(<ContactForm />);
+    await waitFor(() => expect(screen.getByLabelText(f.sector.label)).toHaveValue('riset'));
+    window.history.pushState({}, '', '/');
+  });
 });

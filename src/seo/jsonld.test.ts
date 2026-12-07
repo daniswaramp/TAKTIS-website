@@ -24,4 +24,10 @@ describe('buildJsonLd', () => {
       expect(types(page)).toEqual(['Organization']);
     }
   });
+
+  it('adds a breadcrumb for a sector page and no plans or FAQ', () => {
+    const t = buildJsonLd(content, 'solusi', 'riset').map((b) => (b as { '@type': string })['@type']);
+    expect(t).toContain('BreadcrumbList');
+    expect(t).not.toContain('FAQPage');
+  });
 });

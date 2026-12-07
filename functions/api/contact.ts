@@ -1,4 +1,5 @@
 import { validateContactForm } from '../../src/lib/contactForm';
+import { sanitizeSector } from '../../src/lib/sectorIds';
 
 // Minimal D1 surface, so no extra type package is needed.
 type D1 = { prepare(sql: string): { bind(...a: unknown[]): { run(): Promise<unknown> } } };
@@ -46,9 +47,11 @@ export async function handleContact(request: Request, env: Env, verify: typeof f
 
   const { name, email, phone, message } = result.value;
   const lang = data.lang === 'en' ? 'en' : 'id';
+  // Optional; an unknown value is stored as empty.
+  const sector = sanitizeSector(data.sector);
   try {
-    await env.DB.prepare('INSERT INTO messages (name, email, phone, message, lang, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(name, email, phone, message, lang, new Date().toISOString())
+    await env.DB.prepare('INSERT INTO messages (name, email, phone, message, lang, sector, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(name, email, phone, message, lang, sector, new Date().toISOString())
       .run();
   } catch {
     return json({ ok: false, error: 'server' }, 500);

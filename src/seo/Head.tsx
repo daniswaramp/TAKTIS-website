@@ -1,15 +1,19 @@
 import { Head as Helmet } from 'vite-react-ssg';
 import { useContent } from '../i18n';
-import { pages, type PageId } from '../lib/pages';
+import { pages, sectorPages, type PageId } from '../lib/pages';
+import type { SectorId } from '../lib/sectorIds';
 import { site } from '../site.config';
 import { buildJsonLd } from './jsonld';
 
-export function Head({ page }: { page: PageId }) {
+// A sector page passes its id as well; its title and description come from content.sectors.
+export function Head({ page, sector }: { page: PageId; sector?: SectorId }) {
   const content = useContent();
-  const { title, description } = page === 'beranda' ? content.seo : content.seo.pages[page];
-  const url = `${site.url}${pages.find((p) => p.id === page)!.path}`;
+  const sectorItem = sector ? content.sectors.find((s) => s.id === sector) : undefined;
+  const { title, description } = sectorItem ? sectorItem.seo : page === 'beranda' ? content.seo : content.seo.pages[page];
+  const path = sector ? sectorPages.find((p) => p.id === sector)!.path : pages.find((p) => p.id === page)!.path;
+  const url = `${site.url}${path}`;
   const image = `${site.url}/og.png`;
-  const json = JSON.stringify(buildJsonLd(content, page)).replace(/</g, '\\u003c');
+  const json = JSON.stringify(buildJsonLd(content, page, sector)).replace(/</g, '\\u003c');
   return (
     <Helmet>
       <title>{title}</title>

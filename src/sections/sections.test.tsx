@@ -78,7 +78,7 @@ describe('sections', () => {
     const { container } = render(<Plans />, { wrapper: MemoryRouter });
     const featured = container.querySelectorAll('article[data-featured="true"]');
     expect(featured).toHaveLength(1);
-    expect(within(featured[0] as HTMLElement).getByText(content.plans[1].priceRange)).toBeInTheDocument();
+    expect(within(featured[0] as HTMLElement).getByText(content.plans[1].priceFrom)).toBeInTheDocument();
   });
 
   it('Problem renders its heading and points', () => {
@@ -104,7 +104,7 @@ describe('sections', () => {
   it('Plans has id paket, 3 plans and exact prices, with no retainer box', () => {
     const { container } = render(<Plans />, { wrapper: MemoryRouter });
     expect(container.querySelector('section#paket')).not.toBeNull();
-    content.plans.forEach((p) => expect(screen.getByText(p.priceRange)).toBeInTheDocument());
+    content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
     expect(screen.queryByText(/retainer/i)).toBeNull();
     expect(screen.queryByText(/400/)).toBeNull();
     fireEvent.click(screen.getAllByRole('link', { name: /tanya paket/i })[0]);

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { content } from './content';
+import { sectorIds } from './lib/sectorIds';
 import { leaks } from './testing/forbidden';
 
 const colors: Record<string, [string, string]> = {
@@ -35,12 +36,28 @@ describe('content', () => {
     content.modules.forEach((m) => expect(existsSync(`assets/iso/${m.icon}`)).toBe(true));
   });
 
-  it('shows the agreed price ranges', () => {
-    expect(content.plans.map((p) => p.priceRange)).toEqual([
-      'Rp 500rb–1,2jt',
-      'Rp 2,5jt–3,5jt',
-      'Rp 5,4jt–7,5jt',
+  it('shows the agreed start-from prices', () => {
+    expect(content.plans.map((p) => p.priceFrom)).toEqual([
+      'Mulai dari Rp 499rb',
+      'Mulai dari Rp 1,999jt',
+      'Mulai dari Rp 3,999jt',
     ]);
+  });
+
+  it('has 6 extension modules (08-13) with existing icons', () => {
+    expect(content.extensionModules.map((m) => m.code)).toEqual(['08', '09', '10', '11', '12', '13']);
+    content.extensionModules.forEach((m) => expect(existsSync(`assets/iso/${m.icon}`)).toBe(true));
+  });
+
+  it('has one page-ready sector per id, each using known module codes', () => {
+    const codes = new Set<string>([...content.modules, ...content.extensionModules].map((m) => m.code));
+    expect(content.sectors.map((s) => s.id)).toEqual([...sectorIds]);
+    content.sectors.forEach((s) => {
+      s.modules.forEach((code) => expect(codes.has(code)).toBe(true));
+      expect(s.pain.length).toBe(3);
+      expect(s.scenario.before.length).toBe(3);
+      expect(s.scenario.after.length).toBe(3);
+    });
   });
 
   it('no longer advertises the monthly retainer price anywhere', () => {
