@@ -26,7 +26,7 @@ describe('English content', () => {
     );
   });
   it('shows the agreed prices in English form', () => {
-    expect(contentEn.plans.map((p) => p.priceRange)).toEqual(['IDR 500K–1.2M', 'IDR 2.5M–3.5M', 'IDR 5.4M–7.5M']);
+    expect(contentEn.plans.map((p) => p.priceFrom)).toEqual(['From IDR 499K', 'From IDR 1.999M', 'From IDR 3.999M']);
   });
   it('no longer advertises the monthly retainer price anywhere', () => {
     expect(JSON.stringify(contentEn)).not.toMatch(/400K|retainer/i);

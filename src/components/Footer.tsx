@@ -19,6 +19,13 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+        <nav aria-label={c.sectorsSection.title} className="flex flex-wrap gap-x-4 gap-y-1 font-sans text-xs text-body md:max-w-sm">
+          {c.sectors.map((s) => (
+            <Link key={s.id} to={`/solusi/${s.id}`} viewTransition className="link-micro hover:text-logo-teal">
+              {s.name}
+            </Link>
+          ))}
+        </nav>
         <div className="font-mono text-xs text-body">
           <a href={wa.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-logo-teal underline">
             WhatsApp

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useContent, useLang } from '../i18n';
 import { track } from '../lib/analytics';
 import { FIELDS, validateContactForm, type Field, type FieldError } from '../lib/contactForm';
+import { SECTOR_OTHER, sanitizeSector } from '../lib/sectorIds';
 import { site } from '../site.config';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
@@ -11,10 +12,16 @@ const inputType: Record<Exclude<Field, 'message'>, string> = { name: 'text', ema
 const autoComplete: Record<Exclude<Field, 'message'>, string> = { name: 'name', email: 'email', phone: 'tel' };
 
 export function ContactForm() {
-  const f = useContent().contact.form;
+  const c = useContent();
+  const f = c.contact.form;
   const { lang } = useLang();
   const [errors, setErrors] = useState<Partial<Record<Field, FieldError>>>({});
   const [status, setStatus] = useState<Status>('idle');
+  // Optional. A sector page links here with ?sektor=<id> so the field is already chosen.
+  const [sector, setSector] = useState('');
+  useEffect(() => {
+    setSector(sanitizeSector(new URLSearchParams(window.location.search).get('sektor')));
+  }, []);
 
   // Cloudflare's spam check: only loaded when a site key is configured.
   useEffect(() => {
@@ -44,7 +51,7 @@ export function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...raw, ...result.value, lang }),
+        body: JSON.stringify({ ...raw, ...result.value, sector: sanitizeSector(raw.sector), lang }),
       });
       if (!res.ok) throw new Error('send failed');
       form.reset();
@@ -94,6 +101,26 @@ export function ContactForm() {
             </div>
           );
         })}
+        <div>
+          <label htmlFor="contact-sector" className="font-sans text-sm font-semibold text-deep-navy">
+            {f.sector.label}
+          </label>
+          <select
+            id="contact-sector"
+            name="sector"
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
+            className={`${inputClass} mt-1`}
+          >
+            <option value="">{f.sector.none}</option>
+            {c.sectors.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+            <option value={SECTOR_OTHER}>{f.sector.other}</option>
+          </select>
+        </div>
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label>
             Website

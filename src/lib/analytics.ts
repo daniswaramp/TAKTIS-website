@@ -5,7 +5,9 @@ export type EventName =
   | 'form_clicked'
   | 'question_sent'
   | 'plan_viewed'
-  | 'faq_opened';
+  | 'faq_opened'
+  | 'sector_viewed'
+  | 'sector_picked';
 
 type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
 

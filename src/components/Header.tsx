@@ -18,6 +18,7 @@ const langs: [Lang, string, string][] = [
 const aura: Record<PageId, string> = {
   beranda: 'rgba(20,184,166,0.32)',
   layanan: 'rgba(14,165,233,0.30)',
+  solusi: 'rgba(244,114,182,0.26)',
   paket: 'rgba(99,102,241,0.28)',
   'studi-kasus': 'rgba(245,158,11,0.28)',
   tentang: 'rgba(16,185,129,0.28)',

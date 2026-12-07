@@ -8,13 +8,18 @@ import { HowItWorks } from '../sections/HowItWorks';
 import { Plans } from '../sections/Plans';
 import { Problem } from '../sections/Problem';
 import { Services } from '../sections/Services';
+import { SectorDetail } from '../sections/Sector';
+import { SectorHub } from '../sections/SectorHub';
+import { SectorPicker } from '../sections/SectorPicker';
 import { Head } from '../seo/Head';
+import type { SectorId } from '../lib/sectorIds';
 
 // Sections are direct children of <main> (the Layout), which the scroll snap and reveal CSS rely on.
 export const HomePage = () => (
   <>
     <Head page="beranda" />
     <Hero />
+    <SectorPicker />
     <Problem />
     <HowItWorks />
     <CtaBar />
@@ -59,5 +64,23 @@ export const ContactPage = () => (
   <>
     <Head page="kontak" />
     <Contact />
+  </>
+);
+
+export const SolutionsPage = () => (
+  <>
+    <Head page="solusi" />
+    <SectorHub />
+    <CtaBar />
+  </>
+);
+
+// One component for every sector page; the sector id picks the copy, modules and SEO text.
+export const SectorPage = ({ id }: { id: SectorId }) => (
+  <>
+    <Head page="solusi" sector={id} />
+    <SectorDetail id={id} />
+    <Plans heading="h2" />
+    <CtaBar sector={id} />
   </>
 );

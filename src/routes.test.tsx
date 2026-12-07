@@ -27,6 +27,9 @@ const mainNav = () => screen.getByRole('navigation', { name: /utama/i });
 const expected: [string, string][] = [
   ['/', content.hero.title],
   ['/layanan', content.sections.services.title],
+  ['/solusi', content.sectorsSection.title],
+  ['/solusi/fnb-retail', content.sectors[0].title],
+  ['/solusi/sekolah-pelatihan', content.sectors.find((s) => s.id === 'sekolah-pelatihan')!.title],
   ['/paket', content.sections.plans.title],
   ['/studi-kasus', content.caseStudy.title],
   ['/tentang', content.about.title],
@@ -71,7 +74,7 @@ describe('routes', () => {
 
   it('moves between pages from the nav, scrolls to the top and keeps the page title in the h1', () => {
     mount('/');
-    fireEvent.click(within(mainNav()).getByRole('link', { name: content.ui.nav[2] }));
+    fireEvent.click(within(mainNav()).getByRole('link', { name: content.ui.nav[3] }));
     expect(h1()[0]).toHaveTextContent(content.sections.plans.title);
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
   });
@@ -87,5 +90,29 @@ describe('routes', () => {
     mount('/paket');
     const ask = screen.getAllByRole('link', { name: /tanya paket/i })[0];
     expect(ask).toHaveAttribute('href', '/kontak');
+  });
+
+  it('renders every sector page with one h1, its modules and the sector-specific WhatsApp link', () => {
+    content.sectors.forEach((sector) => {
+      const view = mount(`/solusi/${sector.id}`);
+      expect(h1()).toHaveLength(1);
+      expect(h1()[0]).toHaveTextContent(sector.title);
+      expect(screen.getByText(sector.scenario.title)).toBeInTheDocument();
+      sector.pain.forEach((p) => expect(screen.getByText(p)).toBeInTheDocument());
+      const wa = screen.getAllByRole('link', { name: /whatsapp/i }).find((a) => a.getAttribute('href')?.includes(encodeURIComponent(sector.waMessage)));
+      expect(wa).toBeDefined();
+      expect(view.container.querySelector('a[href="/kontak?sektor=' + sector.id + '"]')).not.toBeNull();
+      view.unmount();
+    });
+  });
+
+  it('shows the three start-from plans on a sector page', () => {
+    mount('/solusi/riset');
+    content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
+  });
+
+  it('links the homepage sector picker to the sector pages', () => {
+    const home = mount('/');
+    content.sectors.forEach((s) => expect(home.container.querySelector(`#pilih-bidang a[href="/solusi/${s.id}"]`)).not.toBeNull());
   });
 });

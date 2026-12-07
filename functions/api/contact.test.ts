@@ -104,4 +104,23 @@ describe('handleContact', () => {
       expect(verify).toHaveBeenCalledOnce();
     });
   });
+
+  it('stores a known sector, and stores empty for an unknown or missing one', async () => {
+    const known = makeEnv();
+    await handleContact(post({ ...body, sector: 'fnb-retail' }), known.env);
+    expect(known.rows[0].sql).toContain('sector');
+    expect(known.rows[0].args[5]).toBe('fnb-retail');
+
+    const other = makeEnv();
+    await handleContact(post({ ...body, sector: 'lainnya' }), other.env);
+    expect(other.rows[0].args[5]).toBe('lainnya');
+
+    const unknown = makeEnv();
+    await handleContact(post({ ...body, sector: '<script>' }), unknown.env);
+    expect(unknown.rows[0].args[5]).toBe('');
+
+    const missing = makeEnv();
+    await handleContact(post(body), missing.env);
+    expect(missing.rows[0].args[5]).toBe('');
+  });
 });
