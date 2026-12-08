@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { Layout } from './components/Layout';
+import { CustomPage } from './pages/CustomPage';
 import { AboutPage, CaseStudyPage, ContactPage, HomePage, PlansPage, ServicesPage } from './pages/Pages';
 
 const LazyAdminPage = lazy(() => import('./pages/AdminPage'));
@@ -32,6 +33,7 @@ export const routes: RouteRecord[] = [
       { path: 'studi-kasus', Component: CaseStudyPage },
       { path: 'tentang', Component: AboutPage },
       { path: 'kontak', Component: ContactPage },
+      { path: '*', Component: CustomPage },
     ],
   },
 ];

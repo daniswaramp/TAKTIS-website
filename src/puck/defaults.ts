@@ -2,7 +2,7 @@ import { content } from '../content';
 import { contentEn } from '../content.en';
 import type { Lang } from '../i18n';
 
-export type PuckPageSlug = 'beranda' | 'layanan' | 'paket' | 'studi-kasus' | 'tentang' | 'kontak';
+export type PuckPageSlug = string;
 
 export type PuckBlockItem = {
   type: string;
@@ -11,10 +11,18 @@ export type PuckBlockItem = {
 
 export type PuckPageData = {
   content: PuckBlockItem[];
+  zones?: Record<string, PuckBlockItem[]>;
   root: { props?: Record<string, unknown> };
 };
 
-export const PUCK_PAGES: { slug: PuckPageSlug; label: string; path: string }[] = [
+export type NavItem = {
+  id: string;
+  label: string;
+  href: string;
+  children?: { id: string; label: string; href: string }[];
+};
+
+export const PUCK_PAGES: { slug: string; label: string; path: string }[] = [
   { slug: 'beranda', label: 'Beranda / Home', path: '/' },
   { slug: 'layanan', label: 'Layanan / Services', path: '/layanan' },
   { slug: 'paket', label: 'Paket / Plans', path: '/paket' },
@@ -23,10 +31,10 @@ export const PUCK_PAGES: { slug: PuckPageSlug; label: string; path: string }[] =
   { slug: 'kontak', label: 'Kontak / Contact', path: '/kontak' },
 ];
 
-export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData {
+export function getDefaultPuckData(slug: string, lang: Lang): PuckPageData {
   const c = lang === 'en' ? contentEn : content;
 
-  const blocksBySlug: Record<PuckPageSlug, PuckBlockItem[]> = {
+  const blocksBySlug: Record<string, PuckBlockItem[]> = {
     beranda: [
       {
         type: 'HeroBlock',
@@ -74,6 +82,7 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'services-1',
           eyebrow: c.sections.services.eyebrow,
           title: c.sections.services.title,
+          modules: c.modules.map((m) => ({ code: m.code, title: m.title, summary: m.summary })),
         },
       },
       {
@@ -93,6 +102,13 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'plans-1',
           eyebrow: c.sections.plans.eyebrow,
           title: c.sections.plans.title,
+          plans: c.plans.map((p) => ({
+            id: p.id,
+            name: p.name,
+            priceRange: p.priceRange,
+            forWho: p.forWho,
+            includesText: p.includes.join('\n'),
+          })),
         },
       },
       {
@@ -120,6 +136,8 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
           id: 'case-1',
           eyebrow: c.caseStudy.eyebrow,
           title: c.caseStudy.title,
+          beforeText: c.caseStudy.before.join('\n'),
+          afterText: c.caseStudy.after.join('\n'),
           note: c.caseStudy.note,
         },
       },
@@ -167,7 +185,32 @@ export function getDefaultPuckData(slug: PuckPageSlug, lang: Lang): PuckPageData
   };
 
   return {
-    content: blocksBySlug[slug],
+    content: blocksBySlug[slug] ?? [
+      {
+        type: 'HeadingBlock',
+        props: {
+          id: `${slug}-h1`,
+          text: slug.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()),
+          level: 'h1',
+          size: 'lg',
+          color: 'navy',
+          align: 'left',
+          paddingY: 'normal',
+        },
+      },
+      {
+        type: 'TextBlock',
+        props: {
+          id: `${slug}-txt`,
+          text: lang === 'en' ? 'New custom page. Drag blocks here to customize.' : 'Halaman kustom baru. Seret blok ke sini untuk mulai mendesain.',
+          size: 'base',
+          color: 'body',
+          align: 'left',
+          paddingY: 'compact',
+        },
+      },
+    ],
+    zones: {},
     root: { props: {} },
   };
 }
