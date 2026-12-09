@@ -499,6 +499,37 @@ export const content = {
       },
     },
   },
+  assistant: {
+    eyebrow: 'Asisten stack',
+    title: 'Ceritakan masalahnya, kami tunjukkan stack-nya',
+    lede: 'Tulis proses yang paling merepotkan dalam satu atau dua kalimat. Asisten ini hanya membahas modul dan alat TAKTIS untuk masalah usaha Anda.',
+    inputLabel: 'Masalah usaha Anda',
+    placeholder: 'Contoh: stok di gudang sering tidak cocok dengan catatan',
+    submit: 'Lihat stack',
+    resultTitle: 'Stack yang kemungkinan dipakai',
+    source: {
+      rules: 'Dicocokkan dari kata kunci di perangkat Anda.',
+      ai: 'Dipilih oleh model AI kecil yang berjalan di browser Anda.',
+    },
+    refused: {
+      empty: 'Tulis dulu masalah usaha Anda.',
+      tooLong: 'Pesannya terlalu panjang. Ringkas di bawah 400 karakter.',
+      offTopic: 'Asisten ini hanya membahas modul dan stack TAKTIS untuk masalah usaha. Ceritakan proses usaha Anda, misalnya stok, pesanan, atau pelanggan.',
+    },
+    noMatch: 'Belum ada modul yang cocok. Coba ceritakan prosesnya dengan kata lain, atau tanyakan langsung lewat WhatsApp.',
+    llm: {
+      unsupported: 'Browser ini belum mendukung WebGPU, jadi hasil dicocokkan dari kata kunci.',
+      enable: 'Aktifkan AI lokal',
+      enableNote:
+        'Model kecil diunduh sekali dari Hugging Face dan jsDelivr lalu disimpan di browser. Perangkat perlu mendukung WebGPU dan memori grafis yang cukup. Pertanyaan Anda diproses di perangkat dan tidak dikirim ke server TAKTIS.',
+      loading: 'Mengunduh model… {percent}%',
+      ready: 'AI lokal aktif. Pertanyaan berikutnya dibantu AI di perangkat Anda.',
+      failed: 'AI lokal belum bisa berjalan di browser ini. Hasil tetap dicocokkan dari kata kunci.',
+    },
+    whatsappLead: 'Halo TAKTIS, saya tertarik dengan stack ini untuk usaha saya:',
+    whatsapp: 'Diskusikan lewat WhatsApp',
+    disclaimer: 'Ini gambaran awal. Kami memastikan kebutuhan Anda dalam konsultasi pertama yang gratis.',
+  },
   sections: {
     services: { eyebrow: 'Layanan', title: 'Tujuh modul yang bisa dirangkai sesuai kebutuhan' },
     plans: { eyebrow: 'Paket', title: 'Pilih yang sesuai tahap usaha Anda' },

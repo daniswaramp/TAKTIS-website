@@ -466,6 +466,37 @@ export const contentEn: Content = {
       },
     },
   },
+  assistant: {
+    eyebrow: 'Stack assistant',
+    title: 'Tell us the problem, we show the stack',
+    lede: 'Describe the most tiresome process in a sentence or two. This assistant only covers TAKTIS modules and tools for your business problem.',
+    inputLabel: 'Your business problem',
+    placeholder: 'For example: stock in the warehouse often does not match our notes',
+    submit: 'Show the stack',
+    resultTitle: 'Stack that is likely to be used',
+    source: {
+      rules: 'Matched from keywords on your device.',
+      ai: 'Chosen by a small AI model running in your browser.',
+    },
+    refused: {
+      empty: 'Please describe your business problem first.',
+      tooLong: 'That message is too long. Shorten it to under 400 characters.',
+      offTopic: 'This assistant only covers TAKTIS modules and the stack for business problems. Tell us about a business process, such as stock, orders, or customers.',
+    },
+    noMatch: 'No module matches yet. Try describing the process in other words, or ask us directly on WhatsApp.',
+    llm: {
+      unsupported: 'This browser does not support WebGPU yet, so results are matched from keywords.',
+      enable: 'Turn on local AI',
+      enableNote:
+        'The small model is downloaded once from Hugging Face and jsDelivr and kept in your browser. Your device needs WebGPU and enough graphics memory. Your questions are processed on your device and are not sent to TAKTIS servers.',
+      loading: 'Downloading the model… {percent}%',
+      ready: 'Local AI is on. Your next questions are answered with help from an AI on your device.',
+      failed: 'Local AI cannot run in this browser. Results stay matched from keywords.',
+    },
+    whatsappLead: "Hi TAKTIS, I'm interested in this stack for my business:",
+    whatsapp: 'Discuss on WhatsApp',
+    disclaimer: 'This is a first picture. We confirm your needs in the free first consultation.',
+  },
   sections: {
     services: { eyebrow: 'Services', title: 'Seven modules you can combine to fit your needs' },
     plans: { eyebrow: 'Plans', title: 'Choose what fits your stage' },
