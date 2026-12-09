@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { LangProvider, useContent } from '../i18n';
 import { useSpotlight } from '../lib/useSpotlight';
+import { AssistantWidget } from './AssistantWidget';
 import { ConsentBanner } from './ConsentBanner';
 import { Footer } from './Footer';
 import { GlyphBackground } from './GlyphBackground';
@@ -38,6 +39,7 @@ function Shell() {
       </main>
       <Footer />
       <WhatsAppFab />
+      <AssistantWidget />
       <ConsentBanner />
     </>
   );
