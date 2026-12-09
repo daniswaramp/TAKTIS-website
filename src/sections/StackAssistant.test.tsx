@@ -6,6 +6,7 @@ import { StackAssistant } from './StackAssistant';
 
 // The engine is never loaded in tests: the component must work without WebGPU, which jsdom does not have.
 vi.mock('../lib/assistant/llm', () => ({
+  llmConfigured: vi.fn(() => true),
   webGpuSupported: () => false,
   llmReady: () => false,
   loadLlm: vi.fn(),
@@ -22,6 +23,17 @@ describe('StackAssistant without WebGPU', () => {
   it('says that keywords are used and offers no model download', async () => {
     render(<StackAssistant />);
     expect(await screen.findByText(t.llm.unsupported)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: t.llm.enable })).toBeNull();
+  });
+
+  it('hides the local AI option when no model files are configured', async () => {
+    const llm = await import('../lib/assistant/llm');
+    vi.mocked(llm.llmConfigured).mockReturnValueOnce(false);
+    render(<StackAssistant />);
+    await userEvent.type(screen.getByLabelText(t.inputLabel), 'stok gudang sering tidak cocok');
+    await userEvent.click(screen.getByRole('button', { name: t.submit }));
+    expect(await screen.findByText(content.modules[0].title)).toBeInTheDocument();
+    expect(screen.queryByText(t.llm.unsupported)).toBeNull();
     expect(screen.queryByRole('button', { name: t.llm.enable })).toBeNull();
   });
 

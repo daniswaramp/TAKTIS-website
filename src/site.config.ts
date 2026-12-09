@@ -7,6 +7,9 @@ export const site = {
   contactEmail: null as string | null,
   turnstileSiteKey: '0x4AAAAAAGheBhLUC9DxYgGL' as string | null,
   locale: 'id-ID',
+  // Base URL of the stack assistant's files on Cloudflare R2 (runtime under /ort/, model under /models/).
+  // null keeps the local AI option hidden; keyword matching still works. See scripts/llm-assets.mjs.
+  llmBaseUrl: null as string | null,
 } as const;
 
 export type Site = typeof site;

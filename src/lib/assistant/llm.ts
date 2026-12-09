@@ -1,11 +1,28 @@
 import type { TextGenerationPipeline } from '@huggingface/transformers';
 import type { ModuleCode } from '../../content';
 import type { Lang } from '../../i18n';
+import { site } from '../../site.config';
 import { buildSystemPrompt, MAX_INPUT, parseModelCodes } from './guard';
 
-// Small instruct model in ONNX form (about 1 GB of GPU memory at q4). It runs in the visitor's browser
-// through WebGPU, and the weights come from Hugging Face. Nothing the visitor types is sent to a server.
+// Small instruct model in ONNX form (q4). Its files and the ONNX Runtime files are served from the TAKTIS
+// Cloudflare R2 bucket (site.llmBaseUrl), never from Hugging Face or a public CDN. Inference runs in the
+// visitor's browser through WebGPU, and nothing the visitor types is sent to a server.
 export const MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct';
+
+// Files the model needs, relative to the models folder. scripts/llm-assets.mjs downloads the same list.
+export const MODEL_FILES = [
+  'config.json',
+  'generation_config.json',
+  'tokenizer.json',
+  'tokenizer_config.json',
+  'onnx/model_q4.onnx',
+] as const;
+
+export function llmBase(): string | null {
+  return site.llmBaseUrl ? site.llmBaseUrl.replace(/\/+$/, '') : null;
+}
+
+export const llmConfigured = (): boolean => llmBase() !== null;
 
 export function webGpuSupported(): boolean {
   if (typeof navigator === 'undefined') return false;
@@ -17,20 +34,30 @@ let pending: Promise<TextGenerationPipeline> | null = null;
 
 export const llmReady = (): boolean => generator !== null;
 
-// The library and the weights are fetched only when the visitor asks for them, so the page itself stays light.
+// The library, the runtime and the weights are fetched only when the visitor asks for them.
+// Remote model hosts are switched off, so the only files that load are the ones under llmBase().
 export function loadLlm(onProgress?: (percent: number) => void): Promise<TextGenerationPipeline> {
   if (generator) return Promise.resolve(generator);
+  const base = llmBase();
+  if (!base) return Promise.reject(new Error('Stack assistant files are not configured.'));
   if (!pending) {
     pending = import('@huggingface/transformers')
-      .then((hf) =>
-        hf.pipeline('text-generation', MODEL_ID, {
+      .then((hf) => {
+        hf.env.allowRemoteModels = false;
+        hf.env.allowLocalModels = true;
+        hf.env.localModelPath = `${base}/models/`;
+        // Without this the runtime would fall back to a public CDN, so a missing setting must stop the load.
+        const wasm = hf.env.backends.onnx.wasm;
+        if (!wasm) throw new Error('ONNX Runtime wasm settings are unavailable.');
+        wasm.wasmPaths = `${base}/ort/`;
+        return hf.pipeline('text-generation', MODEL_ID, {
           device: 'webgpu',
           dtype: 'q4',
           progress_callback: (p: { status: string; progress?: number }) => {
             if (p.status === 'progress' && typeof p.progress === 'number') onProgress?.(Math.round(p.progress));
           },
-        }),
-      )
+        });
+      })
       .then((g) => {
         generator = g as TextGenerationPipeline;
         return generator;

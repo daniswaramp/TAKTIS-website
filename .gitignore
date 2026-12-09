@@ -5,3 +5,4 @@ dist
 .confidential-terms
 .superpowers
 *.log
+llm-assets/

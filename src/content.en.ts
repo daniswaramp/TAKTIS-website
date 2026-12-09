@@ -488,7 +488,7 @@ export const contentEn: Content = {
       unsupported: 'This browser does not support WebGPU yet, so results are matched from keywords.',
       enable: 'Turn on local AI',
       enableNote:
-        'The small model is downloaded once from Hugging Face and jsDelivr and kept in your browser. Your device needs WebGPU and enough graphics memory. Your questions are processed on your device and are not sent to TAKTIS servers.',
+        'The small model and its engine are downloaded once from TAKTIS storage on Cloudflare and kept in your browser. Your device needs WebGPU and enough graphics memory. Your questions are processed on your device and are not sent to TAKTIS servers.',
       loading: 'Downloading the model… {percent}%',
       ready: 'Local AI is on. Your next questions are answered with help from an AI on your device.',
       failed: 'Local AI cannot run in this browser. Results stay matched from keywords.',

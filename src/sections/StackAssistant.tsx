@@ -3,11 +3,11 @@ import type { ModuleCode } from '../content';
 import { useContent, useLang } from '../i18n';
 import { stackCatalogue } from '../lib/assistant/catalogue';
 import { checkScope, matchModules, MAX_INPUT, type ScopeReason } from '../lib/assistant/guard';
-import { chooseModulesWithLlm, llmReady, loadLlm, webGpuSupported } from '../lib/assistant/llm';
+import { chooseModulesWithLlm, llmConfigured, llmReady, loadLlm, webGpuSupported } from '../lib/assistant/llm';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { site } from '../site.config';
 
-type LlmState = 'checking' | 'unsupported' | 'idle' | 'loading' | 'ready' | 'failed';
+type LlmState = 'checking' | 'off' | 'unsupported' | 'idle' | 'loading' | 'ready' | 'failed';
 type Result =
   | { kind: 'refused'; reason: ScopeReason }
   | { kind: 'stack'; codes: ModuleCode[]; source: 'rules' | 'ai' }
@@ -27,7 +27,7 @@ export function StackAssistant() {
 
   // Checked after mount only, so the pre-rendered HTML shows no model status it cannot know yet.
   useEffect(() => {
-    setLlm(llmReady() ? 'ready' : webGpuSupported() ? 'idle' : 'unsupported');
+    setLlm(!llmConfigured() ? 'off' : llmReady() ? 'ready' : webGpuSupported() ? 'idle' : 'unsupported');
   }, []);
 
   const catalogue = stackCatalogue(lang);

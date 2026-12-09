@@ -521,7 +521,7 @@ export const content = {
       unsupported: 'Browser ini belum mendukung WebGPU, jadi hasil dicocokkan dari kata kunci.',
       enable: 'Aktifkan AI lokal',
       enableNote:
-        'Model kecil diunduh sekali dari Hugging Face dan jsDelivr lalu disimpan di browser. Perangkat perlu mendukung WebGPU dan memori grafis yang cukup. Pertanyaan Anda diproses di perangkat dan tidak dikirim ke server TAKTIS.',
+        'Model kecil dan mesinnya diunduh sekali dari penyimpanan TAKTIS di Cloudflare lalu disimpan di browser. Perangkat perlu mendukung WebGPU dan memori grafis yang cukup. Pertanyaan Anda diproses di perangkat dan tidak dikirim ke server TAKTIS.',
       loading: 'Mengunduh model… {percent}%',
       ready: 'AI lokal aktif. Pertanyaan berikutnya dibantu AI di perangkat Anda.',
       failed: 'AI lokal belum bisa berjalan di browser ini. Hasil tetap dicocokkan dari kata kunci.',
