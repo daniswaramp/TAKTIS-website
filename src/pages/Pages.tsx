@@ -11,7 +11,6 @@ import { Services } from '../sections/Services';
 import { SectorDetail } from '../sections/Sector';
 import { SectorHub } from '../sections/SectorHub';
 import { SectorPicker } from '../sections/SectorPicker';
-import { StackAssistant } from '../sections/StackAssistant';
 import { Head } from '../seo/Head';
 import type { SectorId } from '../lib/sectorIds';
 
@@ -21,7 +20,6 @@ export const HomePage = () => (
     <Head page="beranda" />
     <Hero />
     <SectorPicker />
-    <StackAssistant />
     <Problem />
     <HowItWorks />
     <CtaBar />

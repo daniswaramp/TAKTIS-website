@@ -2,21 +2,21 @@ import type { TextGenerationPipeline } from '@huggingface/transformers';
 import type { ModuleCode } from '../../content';
 import type { Lang } from '../../i18n';
 import { site } from '../../site.config';
+import models from './models.json';
 import { buildSystemPrompt, MAX_INPUT, parseModelCodes } from './guard';
 
-// Small instruct model in ONNX form (q4). Its files and the ONNX Runtime files are served from the TAKTIS
+// Small instruction models in ONNX form. Their files and the ONNX Runtime files are served from the TAKTIS
 // Cloudflare R2 bucket (site.llmBaseUrl), never from Hugging Face or a public CDN. Inference runs in the
 // visitor's browser through WebGPU, and nothing the visitor types is sent to a server.
-export const MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct';
+export type ModelSpec = { label: string; repo: string; dtype: 'q4' | 'q4f16'; sizeMB: number; files: string[] };
+export const MODELS = models as Record<string, ModelSpec>;
+export const MODEL_KEYS = Object.keys(MODELS);
 
-// Files the model needs, relative to the models folder. scripts/llm-assets.mjs downloads the same list.
-export const MODEL_FILES = [
-  'config.json',
-  'generation_config.json',
-  'tokenizer.json',
-  'tokenizer_config.json',
-  'onnx/model_q4.onnx',
-] as const;
+export function activeModel(): { key: string; spec: ModelSpec } {
+  const spec = MODELS[site.llmModel];
+  if (!spec) throw new Error(`Unknown assistant model "${site.llmModel}" in site.config.`);
+  return { key: site.llmModel, spec };
+}
 
 export function llmBase(): string | null {
   return site.llmBaseUrl ? site.llmBaseUrl.replace(/\/+$/, '') : null;
@@ -39,8 +39,9 @@ export const llmReady = (): boolean => generator !== null;
 export function loadLlm(onProgress?: (percent: number) => void): Promise<TextGenerationPipeline> {
   if (generator) return Promise.resolve(generator);
   const base = llmBase();
-  if (!base) return Promise.reject(new Error('Stack assistant files are not configured.'));
+  if (!base) return Promise.reject(new Error('Assistant files are not configured.'));
   if (!pending) {
+    const { spec } = activeModel();
     pending = import('@huggingface/transformers')
       .then((hf) => {
         hf.env.allowRemoteModels = false;
@@ -50,9 +51,9 @@ export function loadLlm(onProgress?: (percent: number) => void): Promise<TextGen
         const wasm = hf.env.backends.onnx.wasm;
         if (!wasm) throw new Error('ONNX Runtime wasm settings are unavailable.');
         wasm.wasmPaths = `${base}/ort/`;
-        return hf.pipeline('text-generation', MODEL_ID, {
+        return hf.pipeline('text-generation', spec.repo, {
           device: 'webgpu',
-          dtype: 'q4',
+          dtype: spec.dtype,
           progress_callback: (p: { status: string; progress?: number }) => {
             if (p.status === 'progress' && typeof p.progress === 'number') onProgress?.(Math.round(p.progress));
           },

@@ -21,14 +21,24 @@ const keywordRes: Record<ModuleCode, RegExp[]> = Object.fromEntries(
 ) as Record<ModuleCode, RegExp[]>;
 const hintRes = processHints.map(termRe);
 
+// True when a term appears at the start of a word in already-lowercased text.
+export function hasTerm(lowerText: string, term: string): boolean {
+  return termRe(term).test(lowerText);
+}
+
 // Decides whether a message can reach the model at all. Off-topic and injection attempts stop here.
-export function checkScope(input: string): ScopeResult {
+// extraTerms are page and sector words the widget also answers (see route.ts).
+export function checkScope(input: string, extraTerms: string[] = []): ScopeResult {
   const text = input.trim();
   if (!text) return { ok: false, reason: 'empty' };
   if (text.length > MAX_INPUT) return { ok: false, reason: 'too-long' };
   if (injectionMarkers.test(text)) return { ok: false, reason: 'off-topic' };
   const lower = text.toLowerCase();
-  const inScope = allModuleCodes.some((code) => keywordRes[code].some((re) => re.test(lower))) || hintRes.some((re) => re.test(lower));
+  const extraRes = extraTerms.map((t) => termRe(t));
+  const inScope =
+    allModuleCodes.some((code) => keywordRes[code].some((re) => re.test(lower))) ||
+    hintRes.some((re) => re.test(lower)) ||
+    extraRes.some((re) => re.test(lower));
   return inScope ? { ok: true } : { ok: false, reason: 'off-topic' };
 }
 

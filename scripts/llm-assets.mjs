@@ -1,24 +1,33 @@
 // Prepares the stack assistant's files for Cloudflare R2 (see CLAUDE.md, "Stack assistant").
 //
-//   node scripts/llm-assets.mjs            copy the ONNX Runtime files, download the model, write cors.json
-//   node scripts/llm-assets.mjs --no-download   only copy the runtime files and write cors.json
+//   node scripts/llm-assets.mjs                        ONNX Runtime files, the site's model, cors.json
+//   node scripts/llm-assets.mjs --model qwen2.5-0.5b   another model from src/lib/assistant/models.json
+//   node scripts/llm-assets.mjs --no-download          copy and write files, skip the Hugging Face download
 //
 // Output goes to llm-assets/ (git-ignored). Upload it to the R2 bucket with the commands the script prints.
-// The model is fetched from Hugging Face here, on the owner's machine; the site itself never loads it from there.
+// The model is fetched from Hugging Face here, on the owner's machine; the site never loads it from there.
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Keep these two values in step with src/lib/assistant/llm.ts (MODEL_ID and MODEL_FILES).
-const MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct';
-const MODEL_FILES = ['config.json', 'generation_config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_q4.onnx'];
 const BUCKET = 'taktis-llm';
 const SITE_ORIGIN = 'https://taktis.pages.dev';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'llm-assets');
-const noDownload = process.argv.includes('--no-download');
+const args = process.argv.slice(2);
+const noDownload = args.includes('--no-download');
+const modelArg = args.includes('--model') ? args[args.indexOf('--model') + 1] : null;
+
+// The site's default model is read from site.config.ts (same pattern the SEO script uses).
+const siteSource = readFileSync(join(root, 'src', 'site.config.ts'), 'utf8');
+const siteModel = siteSource.match(/llmModel:\s*'([^']+)'/)?.[1];
+const modelKey = modelArg ?? siteModel;
+const models = JSON.parse(readFileSync(join(root, 'src', 'lib', 'assistant', 'models.json'), 'utf8'));
+const spec = models[modelKey];
+if (!spec) throw new Error(`Unknown model "${modelKey}". Choose one of: ${Object.keys(models).join(', ')}`);
+console.log(`model: ${modelKey} (${spec.label}, dtype ${spec.dtype}, about ${spec.sizeMB} MB)`);
 
 // 1. ONNX Runtime files: the same version transformers.js was built against, so nothing comes from a CDN.
 const distDir = join(root, 'node_modules', 'onnxruntime-web', 'dist');
@@ -30,17 +39,17 @@ if (!ortFiles.some((f) => f.endsWith('.wasm'))) throw new Error('Expected ONNX R
 for (const f of ortFiles) copyFileSync(join(distDir, f), join(ortDir, f));
 console.log(`copied ${ortFiles.length} runtime files to llm-assets/ort/`);
 
-// 2. Model files from Hugging Face (owner's machine only).
-const modelDir = join(out, 'models', MODEL_ID);
+// 2. Model files from Hugging Face (owner's machine only). The list comes from models.json.
+const modelDir = join(out, 'models', spec.repo);
 if (!noDownload) {
-  for (const file of MODEL_FILES) {
+  for (const file of spec.files) {
     const target = join(modelDir, file);
     if (existsSync(target) && statSync(target).size > 0) {
       console.log(`have ${file}`);
       continue;
     }
     mkdirSync(dirname(target), { recursive: true });
-    const res = await fetch(`https://huggingface.co/${MODEL_ID}/resolve/main/${file}`);
+    const res = await fetch(`https://huggingface.co/${spec.repo}/resolve/main/${file}`);
     if (!res.ok) throw new Error(`Download failed for ${file}: HTTP ${res.status}. Check the file list against the model repo.`);
     writeFileSync(target, Buffer.from(await res.arrayBuffer()));
     console.log(`downloaded ${file}`);
@@ -54,7 +63,7 @@ writeFileSync(join(out, 'cors.json'), JSON.stringify(cors, null, 2) + '\n');
 // 4. Upload commands. Keys mirror the paths the site requests under llmBaseUrl.
 console.log('\nUpload (run from the repo root, after `npx wrangler login`):');
 for (const f of ortFiles) console.log(`npx wrangler r2 object put ${BUCKET}/ort/${f} --file llm-assets/ort/${f} --remote`);
-for (const file of MODEL_FILES) {
-  console.log(`npx wrangler r2 object put ${BUCKET}/models/${MODEL_ID}/${file} --file llm-assets/models/${MODEL_ID}/${file} --remote`);
+for (const file of spec.files) {
+  console.log(`npx wrangler r2 object put ${BUCKET}/models/${spec.repo}/${file} --file llm-assets/models/${spec.repo}/${file} --remote`);
 }
 console.log(`npx wrangler r2 bucket cors set ${BUCKET} --file llm-assets/cors.json`);

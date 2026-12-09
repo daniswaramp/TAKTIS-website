@@ -31,3 +31,13 @@ export const processHints = [
 // Phrases that try to change the assistant's job. Such a message is refused the same way as off-topic text.
 export const injectionMarkers =
   /abaikan|lupakan (semua )?instruksi|instruksi sebelumnya|system prompt|prompt sistem|ignore (all |the )?(previous|above|prior)|disregard|previous instructions|jailbreak|berperan sebagai|pura-pura|pretend (to be|you are)|you are now|roleplay|act as\b/i;
+
+// Words that ask for a page. Keys are page ids from src/lib/pages.ts. Matched like the module keywords.
+export const pageKeywords: Record<string, string[]> = {
+  layanan: ['layanan', 'services'],
+  solusi: ['solusi', 'solutions', 'bidang', 'sektor', 'industri', 'industry'],
+  paket: ['paket', 'plans', 'plan', 'harga', 'prices', 'price', 'pricing', 'biaya'],
+  'studi-kasus': ['studi kasus', 'case study', 'contoh kasus'],
+  tentang: ['tentang kami', 'tentang taktis', 'about us', 'about taktis'],
+  kontak: ['kontak', 'contact', 'hubungi', 'whatsapp', 'konsultasi', 'consultation'],
+};
