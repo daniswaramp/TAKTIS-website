@@ -24,7 +24,7 @@ export const contentEn: Content = {
       'studi-kasus': {
         title: 'Case Study: From Paper Counts to Live Data | TAKTIS',
         description:
-          'See how TAKTIS tidied up stock recording in real work, from counting on paper to data that matches right away, without naming the client.',
+          'An example scenario with sample data: how TAKTIS can tidy up stock recording, from counting on paper to data that matches right away.',
       },
       tentang: {
         title: 'About TAKTIS, IT and Automation Partner',
@@ -388,8 +388,8 @@ export const contentEn: Content = {
       'Data syncs instantly, with photo evidence attached.',
       'The data team runs one data search to see the differences.',
     ],
-    note: 'This case study comes from real work and is written without naming the client.',
-    eyebrow: 'Case study',
+    note: 'This is an example scenario with sample data, not a client result.',
+    eyebrow: 'Example case study · sample data',
     beforeLabel: 'Before',
     afterLabel: 'After',
     compareLabel: 'Drag to compare before and after',

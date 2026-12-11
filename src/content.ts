@@ -55,7 +55,7 @@ export const content = {
       'studi-kasus': {
         title: 'Studi Kasus: Dari Hitung Kertas ke Data | TAKTIS',
         description:
-          'Lihat bagaimana TAKTIS merapikan pencatatan stok dari pekerjaan nyata, dari hitung kertas sampai data yang langsung cocok, tanpa menyebut nama klien.',
+          'Contoh skenario dengan data contoh: bagaimana TAKTIS bisa merapikan pencatatan stok, dari hitung kertas sampai data yang langsung cocok.',
       },
       tentang: {
         title: 'Tentang TAKTIS, Mitra IT dan Otomasi UMKM',
@@ -421,8 +421,8 @@ export const content = {
       'Data tersinkron saat itu juga, lengkap dengan bukti foto.',
       'Tim data cukup menjalankan satu pencarian data untuk melihat selisihnya.',
     ],
-    note: 'Studi kasus ini dari pekerjaan nyata dan ditulis tanpa menyebut nama klien.',
-    eyebrow: 'Studi kasus',
+    note: 'Ini contoh skenario dengan data contoh, bukan hasil klien.',
+    eyebrow: 'Contoh studi kasus · data contoh',
     beforeLabel: 'Sebelum',
     afterLabel: 'Sesudah',
     compareLabel: 'Geser untuk membandingkan sebelum dan sesudah',
