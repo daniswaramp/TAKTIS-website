@@ -304,6 +304,7 @@ html.dark .crowd-hero-glow {
   position: absolute;
   bottom: -4px;
   left: 0;
+  width: max-content;
   opacity: 1;
   pointer-events: none;
   transform-origin: bottom center;
@@ -328,22 +329,26 @@ html.dark .crowd-hero-glow {
 /* Base opaque peep illustration */
 .peep-figure {
   display: block;
+  max-width: none;
   opacity: 1 !important;
   user-select: none;
   -webkit-user-drag: none;
   transition: filter 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Crowd lane blurs without reducing opacity */
+/* Crowd character blurs ONLY on non-interacting figures (never translucent) */
 .peep-crowd-far {
-  filter: blur(2.4px) saturate(0.95);
+  filter: blur(3.4px) saturate(0.95);
 }
 .peep-crowd-mid {
-  filter: blur(1.4px);
+  filter: blur(2.5px);
+}
+.peep-crowd-near {
+  filter: blur(2px);
 }
 /* Connected buyers clear of blur for a moment */
 .peep-connected-sharp {
-  filter: blur(0px) drop-shadow(0 0 12px rgba(20, 184, 166, 0.32));
+  filter: blur(0px) drop-shadow(0 0 14px rgba(20, 184, 166, 0.36));
 }
 /* Upfront standing TAKTIS User / Seller */
 .peep-seller-sharp {
@@ -351,88 +356,19 @@ html.dark .crowd-hero-glow {
 }
 
 html.dark .peep-crowd-far {
-  filter: invert(0.93) hue-rotate(180deg) blur(2.4px);
+  filter: invert(0.93) hue-rotate(180deg) blur(3.4px);
 }
 html.dark .peep-crowd-mid {
-  filter: invert(0.93) hue-rotate(180deg) blur(1.4px);
+  filter: invert(0.93) hue-rotate(180deg) blur(2.5px);
+}
+html.dark .peep-crowd-near {
+  filter: invert(0.93) hue-rotate(180deg) blur(2px);
 }
 html.dark .peep-connected-sharp {
-  filter: invert(0.93) hue-rotate(180deg) blur(0px) drop-shadow(0 0 12px rgba(45, 212, 191, 0.38));
+  filter: invert(0.93) hue-rotate(180deg) blur(0px) drop-shadow(0 0 14px rgba(45, 212, 191, 0.4));
 }
 html.dark .peep-seller-sharp {
   filter: invert(0.93) hue-rotate(180deg) drop-shadow(0 0 2px var(--bg)) drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55));
-}
-
-/* Layer 3: Progressive gradient blur overlay (light -> strong -> light vertically, faded at horizontal screen edges) */
-.hero-grad-blur-strip-1 {
-  -webkit-backdrop-filter: blur(1.2px);
-  backdrop-filter: blur(1.2px);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 14%, black 38%, black 88%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 14%, black 38%, black 88%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  mask-composite: intersect;
-}
-.hero-grad-blur-strip-2 {
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 34%, black 56%, black 84%, transparent 97%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 34%, black 56%, black 84%, transparent 97%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  mask-composite: intersect;
-}
-.hero-grad-blur-strip-3 {
-  -webkit-backdrop-filter: blur(5.5px);
-  backdrop-filter: blur(5.5px);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 50%, black 67%, black 80%, transparent 93%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 50%, black 67%, black 80%, transparent 93%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  mask-composite: intersect;
-}
-.hero-grad-blur-strip-4 {
-  -webkit-backdrop-filter: blur(8.5px);
-  backdrop-filter: blur(8.5px);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 60%, black 72%, black 78%, transparent 89%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 60%, black 72%, black 78%, transparent 89%),
-    linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  mask-composite: intersect;
-}
-.hero-grad-tint {
-  background: linear-gradient(
-    to bottom,
-    transparent 34%,
-    rgba(248, 250, 252, 0.14) 56%,
-    rgba(248, 250, 252, 0.34) 74%,
-    rgba(248, 250, 252, 0.14) 89%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-}
-html.dark .hero-grad-tint {
-  background: linear-gradient(
-    to bottom,
-    transparent 34%,
-    rgba(7, 19, 31, 0.18) 56%,
-    rgba(7, 19, 31, 0.38) 74%,
-    rgba(7, 19, 31, 0.18) 89%,
-    transparent 100%
-  );
 }
 
 /* Typewriter cursor */

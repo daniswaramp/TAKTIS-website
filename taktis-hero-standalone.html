@@ -434,6 +434,7 @@
       position: absolute;
       bottom: -4px;
       left: 0;
+      width: max-content;
       opacity: 1;
       pointer-events: none;
       transform-origin: bottom center;
@@ -458,114 +459,42 @@
     .peep-figure {
       display: block;
       width: auto;
+      max-width: none;
       opacity: 1 !important;
       user-select: none;
       -webkit-user-drag: none;
       transition: filter 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .peep-crowd-far {
-      filter: blur(2.4px) saturate(0.95);
+      filter: blur(3.4px) saturate(0.95);
     }
     .peep-crowd-mid {
-      filter: blur(1.4px);
+      filter: blur(2.5px);
+    }
+    .peep-crowd-near {
+      filter: blur(2px);
     }
     .peep-connected-sharp {
-      filter: blur(0px) drop-shadow(0 0 12px rgba(20, 184, 166, 0.32));
+      filter: blur(0px) drop-shadow(0 0 14px rgba(20, 184, 166, 0.36));
     }
     .peep-seller-sharp {
       filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 14px 28px rgba(12, 44, 73, 0.16));
     }
 
     html.dark .peep-crowd-far {
-      filter: invert(0.93) hue-rotate(180deg) blur(2.4px);
+      filter: invert(0.93) hue-rotate(180deg) blur(3.4px);
     }
     html.dark .peep-crowd-mid {
-      filter: invert(0.93) hue-rotate(180deg) blur(1.4px);
+      filter: invert(0.93) hue-rotate(180deg) blur(2.5px);
+    }
+    html.dark .peep-crowd-near {
+      filter: invert(0.93) hue-rotate(180deg) blur(2px);
     }
     html.dark .peep-connected-sharp {
-      filter: invert(0.93) hue-rotate(180deg) blur(0px) drop-shadow(0 0 12px rgba(45, 212, 191, 0.38));
+      filter: invert(0.93) hue-rotate(180deg) blur(0px) drop-shadow(0 0 14px rgba(45, 212, 191, 0.4));
     }
     html.dark .peep-seller-sharp {
       filter: invert(0.93) hue-rotate(180deg) drop-shadow(0 0 2px var(--bg)) drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55));
-    }
-
-    /* Layer 3: Gradient blur (light -> strong -> light vertically, faded at horizontal screen edges) */
-    .hero-grad-layer {
-      z-index: 20;
-    }
-    .hero-grad-strip {
-      position: absolute;
-      inset: 0;
-    }
-    .hero-grad-blur-strip-1 {
-      -webkit-backdrop-filter: blur(1.2px);
-      backdrop-filter: blur(1.2px);
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 14%, black 38%, black 88%, transparent 100%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 14%, black 38%, black 88%, transparent 100%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      mask-composite: intersect;
-    }
-    .hero-grad-blur-strip-2 {
-      -webkit-backdrop-filter: blur(3px);
-      backdrop-filter: blur(3px);
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 34%, black 56%, black 84%, transparent 97%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 34%, black 56%, black 84%, transparent 97%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      mask-composite: intersect;
-    }
-    .hero-grad-blur-strip-3 {
-      -webkit-backdrop-filter: blur(5.5px);
-      backdrop-filter: blur(5.5px);
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 50%, black 67%, black 80%, transparent 93%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 50%, black 67%, black 80%, transparent 93%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      mask-composite: intersect;
-    }
-    .hero-grad-blur-strip-4 {
-      -webkit-backdrop-filter: blur(8.5px);
-      backdrop-filter: blur(8.5px);
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 60%, black 72%, black 78%, transparent 89%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 60%, black 72%, black 78%, transparent 89%),
-        linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      mask-composite: intersect;
-    }
-    .hero-grad-tint {
-      background: linear-gradient(
-        to bottom,
-        transparent 34%,
-        rgba(248, 250, 252, 0.14) 56%,
-        rgba(248, 250, 252, 0.34) 74%,
-        rgba(248, 250, 252, 0.14) 89%,
-        transparent 100%
-      );
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-    }
-    html.dark .hero-grad-tint {
-      background: linear-gradient(
-        to bottom,
-        transparent 34%,
-        rgba(7, 19, 31, 0.18) 56%,
-        rgba(7, 19, 31, 0.38) 74%,
-        rgba(7, 19, 31, 0.18) 89%,
-        transparent 100%
-      );
     }
 
     /* Layer 4: Connected Buyers + SVG Arcs */
@@ -828,14 +757,6 @@
         <div data-hero-layer="background" class="hero-layer crowd-hero-glow"></div>
 
         <div id="crowd-layer" data-hero-layer="crowds" class="hero-layer hero-crowd-track"></div>
-
-        <div data-hero-layer="gradient-blur" class="hero-layer hero-grad-layer">
-          <div class="hero-grad-strip hero-grad-blur-strip-1"></div>
-          <div class="hero-grad-strip hero-grad-blur-strip-2"></div>
-          <div class="hero-grad-strip hero-grad-blur-strip-3"></div>
-          <div class="hero-grad-strip hero-grad-blur-strip-4"></div>
-          <div class="hero-grad-strip hero-grad-tint"></div>
-        </div>
 
         <div data-hero-layer="connected-buyers" class="hero-layer hero-connected-layer">
           <svg id="arc-svg" class="hero-arc-svg" aria-hidden="true">
@@ -1173,8 +1094,9 @@
 
       function createActors() {
         var specs = [
-          { lane: 'far', count: 8, bottomBase: 36, scale: 0.78, speedBase: 2.3 },
-          { lane: 'mid', count: 8, bottomBase: 6, scale: 0.94, speedBase: 3.3 },
+          { lane: 'far', count: 14, bottomBase: 28, scale: 0.94, speedBase: 2.1, offset: 2 },
+          { lane: 'mid', count: 14, bottomBase: 14, scale: 0.97, speedBase: 2.8, offset: 5.5 },
+          { lane: 'near', count: 12, bottomBase: 2, scale: 1.0, speedBase: 3.4, offset: 8.5 },
         ];
         var list = [];
         var id = 0;
@@ -1182,18 +1104,17 @@
           for (var i = 0; i < spec.count; i++) {
             var idx = id++;
             var dir = (i + laneIdx) % 2 === 0 ? 1 : -1;
-            var step = 92 / spec.count;
-            var offset = laneIdx === 0 ? 4 : 9;
+            var step = 96 / spec.count;
             list.push({
               id: idx,
-              src: BUYER_SRCS[idx % BUYER_SRCS.length],
+              src: BUYER_SRCS[(idx * 5 + laneIdx * 3) % BUYER_SRCS.length],
               lane: spec.lane,
-              xPct: ((offset + i * step) % 96) + 2,
+              xPct: ((spec.offset + i * step) % 98) + 1,
               dir: dir,
-              speedPct: spec.speedBase + ((idx * 7) % 5) * 0.28,
+              speedPct: spec.speedBase + ((idx * 7) % 5) * 0.25,
               bottomPx: spec.bottomBase + ((idx * 5) % 3) * 4,
               scale: spec.scale,
-              bobDur: 0.95 + ((idx * 3) % 5) * 0.08,
+              bobDur: 0.92 + ((idx * 3) % 5) * 0.08,
               bobDelay: -((idx * 0.37) % 1.4),
               phase: 'walking',
             });
@@ -1207,14 +1128,13 @@
       actors.forEach(function (a) { actorsById[a.id] = a; });
 
       var stageSize = { w: 1120, h: 410 };
-      var metrics = { midImgH: 220, farImgH: 185, sellerImgH: 255, ringSize: 66, ringCenterFromTop: 28, ringTop: -5, pillMarginBottom: 13 };
+      var metrics = { midImgH: 220, sellerImgH: 255, ringSize: 66, ringCenterFromTop: 28, ringTop: -5, pillMarginBottom: 13 };
 
       function computeMetrics() {
         var w = stageEl.clientWidth || 1120;
         var h = stageEl.clientHeight || 410;
         stageSize = { w: w, h: h };
-        var midImgH = Math.round(Math.min(250, Math.max(136, h * 0.56)));
-        var farImgH = Math.round(midImgH * 0.84);
+        var midImgH = Math.round(Math.min(285, Math.max(162, h * 0.65)));
         var sellerImgH = Math.round(midImgH * 1.16);
         var ringSize = Math.round(midImgH * 0.3);
         var ringCenterFromTop = midImgH * 0.128;
@@ -1222,7 +1142,6 @@
         var pillMarginBottom = Math.max(10, Math.abs(Math.min(0, ringTop)) + 8);
         metrics = {
           midImgH: midImgH,
-          farImgH: farImgH,
           sellerImgH: sellerImgH,
           ringSize: ringSize,
           ringCenterFromTop: ringCenterFromTop,
@@ -1236,7 +1155,7 @@
         sellerStemLine.setAttribute('y1', String(Math.max(40, h - (sellerImgH + 34))));
 
         actors.forEach(function (a) {
-          if (a.imgEl) a.imgEl.style.height = (a.lane === 'far' ? farImgH : midImgH) + 'px';
+          if (a.imgEl) a.imgEl.style.height = midImgH + 'px';
         });
         connections.forEach(function (conn) {
           if (conn.imgEl) conn.imgEl.style.height = midImgH + 'px';
@@ -1260,7 +1179,7 @@
         wrap.style.bottom = actor.bottomPx + 'px';
         wrap.style.opacity = '1';
         wrap.style.transform = 'translate3d(-50%, 0, 0) scale(' + actor.scale + ')';
-        wrap.style.zIndex = actor.lane === 'far' ? '1' : '4';
+        wrap.style.zIndex = actor.lane === 'far' ? '1' : (actor.lane === 'mid' ? '4' : '7');
 
         var bob = document.createElement('div');
         bob.className = 'hero-crowd-bob';
@@ -1271,8 +1190,8 @@
         img.src = actor.src;
         img.alt = '';
         img.draggable = false;
-        img.className = 'peep-figure ' + (actor.lane === 'far' ? 'peep-crowd-far' : 'peep-crowd-mid');
-        img.style.height = (actor.lane === 'far' ? metrics.farImgH : metrics.midImgH) + 'px';
+        img.className = 'peep-figure ' + (actor.lane === 'far' ? 'peep-crowd-far' : (actor.lane === 'mid' ? 'peep-crowd-mid' : 'peep-crowd-near'));
+        img.style.height = metrics.midImgH + 'px';
         img.style.opacity = '1';
         if (actor.dir < 0) img.style.transform = 'scaleX(-1)';
 
@@ -1538,21 +1457,21 @@
         if (freeSlot === null) return;
 
         var wantLeft = freeSlot === 0;
-        var inLeftWing = function (x, end) { return x >= 10 && x <= 30 && end >= 10 && end <= 30; };
-        var inRightWing = function (x, end) { return x >= 70 && x <= 90 && end >= 70 && end <= 90; };
+        var inLeftWing = function (x, end) { return x >= 16 && x <= 31 && end >= 16 && end <= 31; };
+        var inRightWing = function (x, end) { return x >= 69 && x <= 84 && end >= 69 && end <= 84; };
         var inSafeOuterWing = function (x, end) {
-          return (x >= 8 && x <= 33 && end >= 8 && end <= 33) || (x >= 67 && x <= 92 && end >= 67 && end <= 92);
+          return (x >= 15 && x <= 32 && end >= 15 && end <= 32) || (x >= 68 && x <= 85 && end >= 68 && end <= 85);
         };
 
         var primary = actors.filter(function (a) {
-          if (a.lane !== 'mid' || a.phase !== 'walking') return false;
+          if (a.lane !== 'near' || a.phase !== 'walking') return false;
           var endX = a.xPct + a.dir * a.speedPct * 3.3;
           return wantLeft ? inLeftWing(a.xPct, endX) : inRightWing(a.xPct, endX);
         });
         var candidates = primary.length
           ? primary
           : actors.filter(function (a) {
-              if (a.lane !== 'mid' || a.phase !== 'walking') return false;
+              if (a.lane === 'far' || a.phase !== 'walking') return false;
               var endX = a.xPct + a.dir * a.speedPct * 3.3;
               return inSafeOuterWing(a.xPct, endX);
             });
@@ -1648,8 +1567,8 @@
         for (var i = 0; i < actors.length; i++) {
           var a = actors[i];
           var nextX = a.xPct + a.dir * a.speedPct * dt;
-          if (nextX > 106) nextX = -6;
-          if (nextX < -6) nextX = 106;
+          if (nextX > 108) nextX = -8;
+          if (nextX < -8) nextX = 108;
           a.xPct = nextX;
         }
 

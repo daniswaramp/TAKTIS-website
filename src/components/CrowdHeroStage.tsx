@@ -17,7 +17,7 @@ const BUYER_SRCS = [
   '/peeps/buyer-12.svg',
 ] as const;
 
-type CrowdLane = 'far' | 'mid';
+type CrowdLane = 'far' | 'mid' | 'near';
 
 type CrowdActor = {
   id: number;
@@ -44,9 +44,10 @@ type ActiveConnection = {
 };
 
 function createInitialActors(): CrowdActor[] {
-  const specs: { lane: CrowdLane; count: number; bottomBase: number; scale: number; speedBase: number }[] = [
-    { lane: 'far', count: 8, bottomBase: 36, scale: 0.78, speedBase: 2.3 },
-    { lane: 'mid', count: 8, bottomBase: 6, scale: 0.94, speedBase: 3.3 },
+  const specs: { lane: CrowdLane; count: number; bottomBase: number; scale: number; speedBase: number; offset: number }[] = [
+    { lane: 'far', count: 14, bottomBase: 28, scale: 0.94, speedBase: 2.1, offset: 2 },
+    { lane: 'mid', count: 14, bottomBase: 14, scale: 0.97, speedBase: 2.8, offset: 5.5 },
+    { lane: 'near', count: 12, bottomBase: 2, scale: 1.0, speedBase: 3.4, offset: 8.5 },
   ];
   const list: CrowdActor[] = [];
   let id = 0;
@@ -54,19 +55,17 @@ function createInitialActors(): CrowdActor[] {
     for (let i = 0; i < spec.count; i++) {
       const idx = id++;
       const dir: 1 | -1 = (i + laneIdx) % 2 === 0 ? 1 : -1;
-      // Spread cleanly across [6..94] avoid center bunching on frame 0
-      const step = 92 / spec.count;
-      const offset = laneIdx === 0 ? 4 : 9;
+      const step = 96 / spec.count;
       list.push({
         id: idx,
-        src: BUYER_SRCS[idx % BUYER_SRCS.length],
+        src: BUYER_SRCS[(idx * 5 + laneIdx * 3) % BUYER_SRCS.length],
         lane: spec.lane,
-        xPct: (offset + i * step) % 96 + 2,
+        xPct: ((spec.offset + i * step) % 98) + 1,
         dir,
-        speedPct: spec.speedBase + ((idx * 7) % 5) * 0.28,
+        speedPct: spec.speedBase + ((idx * 7) % 5) * 0.25,
         bottomPx: spec.bottomBase + ((idx * 5) % 3) * 4,
         scale: spec.scale,
-        bobDur: 0.95 + ((idx * 3) % 5) * 0.08,
+        bobDur: 0.92 + ((idx * 3) % 5) * 0.08,
         bobDelay: -((idx * 0.37) % 1.4),
         phase: 'walking',
       });
@@ -95,8 +94,8 @@ export function CrowdHeroStage({
     return [
       {
         slot: 0,
-        actorId: 9,
-        scale: 0.96,
+        actorId: 30,
+        scale: 1.02,
         interaction: first,
         stage: 'resolved',
         progress: 1,
@@ -104,8 +103,8 @@ export function CrowdHeroStage({
       },
       {
         slot: 1,
-        actorId: 14,
-        scale: 0.96,
+        actorId: 37,
+        scale: 1.02,
         interaction: second,
         stage: 'inbound',
         progress: 0.65,
@@ -194,20 +193,20 @@ export function CrowdHeroStage({
       if (freeSlot === null) return;
 
       const wantLeft = freeSlot === 0;
-      const inLeftWing = (x: number, end: number) => x >= 10 && x <= 30 && end >= 10 && end <= 30;
-      const inRightWing = (x: number, end: number) => x >= 70 && x <= 90 && end >= 70 && end <= 90;
+      const inLeftWing = (x: number, end: number) => x >= 16 && x <= 31 && end >= 16 && end <= 31;
+      const inRightWing = (x: number, end: number) => x >= 69 && x <= 84 && end >= 69 && end <= 84;
       const inSafeOuterWing = (x: number, end: number) =>
-        (x >= 8 && x <= 33 && end >= 8 && end <= 33) || (x >= 67 && x <= 92 && end >= 67 && end <= 92);
+        (x >= 15 && x <= 32 && end >= 15 && end <= 32) || (x >= 68 && x <= 85 && end >= 68 && end <= 85);
 
       const primary = actorsRef.current.filter((a) => {
-        if (a.lane !== 'mid' || a.phase !== 'walking') return false;
+        if (a.lane !== 'near' || a.phase !== 'walking') return false;
         const endX = a.xPct + a.dir * a.speedPct * 3.3;
         return wantLeft ? inLeftWing(a.xPct, endX) : inRightWing(a.xPct, endX);
       });
       const fallback = primary.length
         ? primary
         : actorsRef.current.filter((a) => {
-            if (a.lane !== 'mid' || a.phase !== 'walking') return false;
+            if (a.lane === 'far' || a.phase !== 'walking') return false;
             const endX = a.xPct + a.dir * a.speedPct * 3.3;
             return inSafeOuterWing(a.xPct, endX);
           });
@@ -298,8 +297,8 @@ export function CrowdHeroStage({
       setActors((prev) =>
         prev.map((a) => {
           let nextX = a.xPct + a.dir * a.speedPct * dt;
-          if (nextX > 106) nextX = -6;
-          if (nextX < -6) nextX = 106;
+          if (nextX > 108) nextX = -8;
+          if (nextX < -8) nextX = 108;
           return { ...a, xPct: nextX };
         }),
       );
@@ -322,9 +321,8 @@ export function CrowdHeroStage({
   const connectedIds = new Set(connections.map((c) => c.actorId));
   const actorsById = new Map(actors.map((a) => [a.id, a]));
 
-  // Dynamic viewport-responsive figure & head-ring sizing (shared identically between DOM and SVG anchor math)
-  const midImgH = Math.round(Math.min(250, Math.max(136, stageSize.h * 0.56)));
-  const farImgH = Math.round(midImgH * 0.84);
+  // Dynamic viewport-responsive figure & head-ring sizing (uniform crowd scale + proportional upfront Seller)
+  const midImgH = Math.round(Math.min(285, Math.max(162, stageSize.h * 0.65)));
   const sellerImgH = Math.round(midImgH * 1.16);
   const ringSize = Math.round(midImgH * 0.3);
   const ringCenterFromTop = midImgH * 0.128;
@@ -358,12 +356,11 @@ export function CrowdHeroStage({
       </div>
 
       {/* =====================================================================
-          5-Layer Composition Stage (back -> front):
+          Depth Composition Stage (back -> front):
           1. data-hero-layer="background"       (z-0)
-          2. data-hero-layer="crowds"           (z-10, 100% opaque, soft blur)
-          3. data-hero-layer="gradient-blur"    (z-20, light -> strong -> light, edge faded)
-          4. data-hero-layer="connected-buyers" (z-30, continuous walk, sharp moment, head-ring tracked)
-          5. data-hero-layer="taktis-user"      (z-40, still upfront Seller)
+          2. data-hero-layer="crowds"           (z-10, 100% opaque, character-only blur)
+          3. data-hero-layer="connected-buyers" (z-30, continuous walk, sharp moment, head-ring tracked)
+          4. data-hero-layer="taktis-user"      (z-40, larger proportional upfront Seller)
          ===================================================================== */}
       <div ref={stageRef} className="hero-crowd-stage overflow-hidden" aria-hidden="true">
         {/* Layer 1: Hero Background */}
@@ -372,15 +369,20 @@ export function CrowdHeroStage({
           className="crowd-hero-glow pointer-events-none absolute inset-0 z-0"
         />
 
-        {/* Layer 2: Walking Buyer Crowds (blurred a bit, NEVER translucent) */}
+        {/* Layer 2: Dense Walking Buyer Crowds (blur ONLY on non-interacting crowd characters, NEVER translucent) */}
         <div
           data-hero-layer="crowds"
           className="hero-crowd-track pointer-events-none absolute inset-0 z-10"
         >
           {actors.map((actor) => {
             const isElevated = connectedIds.has(actor.id);
-            const imgHeightPx = actor.lane === 'far' ? farImgH : midImgH;
-            const blurClass = actor.lane === 'far' ? 'peep-crowd-far' : 'peep-crowd-mid';
+            const imgHeightPx = midImgH;
+            const blurClass =
+              actor.lane === 'far'
+                ? 'peep-crowd-far'
+                : actor.lane === 'mid'
+                  ? 'peep-crowd-mid'
+                  : 'peep-crowd-near';
 
             return (
               <div
@@ -393,7 +395,7 @@ export function CrowdHeroStage({
                   opacity: 1,
                   visibility: isElevated ? 'hidden' : 'visible',
                   transform: `translate3d(-50%, 0, 0) scale(${actor.scale})`,
-                  zIndex: actor.lane === 'far' ? 1 : 4,
+                  zIndex: actor.lane === 'far' ? 1 : actor.lane === 'mid' ? 4 : 7,
                 }}
               >
                 <div
@@ -422,19 +424,7 @@ export function CrowdHeroStage({
           })}
         </div>
 
-        {/* Layer 3: Gradient Blur Effect (light -> strong -> light vertically, faded at horizontal screen edges) */}
-        <div
-          data-hero-layer="gradient-blur"
-          className="pointer-events-none absolute inset-0 z-20"
-        >
-          <div className="hero-grad-blur-strip-1 absolute inset-0" />
-          <div className="hero-grad-blur-strip-2 absolute inset-0" />
-          <div className="hero-grad-blur-strip-3 absolute inset-0" />
-          <div className="hero-grad-blur-strip-4 absolute inset-0" />
-          <div className="hero-grad-tint absolute inset-0" />
-        </div>
-
-        {/* Layer 4: Connected Buyers (elevated above gradient blur, keep walking while tracked at head ring) */}
+        {/* Layer 3: Connected Buyers (sharp unblurred characters while walking, tracked at head ring) */}
         <div
           data-hero-layer="connected-buyers"
           className="pointer-events-none absolute inset-0 z-30"

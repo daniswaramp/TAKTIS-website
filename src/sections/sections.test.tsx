@@ -57,14 +57,13 @@ describe('sections', () => {
     expect(layers).toEqual([
       'background',
       'crowds',
-      'gradient-blur',
       'connected-buyers',
       'taktis-user',
     ]);
 
-    // Crowds stay 100% opaque (never translucent)
+    // Crowds stay 100% opaque (never translucent) and dense with character-only blur
     const crowdPeople = [...container.querySelectorAll<HTMLElement>('[data-crowd-actor]')];
-    expect(crowdPeople.length).toBeGreaterThanOrEqual(12);
+    expect(crowdPeople.length).toBeGreaterThanOrEqual(30);
     crowdPeople.forEach((el) => {
       expect(el.style.opacity).toBe('1');
     });
