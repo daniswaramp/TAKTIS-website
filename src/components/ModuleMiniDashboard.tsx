@@ -148,7 +148,7 @@ function Mod01Stock() {
                 data-role="sku-row"
                 data-id={it.id}
                 data-supplier={it.supplier}
-                className="inner-squircle flex items-center justify-between gap-3 bg-surfaceTint px-3.5 py-2.5"
+                className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-3.5 py-2.5"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ function Mod01Stock() {
                     Supplier {it.supplier} · Min {it.min}
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="ml-auto flex shrink-0 items-center gap-2">
                   <span
                     data-role="sku-badge"
                     style={healthy ? syncBadgeStyle : missBadgeStyle}
@@ -210,7 +210,7 @@ function Mod02Production() {
 
   return (
     <div className="space-y-3" data-mod="02">
-      <div className="inner-squircle flex items-center justify-between bg-surfaceTint px-4 py-2.5">
+      <div className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-4 py-2.5">
         <span className="text-xs text-muted">{isEN ? "Today's Batch Progress" : 'Progres Batch Hari Ini'}</span>
         <span className="font-mono text-xs font-semibold text-foreground">
           <span data-role="prod-ready-count">{readyCount}</span>/{batches.length}{' '}
@@ -298,7 +298,7 @@ function Mod03ApiSync() {
 
   return (
     <div className="space-y-3" data-mod="03">
-      <div className="inner-squircle flex items-center justify-between bg-surfaceTint px-4 py-2.5">
+      <div className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-4 py-2.5">
         <div className="font-mono text-xs text-foreground">
           Status:{' '}
           <span data-role="sync-summary" className="font-semibold">
@@ -319,14 +319,14 @@ function Mod03ApiSync() {
           const isSync = ep.status === 'sync';
           const name = isEN ? (epNames[ep.id] ?? ep.name) : ep.name;
           return (
-            <div key={ep.id} data-role="ep-row" className="inner-squircle flex items-center justify-between gap-3 bg-surfaceTint px-3.5 py-2.5">
+            <div key={ep.id} data-role="ep-row" className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-3.5 py-2.5">
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-foreground">{name}</div>
                 <div className="font-mono text-[11px] text-muted">
                   {isEN ? 'Latency' : 'Latensi'} {ep.latency}ms · Sync {ep.lastSync}
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="ml-auto flex shrink-0 items-center gap-2">
                 <span
                   style={isSync ? syncBadgeStyle : missBadgeStyle}
                   className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium"
@@ -401,7 +401,7 @@ function Mod04Orders() {
           .map((o) => {
             const isDone = o.status === 'done';
             return (
-              <div key={o.id} data-role="order-row" className="inner-squircle flex items-center justify-between gap-3 bg-surfaceTint px-3.5 py-2.5">
+              <div key={o.id} data-role="order-row" className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-3.5 py-2.5">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-muted">{o.code}</span>
@@ -411,7 +411,7 @@ function Mod04Orders() {
                     {o.channel} · {o.items} item
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="ml-auto flex shrink-0 items-center gap-2">
                   <span
                     data-role="order-badge"
                     style={isDone ? syncBadgeStyle : missBadgeStyle}
@@ -480,7 +480,7 @@ function Mod05Content() {
 
       <div className="space-y-2">
         {channels.map((ch) => (
-          <div key={ch.id} className="inner-squircle flex items-center justify-between bg-surfaceTint px-3.5 py-2.5">
+          <div key={ch.id} className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-3.5 py-2.5">
             <div>
               <div className="text-sm font-medium text-foreground">{ch.name}</div>
               <div className="font-mono text-[11px] text-muted">Slot {ch.time}</div>
@@ -512,7 +512,7 @@ function Mod06Crm() {
 
   return (
     <div className="space-y-3" data-mod="06">
-      <div className="inner-squircle flex items-center justify-between bg-surfaceTint px-4 py-2.5">
+      <div className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-4 py-2.5">
         <span className="text-xs text-muted">{isEN ? 'Follow-Up List' : 'Daftar Tindak Lanjut'}</span>
         <span className="font-mono text-xs font-semibold text-foreground">
           {pending} {isEN ? 'Need Follow-up' : 'Perlu Follow-up'}
@@ -522,7 +522,7 @@ function Mod06Crm() {
         {contacts.map((c) => {
           const dueText = c.done ? (isEN ? 'Done' : 'Selesai') : isEN ? (dueLabels[c.due] ?? c.due) : c.due;
           return (
-            <div key={c.id} className="inner-squircle flex items-center justify-between gap-3 bg-surfaceTint px-3.5 py-2.5">
+            <div key={c.id} className="inner-squircle flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-surfaceTint px-3.5 py-2.5">
               <div className="flex min-w-0 items-center gap-3">
                 <button
                   type="button"

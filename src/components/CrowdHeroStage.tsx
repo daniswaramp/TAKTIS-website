@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { heroFigureSizes } from '../lib/heroLayout';
 import type { HeroInteraction } from '../content';
 import { useLang } from '../i18n';
 import { CheckIcon } from './Icons';
@@ -549,15 +550,14 @@ export function CrowdHeroStage({
   const isAnswering = connections.some((c) => c.stage === 'processing' || c.stage === 'resolved');
 
   // Dynamic viewport-responsive figure & head-ring sizing (uniform crowd scale + proportional upfront Seller)
-  const midImgH = Math.round(Math.min(285, Math.max(162, stageSize.h * 0.65)));
-  const sellerImgH = Math.round(midImgH * 1.16);
+  const { midImgH, sellerImgH } = heroFigureSizes(stageSize.w, stageSize.h);
   const ringSize = Math.round(midImgH * 0.3);
   const ringCenterFromTop = midImgH * 0.128;
   const ringTop = Math.round(ringCenterFromTop - ringSize / 2);
   const pillMarginBottom = Math.max(10, Math.abs(Math.min(0, ringTop)) + 8);
 
   return (
-    <div className="relative mt-2 flex w-full flex-1 flex-col sm:mt-3">
+    <div className="relative mt-6 flex w-full flex-1 flex-col sm:mt-3">
       {/* Top TAKTIS Hub Emblem feeding the Seller & Buyers */}
       <div className="relative z-40 flex shrink-0 flex-col items-center px-4">
         <div

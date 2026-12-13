@@ -242,6 +242,8 @@ html:not(.dark) .btn-tactile * {
   box-shadow: var(--shadow-ambient);
   transition:
     transform var(--dur-morph) var(--ease-morph),
+    width var(--dur-morph) var(--ease-morph),
+    height var(--dur-morph) var(--ease-morph),
     opacity var(--dur-swap) var(--ease-morph);
   pointer-events: none;
   z-index: 0;
@@ -253,6 +255,21 @@ html:not(.dark) .btn-tactile * {
 .segmented > button {
   position: relative;
   z-index: 1;
+}
+/* Phones: even full-width grid so the highlight always fills a same-size cell */
+@media (max-width: 639.98px) {
+  .segmented.segmented-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--seg-cols, 2), minmax(0, 1fr));
+    width: 100%;
+    gap: 2px;
+  }
+  .segmented.segmented-grid > button {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    text-align: center;
+    line-height: 1.25;
+  }
 }
 
 /* Vertical shared-element tab highlight (ServicesPreview) */
@@ -600,7 +617,7 @@ html.dark .crowd-hero-glow {
   position: relative;
   width: 100%;
   flex: 1 1 auto;
-  min-height: 215px;
+  min-height: 270px;
   isolation: isolate;
 }
 @media (min-width: 640px) {
@@ -1053,4 +1070,22 @@ html.dark .workflow-svg-img {
   ::view-transition-new(*) {
     animation-duration: 0.001ms !important;
   }
+}
+
+/* Module demo dashboards: sideways scroller on narrow screens, with edge fades while there is more */
+.demo-scroller {
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.demo-scroller[data-more='end'] {
+  -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, black 0, black calc(100% - 36px), transparent 100%);
+}
+.demo-scroller[data-more='start'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 36px, black 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 36px, black 100%);
+}
+.demo-scroller[data-more='both'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 36px, black calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 36px, black calc(100% - 36px), transparent 100%);
 }

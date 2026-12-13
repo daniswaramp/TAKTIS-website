@@ -2,11 +2,15 @@ import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CtaBar } from '../components/CtaBar';
 import { ArrowLeftIcon, CheckIcon } from '../components/Icons';
+import { DemoScroller } from '../components/DemoScroller';
 import { ModuleIcon, ModuleMiniDashboard } from '../components/ModuleMiniDashboard';
 import { MODULE_CODES, MODULE_DEMOS_EN, MODULE_DEMOS_ID, type ModuleCode } from '../data/moduleDemos';
 import { useContent, useLang } from '../i18n';
 import { triggerRouteMorph } from '../lib/morph';
 import { Head } from '../seo/Head';
+
+/** Width at which the demo dashboards show their full layout without squeezing or cutting text. */
+const DEMO_MIN_WIDTH = 560;
 
 /** Detail page for core TAKTIS modules (/layanan/01..07) with quick-switch pills and interactive preview. */
 export function ModuleDetailPage({ code }: { code: ModuleCode }) {
@@ -74,8 +78,8 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
             })}
           </div>
 
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-6 lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
               <div
                 ref={detailCardRef}
                 data-morph-target={`module-${code}`}
@@ -131,13 +135,13 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div
                 id="module-demo-root"
                 data-mod-root={code}
-                className="surface-card outer-squircle p-5 shadow-elevated sm:p-6"
+                className="surface-card outer-squircle p-4 shadow-elevated sm:p-6"
               >
-                <div className="mb-4 flex items-center justify-between px-1">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-1">
                   <div>
                     <h2 className="text-sm font-semibold text-foreground">
                       {isEN ? 'Interactive Demo' : 'Demo Interaktif'} — {mTitle}
@@ -155,7 +159,12 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                     Live Preview
                   </span>
                 </div>
-                <ModuleMiniDashboard code={code} />
+                <DemoScroller
+                  minWidth={DEMO_MIN_WIDTH}
+                  hint={isEN ? 'Swipe to see the whole demo' : 'Geser untuk melihat seluruh demo'}
+                >
+                  <ModuleMiniDashboard code={code} />
+                </DemoScroller>
               </div>
             </div>
           </div>

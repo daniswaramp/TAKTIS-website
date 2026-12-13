@@ -36,6 +36,7 @@ export function SectorPreview() {
             value={selectedId}
             onChange={handleSelect}
             ariaLabel={copy.homeTitle}
+            phoneColumns={1}
             options={homeSectors.map((sec) => ({ id: sec.id, label: sec.name }))}
           />
         </div>
