@@ -34,10 +34,26 @@ export function ContentOverrideProvider({ value, children }: { value: Partial<Co
   return <OverrideCtx.Provider value={value}>{children}</OverrideCtx.Provider>;
 }
 
+/** The block just under the header that the reader is looking at, with its place on screen. */
+function readingAnchor(): { el: Element; top: number } | null {
+  if (typeof document === 'undefined' || typeof document.elementFromPoint !== 'function') return null;
+  if (window.scrollY < 1) return null;
+  const header = document.querySelector('header');
+  const y = Math.min(window.innerHeight - 1, (header?.getBoundingClientRect().bottom ?? 64) + 24);
+  let el = document.elementFromPoint(window.innerWidth / 2, y);
+  // Climb out of inline text so the anchor is a block whose top we can track.
+  while (el && el.parentElement && el.getBoundingClientRect().height < 8) el = el.parentElement;
+  if (!el || el === document.body || el === document.documentElement || header?.contains(el)) return null;
+  return { el, top: el.getBoundingClientRect().top };
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('id');
   // Set by a user's switch, so the soft fade runs only then and not for a saved choice on load.
   const swapRef = useRef(false);
+  // What the reader is looking at when they switch, so it stays at the same spot on screen
+  // even though the new words make blocks above it taller or shorter.
+  const anchorRef = useRef<{ el: Element; top: number } | null>(null);
 
   // Pre-rendered HTML is Indonesian; a saved choice is applied after hydration.
   useEffect(() => {
@@ -52,6 +68,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
   // re-mounted. A full-page view transition used to freeze the page while it snapshotted and
   // re-rendered everything; now the new words just settle in with a short fade.
   useIsoLayoutEffect(() => {
+    const anchor = anchorRef.current;
+    anchorRef.current = null;
+    if (anchor && anchor.el.isConnected) {
+      const shift = anchor.el.getBoundingClientRect().top - anchor.top;
+      if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+    document.documentElement.style.removeProperty('overflow-anchor');
     if (!swapRef.current) return;
     swapRef.current = false;
     const root = document.documentElement;
@@ -79,6 +102,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
         (window as Window & { __triggerTopoRipple?: (rx: number, ry: number) => void }).__triggerTopoRipple?.(x, y);
       }
       swapRef.current = soft;
+      anchorRef.current = readingAnchor();
+      if (anchorRef.current) document.documentElement.style.setProperty('overflow-anchor', 'none');
       // A transition render keeps the page responsive on slow phones: React can yield between
       // components instead of blocking the main thread for the whole page at once.
       startTransition(() => setLangState(l));
