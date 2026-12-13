@@ -168,6 +168,12 @@ export async function triggerRouteMorph({
     if (targetTitle) targetTitle.style.viewTransitionName = '';
     root.style.removeProperty('--vt-radius-from');
     root.style.removeProperty('--vt-radius-to');
+    // While the morph runs, CSS holds .panel-enter at `animation: none`. Dropping that rule would
+    // start the entrance fade from opacity 0 on a page that is already showing, which reads as a
+    // blink just after the card lands. Mark the panels as entered so they stay put.
+    document.querySelectorAll<HTMLElement>('.panel-enter').forEach((el) => {
+      el.setAttribute('data-entered', '');
+    });
     if (root.dataset.vt === 'morph') {
       delete root.dataset.vt;
     }

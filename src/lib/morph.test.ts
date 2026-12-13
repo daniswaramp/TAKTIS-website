@@ -77,4 +77,27 @@ describe('triggerRouteMorph', () => {
     expect(start).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith('/solusi/fnb-retail');
   });
+
+  it('marks the new page entrance panels as entered, so they do not fade in again after the morph', async () => {
+    window.history.replaceState(null, '', '/solusi');
+    const source = card('sector-fnb-retail');
+    document.body.appendChild(source);
+    vtDoc().startViewTransition = (cb: () => Promise<void>) => {
+      const done = cb();
+      return { updateCallbackDone: done, ready: done, finished: done, skipTransition: () => {} };
+    };
+    const navigate = vi.fn((to: string) => {
+      window.history.pushState(null, '', to);
+      source.remove();
+      const section = document.createElement('section');
+      section.className = 'panel-enter';
+      section.appendChild(card('sector-fnb-retail'));
+      document.body.appendChild(section);
+    }) as unknown as NavigateFunction;
+
+    await triggerRouteMorph({ sourceEl: source, targetKey: 'sector-fnb-retail', to: '/solusi/fnb-retail', navigate });
+
+    expect(document.documentElement.dataset.vt).toBeUndefined();
+    expect(document.querySelector<HTMLElement>('section.panel-enter')?.hasAttribute('data-entered')).toBe(true);
+  });
 });
