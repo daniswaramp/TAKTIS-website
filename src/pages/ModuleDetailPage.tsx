@@ -74,8 +74,8 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
             })}
           </div>
 
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-6 lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
               <div
                 ref={detailCardRef}
                 data-morph-target={`module-${code}`}
@@ -98,7 +98,7 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                 >
                   {mTitle}
                 </h1>
-                <p className="text-sm leading-relaxed text-bodyText sm:text-base">{mSubtitle}</p>
+                <p className="text-balance text-sm leading-relaxed text-bodyText sm:text-base">{mSubtitle}</p>
               </div>
 
               <ul className="space-y-3 px-1">
@@ -131,7 +131,7 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div
                 id="module-demo-root"
                 data-mod-root={code}
