@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { prefersLightMotion } from '../lib/morph';
+import { topoFrameDelay, topoIsSettled } from '../lib/topoSchedule';
 
 export function TopographyBackground() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -31,6 +33,9 @@ export function TopographyBackground() {
     };
 
     const ripples: { x: number; y: number; start: number }[] = [];
+    const light = prefersLightMotion();
+    // Set once the draw loop exists: brings an idle (slowed) loop back to full speed at once.
+    let wake: () => void = () => {};
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, lift: 0, targetLift: 0 };
 
     const win = window as Window & {
@@ -43,6 +48,7 @@ export function TopographyBackground() {
       if (isReduced()) return;
       ripples.push({ x: rx, y: ry, start: performance.now() });
       if (ripples.length > 4) ripples.shift();
+      wake();
     };
     readLineColor();
 
@@ -50,14 +56,17 @@ export function TopographyBackground() {
       pointer.tx = e.clientX;
       pointer.ty = e.clientY;
       pointer.targetLift = 1;
+      wake();
     };
     const onPointerLeave = () => {
       pointer.targetLift = 0;
+      wake();
     };
     const onPointerDown = (e: PointerEvent) => {
       if (isReduced()) return;
       ripples.push({ x: e.clientX, y: e.clientY, start: performance.now() });
       if (ripples.length > 4) ripples.shift();
+      wake();
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -92,6 +101,19 @@ export function TopographyBackground() {
     let rafId = 0;
     let pausedUntil = 0;
     let pauseTimerId: ReturnType<typeof setTimeout> | null = null;
+    // While nothing but the slow drift moves, the loop waits on this timer between draws.
+    let idleTimerId: ReturnType<typeof setTimeout> | null = null;
+    const clearIdle = () => {
+      if (idleTimerId !== null) {
+        clearTimeout(idleTimerId);
+        idleTimerId = null;
+      }
+    };
+    const stopLoop = () => {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      clearIdle();
+    };
     let resumeLoop: (() => void) | null = null;
     const startTime = performance.now();
 
@@ -101,8 +123,7 @@ export function TopographyBackground() {
       if (!active || ms <= 0) return;
       const now = performance.now();
       pausedUntil = Math.max(pausedUntil, now + ms);
-      cancelAnimationFrame(rafId);
-      rafId = 0;
+      stopLoop();
       if (pauseTimerId !== null) clearTimeout(pauseTimerId);
       pauseTimerId = setTimeout(() => {
         pauseTimerId = null;
@@ -115,17 +136,29 @@ export function TopographyBackground() {
     const onVisibility = () => {
       if (!active) return;
       if (document.hidden) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
+        stopLoop();
       } else if (!isReduced() && !isPaused()) {
         resumeLoop?.();
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
 
+    // The line colour follows the theme. Read it when the theme class changes and once the
+    // wrapper's colour transition ends, instead of reading pixels back every half second.
+    const onThemeChange = () => {
+      readLineColor();
+      wake();
+    };
+    const themeObserver =
+      typeof MutationObserver === 'function' ? new MutationObserver(onThemeChange) : null;
+    themeObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    wrap.addEventListener('transitionend', onThemeChange);
+
     const cleanupCommon = () => {
       active = false;
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      themeObserver?.disconnect();
+      wrap.removeEventListener('transitionend', onThemeChange);
       if (pauseTimerId !== null) {
         clearTimeout(pauseTimerId);
         pauseTimerId = null;
@@ -234,12 +267,11 @@ export function TopographyBackground() {
       const uPointer = gl.getUniformLocation(prog, 'u_pointer');
       const uRipples = gl.getUniformLocation(prog, 'u_ripples');
 
-      let frameCount = 0;
+      const ripData = new Float32Array(16);
       const renderGL = (now: number) => {
+        rafId = 0;
         if (!gl || !active) return;
         if (pausedUntil > 0 && isPaused(now)) return;
-        if (frameCount % 30 === 0) readLineColor();
-        frameCount++;
 
         if (pointer.x < -5000 && pointer.tx > -5000) {
           pointer.x = pointer.tx;
@@ -253,12 +285,14 @@ export function TopographyBackground() {
         const bloomT = Math.min(1, elapsed / 1800);
         const bloom = 1 - Math.pow(1 - bloomT, 3);
 
-        const ripData = new Float32Array(16);
+        ripData.fill(0);
+        let ripplesActive = false;
         for (let i = 0; i < 4; i++) {
           const r = ripples[i];
           if (r) {
             const p = (now - r.start) / 2600;
             if (p < 1) {
+              ripplesActive = true;
               ripData[i * 4] = r.x;
               ripData[i * 4 + 1] = r.y;
               ripData[i * 4 + 2] = p;
@@ -278,13 +312,34 @@ export function TopographyBackground() {
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         if (active && !isReduced() && !isPaused()) {
-          rafId = requestAnimationFrame(renderGL);
+          const settled = topoIsSettled({
+            x: pointer.x,
+            y: pointer.y,
+            tx: pointer.tx,
+            ty: pointer.ty,
+            lift: pointer.lift,
+            targetLift: pointer.targetLift,
+            ripplesActive,
+            bloom,
+          });
+          const delay = topoFrameDelay(settled, light);
+          if (delay === 0) {
+            rafId = requestAnimationFrame(renderGL);
+          } else {
+            idleTimerId = setTimeout(() => {
+              idleTimerId = null;
+              rafId = requestAnimationFrame(renderGL);
+            }, delay);
+          }
         }
       };
 
       resumeLoop = () => {
-        cancelAnimationFrame(rafId);
+        stopLoop();
         rafId = requestAnimationFrame(renderGL);
+      };
+      wake = () => {
+        if (idleTimerId !== null && active && !isReduced() && !isPaused()) resumeLoop?.();
       };
       renderGL(performance.now());
       return cleanupCommon;
@@ -360,11 +415,15 @@ export function TopographyBackground() {
         }
         ctx.restore();
         if (active && !isReduced() && !isPaused()) {
-          rafId = requestAnimationFrame(draw2D);
+          // The fallback has no pointer glow or ripples, only the slow drift.
+          idleTimerId = setTimeout(() => {
+            idleTimerId = null;
+            rafId = requestAnimationFrame(draw2D);
+          }, topoFrameDelay(true, light));
         }
       };
       resumeLoop = () => {
-        cancelAnimationFrame(rafId);
+        stopLoop();
         rafId = requestAnimationFrame(draw2D);
       };
       draw2D(performance.now());

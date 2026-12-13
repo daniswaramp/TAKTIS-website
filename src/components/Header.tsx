@@ -213,12 +213,12 @@ export function Header() {
         scrolled ? 'glass-surface is-scrolled border-hairline' : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
-        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="flex min-h-[44px] items-center md:justify-self-start">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="flex min-h-[44px] items-center lg:justify-self-start">
           <TaktisWordmark className="h-8 w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex md:justify-self-center" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-7 lg:flex lg:justify-self-center" aria-label="Navigasi utama">
           {navItems.map((item) => (
             <NavLink
               key={item.id}
@@ -236,13 +236,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5 md:justify-self-end">
+        <div className="flex items-center gap-2.5 lg:justify-self-end">
           <button
             id="lang-toggle-btn"
             type="button"
             aria-label={lang === 'id' ? 'English' : 'Bahasa Indonesia'}
             onClick={(e) => setLang(lang === 'id' ? 'en' : 'id', e.currentTarget)}
-            className="btn-tactile hidden h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 font-mono text-xs font-medium text-foreground shadow-ambient transition-colors hover-surface md:inline-flex"
+            className="btn-tactile hidden h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 font-mono text-xs font-medium text-foreground shadow-ambient transition-colors hover-surface lg:inline-flex"
           >
             {lang === 'en' ? 'EN' : 'ID'}
           </button>
@@ -272,8 +272,8 @@ export function Header() {
                 navigate,
               });
             }}
-            className={`btn-tactile hidden min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-medium text-accentForeground shadow-ambient hover-accent md:inline-flex ${
-              ctaHidden ? 'cta-docked-hidden' : 'md:min-w-[168px]'
+            className={`btn-tactile hidden min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-medium text-accentForeground shadow-ambient hover-accent lg:inline-flex ${
+              ctaHidden ? 'cta-docked-hidden' : 'lg:min-w-[168px]'
             }`}
           >
             {c.ui.menuCta}
@@ -285,7 +285,7 @@ export function Header() {
             aria-expanded={menuShown}
             aria-controls="mobile-menu-panel"
             onClick={() => (menuShown ? closeMenu() : setOpen(true))}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-foreground hover-surface md:hidden"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-foreground hover-surface lg:hidden"
           >
             <MenuToggleIcon open={menuShown} className="h-6 w-6" />
           </button>
@@ -296,7 +296,7 @@ export function Header() {
         <div
           id="mobile-menu-panel"
           data-closing={closing ? 'true' : undefined}
-          className={`fixed inset-0 z-50 md:hidden ${closing ? 'pointer-events-none' : ''}`}
+          className={`fixed inset-0 z-50 lg:hidden ${closing ? 'pointer-events-none' : ''}`}
         >
           <div
             className={`fixed inset-0 bg-background/85 backdrop-blur-md ${closing ? 'menu-backdrop-exit' : 'menu-backdrop-enter'}`}
