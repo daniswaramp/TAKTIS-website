@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -21,6 +21,7 @@ export function SegmentedControl<T extends string>({
   ariaLabel,
   className = '',
   buttonClassName = 'min-h-[40px] rounded-lg px-4 py-1.5 text-sm',
+  phoneColumns,
 }: {
   options: readonly SegmentedOption<T>[];
   value: T;
@@ -28,6 +29,8 @@ export function SegmentedControl<T extends string>({
   ariaLabel?: string;
   className?: string;
   buttonClassName?: string;
+  /** Below 640px, lay the options out as an even full-width grid with this many columns. */
+  phoneColumns?: number;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Map<T, HTMLButtonElement>>(new Map());
@@ -75,7 +78,13 @@ export function SegmentedControl<T extends string>({
   }, [updateIndicator]);
 
   return (
-    <div ref={wrapRef} role="group" aria-label={ariaLabel} className={`segmented flex-wrap ${className}`}>
+    <div
+      ref={wrapRef}
+      role="group"
+      aria-label={ariaLabel}
+      className={`segmented flex-wrap ${phoneColumns ? 'segmented-grid' : ''} ${className}`}
+      style={phoneColumns ? ({ '--seg-cols': phoneColumns } as CSSProperties) : undefined}
+    >
       <div
         className={`segmented-indicator ${ready ? '' : 'is-instant'}`}
         aria-hidden="true"

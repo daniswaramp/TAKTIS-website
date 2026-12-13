@@ -47,6 +47,7 @@ export function SolusiPage() {
               value={group}
               onChange={handleGroupChange}
               ariaLabel={s.solusiTitle}
+              phoneColumns={2}
               options={GROUPS.map((g) => ({
                 id: g,
                 label: g === 'semua' ? (lang === 'en' ? 'All' : 'Semua') : s.groups[g],
