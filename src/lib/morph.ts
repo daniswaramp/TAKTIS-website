@@ -53,6 +53,26 @@ async function waitForTarget(
   }
 }
 
+type LowEndNavigator = Navigator & {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+};
+
+/**
+ * Devices that asked to save data or report little memory or few cores skip the morph and change
+ * page at once: a view transition snapshots the whole page, which is what stutters on them.
+ */
+export function prefersLightMotion(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const nav = navigator as LowEndNavigator;
+  if (nav.connection?.saveData) return true;
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 2) return true;
+  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 2) {
+    return true;
+  }
+  return false;
+}
+
 export interface TriggerRouteMorphOptions {
   sourceEl: HTMLElement | null;
   targetKey: string;
@@ -86,6 +106,7 @@ export async function triggerRouteMorph({
 
   if (
     prefersReduced ||
+    prefersLightMotion() ||
     !sourceEl ||
     !sourceEl.isConnected ||
     !targetKey ||
@@ -164,9 +185,9 @@ export async function triggerRouteMorph({
         navigated = true;
         navigate(to);
       });
-      // On the pre-rendered site every route has an async static-data loader, so the new page
-      // commits a few ticks (or one network fetch) after navigate(), not inside flushSync. Wait for
-      // it with timers: requestAnimationFrame does not run while a view transition holds rendering.
+      // The new page normally renders inside flushSync (main.tsx drops vite-react-ssg's empty
+      // static loaders). If a route ever commits later, wait for it with timers:
+      // requestAnimationFrame does not run while a view transition holds rendering.
       targetEl = await waitForTarget(selector, sourceEl, toPath);
       window.scrollTo?.({ top: 0, left: 0, behavior: 'instant' });
       if (targetEl) {

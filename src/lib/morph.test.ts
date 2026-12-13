@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NavigateFunction } from 'react-router-dom';
 import { triggerRouteMorph } from './morph';
 
@@ -17,7 +17,12 @@ function card(key: string) {
 type VtDoc = { startViewTransition?: unknown };
 const vtDoc = () => document as unknown as VtDoc;
 
+beforeEach(() => {
+  vi.spyOn(navigator, 'hardwareConcurrency', 'get').mockReturnValue(8);
+});
+
 afterEach(() => {
+  vi.restoreAllMocks();
   document.body.innerHTML = '';
   delete vtDoc().startViewTransition;
   window.history.replaceState(null, '', '/');
@@ -57,5 +62,19 @@ describe('triggerRouteMorph', () => {
     // Names and the morph flag are cleared once the transition ends.
     expect(document.documentElement.dataset.vt).toBeUndefined();
     expect(document.querySelector<HTMLElement>('[data-morph-target]')?.style.viewTransitionName).toBe('');
+  });
+
+  it('changes page at once on a low-end device instead of morphing', async () => {
+    vi.spyOn(navigator, 'hardwareConcurrency', 'get').mockReturnValue(2);
+    const source = card('sector-fnb-retail');
+    document.body.appendChild(source);
+    const start = vi.fn();
+    vtDoc().startViewTransition = start;
+    const navigate = vi.fn() as unknown as NavigateFunction;
+
+    await triggerRouteMorph({ sourceEl: source, targetKey: 'sector-fnb-retail', to: '/solusi/fnb-retail', navigate });
+
+    expect(start).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith('/solusi/fnb-retail');
   });
 });

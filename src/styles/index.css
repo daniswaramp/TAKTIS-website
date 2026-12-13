@@ -358,12 +358,15 @@ html[data-vt='morph'] header {
     opacity: 1;
   }
 }
+/* No-dip cross-fades: the outgoing layer stays fully opaque underneath while the incoming one
+   fades in on top. Fading both at once (with normal blending) lets the background show through
+   mid-way, which reads as a blink. Opacity only, so it stays on the compositor. */
 :root[data-vt='morph']::view-transition-old(root) {
-  animation: vtFadeOut 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-new(root) {
-  animation: vtFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+  animation: vtFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-group(morph-card) {
@@ -396,10 +399,10 @@ html[data-vt='morph'] header {
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-old(morph-card) {
-  animation: vtFadeOut 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
 }
 :root[data-vt='morph']::view-transition-new(morph-card) {
-  animation: vtFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  animation: vtFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Shared title: the card's heading flies as its own layer, so it slides and resizes
@@ -414,10 +417,10 @@ html[data-vt='morph'] header {
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-old(morph-title) {
-  animation: vtFadeOut 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: vtFadeOut 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 :root[data-vt='morph']::view-transition-new(morph-title) {
-  animation: vtFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  animation: vtFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Plain page changes (React Router links with viewTransition; morph and wave set data-vt and
