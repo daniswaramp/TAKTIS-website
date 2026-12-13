@@ -12,13 +12,15 @@ type DataRoute = Parameters<CreateBrowserRouter>[0][number];
  */
 export function routesWithOwnLoaders(routes: readonly { id?: string; loader?: unknown; children?: unknown }[]) {
   const ids = new Set<string>();
-  const walk = (list: readonly { id?: string; loader?: unknown; children?: unknown }[]) => {
-    for (const r of list) {
-      if (r.loader && r.id) ids.add(r.id);
-      if (Array.isArray(r.children)) walk(r.children);
-    }
+  // Same id scheme as vite-react-ssg's convertRoutesToDataRoutes: an explicit id, else the tree path.
+  const walk = (list: readonly { id?: string; loader?: unknown; children?: unknown }[], parent: string[]) => {
+    list.forEach((r, i) => {
+      const path = [...parent, String(i)];
+      if (r.loader) ids.add(typeof r.id === 'string' ? r.id : path.join('-'));
+      if (Array.isArray(r.children)) walk(r.children, path);
+    });
   };
-  walk(routes);
+  walk(routes, []);
   return ids;
 }
 
@@ -35,5 +37,8 @@ export function stripStaticLoaders(routes: DataRoute[], keep: Set<string>): Data
 export function makeCreateRouter(
   appRoutes: readonly { id?: string; loader?: unknown; children?: unknown }[],
 ): CreateBrowserRouter {
-  return (routes, opts) => createBrowserRouter(stripStaticLoaders(routes, routesWithOwnLoaders(appRoutes)), opts);
+  // Snapshot now: vite-react-ssg later writes `id` and its wrapper `loader` onto these same route
+  // objects before it calls the factory, so a lazy look would see a loader on every route.
+  const keep = routesWithOwnLoaders(appRoutes);
+  return (routes, opts) => createBrowserRouter(stripStaticLoaders(routes, keep), opts);
 }
