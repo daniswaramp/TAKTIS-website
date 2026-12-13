@@ -1,0 +1,118 @@
+/* Original TAKTIS Light Mode Palette (from src/styles/tokens.ts) */
+:root {
+  color-scheme: light;
+  --bg: #F8FAFC;              /* canvas */
+  --surface: #FFFFFF;         /* white */
+  --surface-raised: #FFFFFF;
+  --surface-tint: #F1F5F9;    /* slateTint */
+  --fg-strong: #0C2C49;       /* deepNavy */
+  --fg-navy: #133C61;         /* navy */
+  --fg-body: #475569;         /* body */
+  --fg-muted: #64748B;        /* muted */
+  --fg-subtle: #64748B;
+  --border: #CBD5E1;          /* border */
+  --accent: #1C737F;          /* logoTeal */
+  --accent-hover: #0D9488;    /* accentTeal */
+  --accent-bright: #14B8A6;   /* brightTeal */
+  --accent-fg: #FFFFFF;
+  --topo-bg: radial-gradient(ellipse at center, #F8FAFC 0%, #F1F5F9 100%);
+  --topo-line: #64748B;
+  --topo-opacity: 0.24;
+  --pill-bg: #FFFFFF;
+  --card-border: transparent;
+  --glass-bg: rgba(248, 250, 252, 0.78);
+  --status-sync-bg: rgba(13, 148, 136, 0.12);
+  --status-sync-fg: #0F766E;
+  --status-miss-bg: rgba(217, 119, 6, 0.12);
+  --status-miss-fg: #B45309;
+  --check-fg: #0D9488;
+  --shadow-ambient: 0 1px 2px rgba(12, 44, 73, 0.06), 0 8px 24px -6px rgba(12, 44, 73, 0.08);
+  --shadow-elevated: 0 2px 6px rgba(12, 44, 73, 0.06), 0 18px 40px -12px rgba(12, 44, 73, 0.12);
+}
+
+/* Dark Mode Derived from Original TAKTIS Deep Navy (#0C2C49) & Teal (#1C737F / #14B8A6) */
+html.dark {
+  color-scheme: dark;
+  --bg: #07131F;
+  --surface: #0A0A0A;
+  --surface-raised: #0A0A0A;
+  --surface-tint: #0E1F33;
+  --fg-strong: #F8FAFC;
+  --fg-navy: #E2E8F0;
+  --fg-body: #CBD5E1;
+  --fg-muted: #94A3B8;
+  --fg-subtle: #64748B;
+  --border: #1B3B59;
+  --accent: #0D9488;
+  --accent-hover: #14B8A6;
+  --accent-bright: #2DD4BF;
+  --accent-fg: #FFFFFF;
+  --topo-bg: radial-gradient(ellipse at center, #0C2033 0%, #07131F 100%);
+  --topo-line: #5EEAD4;
+  --topo-opacity: 0.16;
+  --pill-bg: #112B44;
+  --card-border: #1B3B59;
+  --glass-bg: rgba(7, 19, 31, 0.76);
+  --status-sync-bg: rgba(20, 184, 166, 0.16);
+  --status-sync-fg: #5EEAD4;
+  --status-miss-bg: rgba(245, 158, 11, 0.16);
+  --status-miss-fg: #FCD34D;
+  --check-fg: #2DD4BF;
+  --shadow-ambient: 0 2px 6px rgba(3, 10, 18, 0.35), 0 12px 32px -8px rgba(3, 10, 18, 0.45);
+  --shadow-elevated: 0 4px 10px rgba(3, 10, 18, 0.4), 0 20px 44px -12px rgba(3, 10, 18, 0.55), inset 0 1px 0 rgba(203, 213, 225, 0.08);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg-body);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease-out, color 220ms ease-out;
+}
+
+/* 21st.dev @skyleen77/components/backgrounds-topography */
+.topo-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--topo-bg);
+  color: var(--topo-line);
+  transition: background 240ms ease-out, color 240ms ease-out;
+}
+
+#topo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--topo-opacity);
+  transition: opacity 240ms ease-out;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Concentric radius: outer 20px, padding 10-12px -> inner 10px */
+.outer-squircle {
+  border-radius: 20px;
+}
+.inner-squircle {
+  border-radius: 10px;
+}
+
+/* Phosphor icon alignment */
+.ph-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
