@@ -26,12 +26,16 @@ export function Contact() {
         </div>
 
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+          <div className="lg:order-2 lg:col-span-7">
+            <ContactForm />
+          </div>
+
+          <div className="space-y-6 lg:order-1 lg:col-span-5">
             <div>
               <h2 className="mb-1 text-base font-semibold text-foreground">{contact.whatsappTitle}</h2>
               <p className="mb-3 text-sm text-muted">{contact.whatsappHint}</p>
               <div className="flex flex-wrap gap-3">
-                {options.map((o, i) => (
+                {options.map((o) => (
                   <a
                     key={o.id}
                     href={o.href}
@@ -39,11 +43,7 @@ export function Contact() {
                     rel="noopener noreferrer"
                     aria-label={o.label}
                     onClick={() => track(event[o.id], { where: 'contact' })}
-                    className={`btn-tactile inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-medium ${
-                      i === 0
-                        ? 'bg-accent text-accentForeground shadow-ambient hover-accent'
-                        : 'border border-hairline bg-surface text-foreground shadow-ambient hover-surface'
-                    }`}
+                    className="btn-tactile inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-7 py-2.5 text-sm font-medium text-foreground shadow-ambient hover-surface"
                   >
                     {o.id === 'whatsapp' && <BrandIcon id="whatsapp" className="h-4 w-4 shrink-0" />}
                     {o.label}
@@ -56,10 +56,6 @@ export function Contact() {
               <h2 className="mb-1 text-base font-semibold text-foreground">{contact.privacyTitle}</h2>
               <p className="text-sm leading-relaxed text-bodyText">{contact.privacyNote}</p>
             </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <ContactForm />
           </div>
         </div>
       </div>

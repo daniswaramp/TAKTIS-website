@@ -77,7 +77,7 @@ export const contentEn: Content = {
   },
   cta: {
     title: 'Ready to tidy up the process that bothers you most?',
-    text: 'Your first consultation is free. Tell us about it on WhatsApp or through the form, and we will see which part is best to automate first.',
+    text: 'Your first consultation is free. Tell us about it through the form or on WhatsApp, and we will see which part is best to automate first.',
     secondary: 'Send a question',
   },
   hero: {
@@ -647,7 +647,7 @@ export const contentEn: Content = {
     title: "Let's talk about your business",
     lede: 'Your first consultation is free. Pick whichever way suits you best, everything reaches us directly.',
     whatsappTitle: 'Chat via WhatsApp',
-    whatsappHint: 'The fastest way to tell us about your business process.',
+    whatsappHint: 'If you would rather chat, tell us about your business process here.',
     privacyTitle: 'Your data privacy',
     privacyNote: 'What you send is used only to respond to your request and is never shared with others.',
     labels: { whatsapp: 'Chat via WhatsApp', booking: 'Book a Free Consultation', form: 'Fill in the Form' },

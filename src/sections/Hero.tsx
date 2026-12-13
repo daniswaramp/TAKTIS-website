@@ -37,21 +37,10 @@ export function Hero() {
         </p>
 
         <div className="mb-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {waOption && (
-            <a
-              href={waOption.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(event[waOption.id], { where: 'hero' })}
-              className="btn-tactile hover-accent inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-2.5 text-base font-medium text-accentForeground shadow-ambient sm:w-auto"
-            >
-              <BrandIcon id="whatsapp" className="h-[18px] w-[18px] shrink-0" />
-              {hero.ctaPrimary}
-            </a>
-          )}
           <Link
             id="hero-cta-secondary"
             to="/kontak"
+            data-cta-primary
             data-morph-cta="konsultasi-cta"
             data-morph-title
             onClick={(e) => {
@@ -64,10 +53,22 @@ export function Hero() {
                 navigate,
               });
             }}
-            className="btn-tactile hover-surface inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-hairline bg-surface px-8 py-2.5 text-base font-medium text-foreground shadow-ambient sm:w-auto"
+            className="btn-tactile hover-accent inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-8 py-2.5 text-base font-medium text-accentForeground shadow-ambient sm:w-auto"
           >
             {hero.ctaSecondary}
           </Link>
+          {waOption && (
+            <a
+              href={waOption.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track(event[waOption.id], { where: 'hero' })}
+              className="btn-tactile hover-surface inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-8 py-2.5 text-base font-medium text-foreground shadow-ambient sm:w-auto"
+            >
+              <BrandIcon id="whatsapp" className="h-[18px] w-[18px] shrink-0" />
+              {hero.ctaPrimary}
+            </a>
+          )}
         </div>
 
         <p className="text-xs text-muted">{hero.note}</p>

@@ -28,7 +28,7 @@ describe('CtaBar', () => {
     expect(screen.getByText(content.cta.text)).toBeInTheDocument();
   });
 
-  it('offers WhatsApp (safe link, logo, tracked) as the main action', () => {
+  it('offers WhatsApp (safe link, logo, tracked) as the second action', () => {
     setup();
     const wa = screen.getByRole('link', { name: content.contact.labels.whatsapp });
     expect(wa.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/6287870851641\?text=/);
@@ -39,9 +39,15 @@ describe('CtaBar', () => {
     expect(track).toHaveBeenCalledWith('whatsapp_clicked', { where: 'cta' });
   });
 
-  it('offers the question form on the contact page as the second action', () => {
+  it('makes the question form on the contact page the main action, ahead of WhatsApp', () => {
     setup();
-    expect(screen.getByRole('link', { name: content.cta.secondary })).toHaveAttribute('href', '/kontak');
+    const consult = screen.getByRole('link', { name: content.cta.secondary });
+    expect(consult).toHaveAttribute('href', '/kontak');
+    expect(consult).toHaveAttribute('data-cta-primary');
+    const wa = screen.getByRole('link', { name: content.contact.labels.whatsapp });
+    expect(wa).not.toHaveAttribute('data-cta-primary');
+    const links = screen.getAllByRole('link');
+    expect(links.indexOf(consult)).toBeLessThan(links.indexOf(wa));
   });
 
   it("swaps in a page's own WhatsApp button so the page shows only one", () => {
