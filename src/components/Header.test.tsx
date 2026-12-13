@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from '../content';
@@ -184,5 +184,23 @@ describe('Header', () => {
     fireEvent.scroll(window);
     expect(header).toHaveClass('is-scrolled');
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+  });
+
+  it('morphs the menu icon and keeps the panel while it animates closed', () => {
+    setup();
+    const btn = screen.getByRole('button', { name: content.ui.menu });
+    const icon = btn.querySelector('.menu-toggle-icon')!;
+    expect(icon).toHaveAttribute('data-open', 'false');
+    fireEvent.click(btn);
+    expect(icon).toHaveAttribute('data-open', 'true');
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole('button', { name: content.ui.menuClose }));
+    expect(btn).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('mobile-menu-panel')).toHaveAttribute('data-closing', 'true');
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(document.getElementById('mobile-menu-panel')).toBeNull();
+    vi.useRealTimers();
   });
 });

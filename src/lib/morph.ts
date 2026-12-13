@@ -14,6 +14,18 @@ type ViewTransitionDocument = Document & {
 
 let activeCleanup: (() => void) | null = null;
 
+/** The title inside a morphing card; it flies as its own layer so the text glides instead of stretching. */
+function findTitle(el: HTMLElement | null): HTMLElement | null {
+  return el?.querySelector<HTMLElement>('[data-morph-title]') ?? null;
+}
+
+/** Corner radius as drawn, so a pill (9999px) morphs from half its height instead of from 9999px. */
+function visibleRadius(el: HTMLElement, rect: DOMRect): string {
+  const raw = parseFloat(getComputedStyle(el).borderTopLeftRadius || '0');
+  const r = Math.min(Number.isFinite(raw) ? raw : 0, rect.height / 2, rect.width / 2);
+  return `${Math.max(0, Math.round(r * 10) / 10)}px`;
+}
+
 export interface TriggerRouteMorphOptions {
   sourceEl: HTMLElement | null;
   targetKey: string;
@@ -77,9 +89,14 @@ export async function triggerRouteMorph({
   const root = document.documentElement;
   root.dataset.vt = 'morph';
   sourceEl.style.viewTransitionName = 'morph-card';
+  const sourceTitle = findTitle(sourceEl);
+  if (sourceTitle) sourceTitle.style.viewTransitionName = 'morph-title';
+  root.style.setProperty('--vt-radius-from', visibleRadius(sourceEl, sourceRect));
+  root.style.setProperty('--vt-radius-to', root.style.getPropertyValue('--vt-radius-from'));
   (window as Window & { __pauseTopo?: (ms: number) => void }).__pauseTopo?.(460);
 
   let targetEl: HTMLElement | null = null;
+  let targetTitle: HTMLElement | null = null;
   let transition: ViewTransitionLike | null = null;
   let transitionFinished = false;
   let navigated = false;
@@ -94,9 +111,13 @@ export async function triggerRouteMorph({
       transition?.skipTransition?.();
     }
     sourceEl.style.viewTransitionName = '';
+    if (sourceTitle) sourceTitle.style.viewTransitionName = '';
     if (targetEl) {
       targetEl.style.viewTransitionName = '';
     }
+    if (targetTitle) targetTitle.style.viewTransitionName = '';
+    root.style.removeProperty('--vt-radius-from');
+    root.style.removeProperty('--vt-radius-to');
     if (root.dataset.vt === 'morph') {
       delete root.dataset.vt;
     }
@@ -109,6 +130,7 @@ export async function triggerRouteMorph({
   try {
     transition = doc.startViewTransition(async () => {
       sourceEl.style.viewTransitionName = '';
+      if (sourceTitle) sourceTitle.style.viewTransitionName = '';
       flushSync(() => {
         navigated = true;
         navigate(to);
@@ -128,6 +150,12 @@ export async function triggerRouteMorph({
           targetEl.scrollIntoView?.({ block: 'center', behavior: 'instant' as ScrollBehavior });
         }
         targetEl.style.viewTransitionName = 'morph-card';
+        root.style.setProperty('--vt-radius-to', visibleRadius(targetEl, targetEl.getBoundingClientRect()));
+        // Only pair titles when both cards have one; a lone title would just fade.
+        if (sourceTitle) {
+          targetTitle = findTitle(targetEl);
+          if (targetTitle) targetTitle.style.viewTransitionName = 'morph-title';
+        }
       }
     });
 

@@ -54,7 +54,16 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                   key={mc}
                   type="button"
                   aria-current={active ? 'page' : undefined}
-                  onClick={() => navigate(`/layanan/${mc}`)}
+                  onClick={() => {
+                    if (active) return;
+                    // The module card morphs in place into the chosen module's card.
+                    void triggerRouteMorph({
+                      sourceEl: detailCardRef.current,
+                      targetKey: `module-${mc}`,
+                      to: `/layanan/${mc}`,
+                      navigate,
+                    });
+                  }}
                   className={`module-switch-btn btn-tactile rounded-full px-3 py-1.5 font-mono text-xs transition-colors ${
                     active ? 'bg-accent font-semibold text-accentForeground' : 'bg-surfaceTint text-muted hover-text'
                   }`}

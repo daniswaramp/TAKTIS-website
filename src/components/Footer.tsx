@@ -5,7 +5,12 @@ import { legalPages, pages } from '../lib/pages';
 import { site } from '../site.config';
 import { BrandIcon } from './BrandIcon';
 import { useConsentBanner } from './ConsentBanner';
-import { TaktisWordmark } from './Icons';
+import { InstagramLogoIcon, LinkedinLogoIcon, TaktisWordmark } from './Icons';
+
+const SOCIAL_LINKS = [
+  { id: 'instagram', label: 'Instagram', Icon: InstagramLogoIcon, url: () => site.instagramUrl ?? null },
+  { id: 'linkedin', label: 'LinkedIn', Icon: LinkedinLogoIcon, url: () => site.linkedinUrl ?? null },
+] as const;
 
 const SITE_MAP_IDS = ['layanan', 'solusi', 'paket', 'studi-kasus', 'tentang', 'kontak'] as const;
 
@@ -39,6 +44,26 @@ export function Footer() {
               >
                 <BrandIcon id="whatsapp" className="h-5 w-5" />
               </a>
+              {SOCIAL_LINKS.map(({ id, label, Icon, url }) => {
+                // TODO(Danis): set instagramUrl / linkedinUrl in src/site.config.ts. Until then the
+                // icon shows but the link does nothing.
+                const href = url();
+                return (
+                  <a
+                    key={id}
+                    href={href ?? '#'}
+                    target={href ? '_blank' : undefined}
+                    rel={href ? 'noopener noreferrer' : undefined}
+                    aria-disabled={href ? undefined : true}
+                    onClick={href ? undefined : (e) => e.preventDefault()}
+                    aria-label={label}
+                    data-social={id}
+                    className="footer-social btn-tactile inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground hover-surface"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

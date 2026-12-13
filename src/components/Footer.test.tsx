@@ -58,4 +58,20 @@ describe('Footer', () => {
     fireEvent.click(screen.getByRole('button', { name: content.ui.cookieSettings }));
     expect(screen.getByRole('region', { name: content.ui.consent.aria })).toBeInTheDocument();
   });
+
+  it('shows Instagram and LinkedIn icons that do nothing until their URLs are set', () => {
+    render(
+      <MemoryRouter>
+        <ConsentProvider>
+          <Footer />
+        </ConsentProvider>
+      </MemoryRouter>,
+    );
+    ['Instagram', 'LinkedIn'].forEach((name) => {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+      expect(link).not.toHaveAttribute('target');
+      expect(fireEvent.click(link)).toBe(false);
+    });
+  });
 });
