@@ -26,6 +26,33 @@ function visibleRadius(el: HTMLElement, rect: DOMRect): string {
   return `${Math.max(0, Math.round(r * 10) / 10)}px`;
 }
 
+const TARGET_WAIT_MS = 2000;
+const TARGET_POLL_MS = 16;
+
+/** Resolves with the destination card once the route at `toPath` has rendered it, or null on timeout. */
+async function waitForTarget(
+  selector: string,
+  sourceEl: HTMLElement,
+  toPath: string,
+): Promise<HTMLElement | null> {
+  const deadline = Date.now() + TARGET_WAIT_MS;
+  let settledPolls = 0;
+  for (;;) {
+    const arrived = window.location.pathname === toPath || !sourceEl.isConnected;
+    if (arrived) {
+      const matches = Array.from(document.querySelectorAll<HTMLElement>(selector));
+      const candidate = matches.find((el) => el !== sourceEl && el.isConnected);
+      if (candidate) return candidate;
+      // React can reuse the very same card node for the next page (module chip to module chip);
+      // once the URL has changed and a render has had time to land, that node is the target.
+      if (settledPolls >= 2 && matches.includes(sourceEl)) return sourceEl;
+      settledPolls += 1;
+    }
+    if (Date.now() >= deadline) return null;
+    await new Promise<void>((r) => setTimeout(r, TARGET_POLL_MS));
+  }
+}
+
 export interface TriggerRouteMorphOptions {
   sourceEl: HTMLElement | null;
   targetKey: string;
@@ -86,6 +113,8 @@ export async function triggerRouteMorph({
     ? `[data-morph-target="${escapedKey}"][data-morph-sector="${escapedSector}"], [data-morph-target="${escapedKey}"]`
     : `[data-morph-target="${escapedKey}"]`;
 
+  const toPath = new URL(to, window.location.href).pathname;
+
   const root = document.documentElement;
   root.dataset.vt = 'morph';
   sourceEl.style.viewTransitionName = 'morph-card';
@@ -135,14 +164,10 @@ export async function triggerRouteMorph({
         navigated = true;
         navigate(to);
       });
-      for (let i = 0; i < 4; i++) {
-        const candidate = document.querySelector<HTMLElement>(selector);
-        if (candidate && candidate !== sourceEl) {
-          targetEl = candidate;
-          break;
-        }
-        await new Promise<void>((r) => requestAnimationFrame(() => r()));
-      }
+      // On the pre-rendered site every route has an async static-data loader, so the new page
+      // commits a few ticks (or one network fetch) after navigate(), not inside flushSync. Wait for
+      // it with timers: requestAnimationFrame does not run while a view transition holds rendering.
+      targetEl = await waitForTarget(selector, sourceEl, toPath);
       window.scrollTo?.({ top: 0, left: 0, behavior: 'instant' });
       if (targetEl) {
         const rect = targetEl.getBoundingClientRect();
@@ -171,10 +196,12 @@ export async function triggerRouteMorph({
       },
     );
 
+    // The safety cap starts once the new page is in, so a slow first load can't cut the morph short.
+    await Promise.resolve(transition.updateCallbackDone).catch(() => {});
     await Promise.race([
       finishedPromise,
       new Promise<void>((r) => {
-        timerId = setTimeout(r, 520);
+        timerId = setTimeout(r, 700);
       }),
     ]);
   } catch {
