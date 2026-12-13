@@ -164,6 +164,8 @@ export async function triggerRouteMorph({
   const sourceTitle = findTitle(sourceEl);
   if (sourceTitle) sourceTitle.style.viewTransitionName = 'morph-title';
   root.style.setProperty('--vt-radius-from', visibleRadius(sourceEl, sourceRect));
+  // Read now: once the new page is in, the source button may be gone from the document.
+  const sourceBg = solidBg(sourceEl);
   root.style.setProperty('--vt-radius-to', root.style.getPropertyValue('--vt-radius-from'));
   (window as Window & { __pauseTopo?: (ms: number) => void }).__pauseTopo?.(460);
 
@@ -233,7 +235,7 @@ export async function triggerRouteMorph({
         // into a blurry blob. Morph the box itself (size, corners, colour) and cross-fade contents.
         if (isReshape(sourceRect, targetRect)) {
           root.dataset.vtShape = 'reshape';
-          root.style.setProperty('--vt-bg-from', solidBg(sourceEl));
+          root.style.setProperty('--vt-bg-from', sourceBg);
           root.style.setProperty('--vt-bg-to', solidBg(targetEl));
         }
         // Only pair titles when both cards have one; a lone title would just fade.

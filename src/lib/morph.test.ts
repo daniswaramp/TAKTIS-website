@@ -130,6 +130,7 @@ describe('triggerRouteMorph', () => {
     const navigate = vi.fn((to: string) => {
       window.history.pushState(null, '', to);
       pill.remove();
+      pill.style.backgroundColor = '';
       const form = card('konsultasi-cta');
       form.style.backgroundColor = 'rgb(255, 255, 255)';
       form.getBoundingClientRect = () => ({ ...rect, width: 600, height: 640, bottom: 740, right: 600 }) as DOMRect;
