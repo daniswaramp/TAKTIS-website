@@ -42,7 +42,6 @@ export function Hero() {
             to="/kontak"
             data-cta-primary
             data-morph-cta="konsultasi-cta"
-            data-morph-title
             onClick={(e) => {
               e.preventDefault();
               track('form_clicked', { where: 'hero' });
@@ -55,7 +54,7 @@ export function Hero() {
             }}
             className="btn-tactile hover-accent inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-8 py-2.5 text-base font-medium text-accentForeground shadow-ambient sm:w-auto"
           >
-            {hero.ctaSecondary}
+            <span data-morph-title>{hero.ctaSecondary}</span>
           </Link>
           {waOption && (
             <a
