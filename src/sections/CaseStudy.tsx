@@ -1,6 +1,6 @@
 import { CheckIcon } from '../components/Icons';
-import { OpnameDemo } from '../components/OpnameDemo';
-import { useContent } from '../i18n';
+import { ModuleMiniDashboard } from '../components/ModuleMiniDashboard';
+import { useContent, useLang } from '../i18n';
 
 export function CaseStudyPreview() {
   const { caseStudy } = useContent();
@@ -49,6 +49,8 @@ export function CaseStudyPreview() {
 
 export function CaseStudy() {
   const { caseStudy } = useContent();
+  const { lang } = useLang();
+  const isEN = lang === 'en';
 
   return (
     <section id="studi-kasus" className="panel-enter py-16 md:py-24">
@@ -89,9 +91,17 @@ export function CaseStudy() {
         </div>
 
         <div className="max-w-2xl">
-          <h2 className="mb-2 text-xl font-semibold text-foreground">{caseStudy.opname.heading}</h2>
-          <p className="mb-6 text-sm text-muted">{caseStudy.opname.subheading}</p>
-          <OpnameDemo />
+          <h2 className="mb-2 text-xl font-semibold text-foreground">
+            {isEN ? 'Sample Module 01 — Warehouse & Inventory' : 'Contoh modul 01 — Gudang & Stok'}
+          </h2>
+          <p className="mb-6 text-sm text-muted">
+            {isEN
+              ? 'Try filtering by supplier or adjusting stock counts to see the warehouse health ratio.'
+              : 'Coba filter supplier atau ubah jumlah stok untuk melihat rasio kesehatan gudang.'}
+          </p>
+          <div id="studi-kasus-demo-root" className="surface-card outer-squircle p-5 shadow-elevated sm:p-6">
+            <ModuleMiniDashboard code="01" />
+          </div>
         </div>
       </div>
     </section>

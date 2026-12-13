@@ -1,8 +1,10 @@
 import { lazy, Suspense } from 'react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { Layout } from './components/Layout';
+import { MODULE_CODES } from './data/moduleDemos';
 import { CustomPage } from './pages/CustomPage';
 import { LegalPage } from './pages/LegalPages';
+import { ModuleDetailPage } from './pages/ModuleDetailPage';
 import { AboutPage, CaseStudyPage, ContactPage, HomePage, PlansPage, ServicesPage } from './pages/Pages';
 import { SectorDetailPage } from './pages/SectorDetailPage';
 import { SolusiPage } from './pages/SolusiPage';
@@ -32,6 +34,10 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, Component: HomePage },
       { path: 'layanan', Component: ServicesPage },
+      ...MODULE_CODES.map((code) => ({
+        path: `layanan/${code}`,
+        element: <ModuleDetailPage code={code} />,
+      })),
       { path: 'solusi', Component: SolusiPage },
       { path: 'solusi/fnb-retail', element: <SectorDetailPage sectorId="fnb-retail" /> },
       { path: 'solusi/manufaktur-kecil', element: <SectorDetailPage sectorId="manufaktur-kecil" /> },

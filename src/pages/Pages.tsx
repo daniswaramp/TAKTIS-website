@@ -5,6 +5,7 @@ import { CaseStudy, CaseStudyPreview } from '../sections/CaseStudy';
 import { Contact } from '../sections/Contact';
 import { Faq } from '../sections/Faq';
 import { Hero } from '../sections/Hero';
+import { HeroAnalytics } from '../sections/HeroAnalytics';
 import { HowItWorks } from '../sections/HowItWorks';
 import { Plans } from '../sections/Plans';
 import { Problem } from '../sections/Problem';
@@ -20,6 +21,7 @@ export const HomePage = () => (
       fallback={
         <>
           <Hero />
+          <HeroAnalytics />
           <Problem />
           <ServicesPreview />
           <SectorPreview />

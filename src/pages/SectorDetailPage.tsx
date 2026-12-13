@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom';
+import { useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { BrandIcon } from '../components/BrandIcon';
 import { CtaBar } from '../components/CtaBar';
 import { ArrowLeftIcon, CheckIcon } from '../components/Icons';
+import { SectorWorkflow } from '../components/SectorWorkflow';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
+import { triggerRouteMorph } from '../lib/morph';
 import type { SectorId } from '../lib/pages';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { Head } from '../seo/Head';
@@ -11,6 +14,8 @@ import { site } from '../site.config';
 
 export function SectorDetailPage({ sectorId }: { sectorId: SectorId }) {
   const c = useContent();
+  const navigate = useNavigate();
+  const detailCardRef = useRef<HTMLDivElement>(null);
   const sector = c.sectors.find((s) => s.id === sectorId) ?? c.sectors[0];
   const copy = c.sections.sectors;
   const allMods = [...c.modules, ...c.extensionModules];
@@ -23,19 +28,38 @@ export function SectorDetailPage({ sectorId }: { sectorId: SectorId }) {
         <div className="mx-auto max-w-6xl px-6">
           <Link
             to="/solusi"
-            viewTransition
+            onClick={(e) => {
+              e.preventDefault();
+              void triggerRouteMorph({
+                sourceEl: detailCardRef.current,
+                targetKey: `sector-${sector.id}`,
+                sectorId: sector.id,
+                to: '/solusi',
+                navigate,
+              });
+            }}
             className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-muted hover-text"
           >
             <ArrowLeftIcon className="h-4 w-4" />
             {copy.backToSolusi}
           </Link>
 
-          <div className="surface-card outer-squircle mb-14 max-w-4xl space-y-3 p-7 shadow-elevated sm:p-9">
-            <h1 className="text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-5xl">
+          <div
+            ref={detailCardRef}
+            data-morph-target={`sector-${sector.id}`}
+            data-morph-sector={sector.id}
+            className="surface-card outer-squircle mb-14 max-w-4xl space-y-3 p-7 shadow-elevated sm:p-9"
+          >
+            <h1
+              data-morph-title
+              className="text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-5xl"
+            >
               {sector.title}
             </h1>
             <p className="text-base text-bodyText sm:text-lg">{sector.short}</p>
           </div>
+
+          <SectorWorkflow sectorId={sector.id} />
 
           <div className="mb-16 grid gap-12 md:grid-cols-2">
             <div>

@@ -37,17 +37,22 @@ export function Faq() {
                 >
                   <span className="text-base font-medium text-foreground">{item.q}</span>
                   <PlusIcon
-                    className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-muted transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isOpen ? 'rotate-45' : ''
                     }`}
                   />
                 </button>
                 <div
                   id={`faq-panel-${idx}`}
-                  hidden={!isOpen}
-                  className="border-t border-hairline bg-surfaceTint/40 px-5 py-4"
+                  data-open={isOpen ? 'true' : 'false'}
+                  aria-hidden={!isOpen}
+                  className="faq-accordion-grid"
                 >
-                  <p className="text-sm leading-relaxed text-bodyText sm:text-base">{item.a}</p>
+                  <div className="faq-accordion-inner">
+                    <div className="border-t border-hairline bg-surfaceTint/40 px-5 py-4">
+                      <p className="text-sm leading-relaxed text-bodyText sm:text-base">{item.a}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             );

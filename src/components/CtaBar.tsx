@@ -1,12 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
 import { getContactOptions } from '../lib/contact';
+import { triggerRouteMorph } from '../lib/morph';
 import { site } from '../site.config';
 import { BrandIcon } from './BrandIcon';
 
 export function CtaBar() {
   const c = useContent();
+  const navigate = useNavigate();
   const wa = getContactOptions(site, c.contact)[0];
 
   return (
@@ -28,8 +30,20 @@ export function CtaBar() {
             {wa.label}
           </a>
           <Link
+            id="home-bottom-cta-kontak"
             to="/kontak"
-            viewTransition
+            data-bottom-cta="konsultasi-cta"
+            data-morph-cta="konsultasi-cta"
+            data-morph-title
+            onClick={(e) => {
+              e.preventDefault();
+              void triggerRouteMorph({
+                sourceEl: e.currentTarget,
+                targetKey: 'konsultasi-cta',
+                to: '/kontak',
+                navigate,
+              });
+            }}
             className="btn-tactile hover-surface inline-flex min-h-[48px] items-center justify-center rounded-full border border-hairline bg-surface px-8 py-3.5 text-base font-medium text-foreground shadow-ambient"
           >
             {c.cta.secondary}

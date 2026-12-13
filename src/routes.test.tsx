@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from './content';
 import { contentEn } from './content.en';
+import { MODULE_DEMOS_ID } from './data/moduleDemos';
 
 vi.mock('./site.config', () => ({
   site: {
@@ -36,6 +37,13 @@ const mainNav = () => screen.getByRole('navigation', { name: /utama/i });
 const expected: [string, string][] = [
   ['/', content.hero.title],
   ['/layanan', content.sections.services.title],
+  ['/layanan/01', MODULE_DEMOS_ID['01'].title],
+  ['/layanan/02', MODULE_DEMOS_ID['02'].title],
+  ['/layanan/03', MODULE_DEMOS_ID['03'].title],
+  ['/layanan/04', MODULE_DEMOS_ID['04'].title],
+  ['/layanan/05', MODULE_DEMOS_ID['05'].title],
+  ['/layanan/06', MODULE_DEMOS_ID['06'].title],
+  ['/layanan/07', MODULE_DEMOS_ID['07'].title],
   ['/solusi', content.sections.sectors.solusiTitle],
   ['/solusi/fnb-retail', content.sectors[0].title],
   ['/paket', content.sections.plans.title],

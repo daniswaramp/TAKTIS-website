@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -7,51 +7,83 @@ export type SegmentedOption<T extends string> = {
   label: string;
 };
 
+type IndicatorRect = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
 export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
   ariaLabel,
   className = '',
+  buttonClassName = 'min-h-[40px] rounded-lg px-4 py-1.5 text-sm',
 }: {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (next: T) => void;
   ariaLabel?: string;
   className?: string;
+  buttonClassName?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Map<T, HTMLButtonElement>>(new Map());
-  const [indicator, setIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const [indicator, setIndicator] = useState<IndicatorRect>({ x: 0, y: 0, width: 0, height: 0 });
+  const [ready, setReady] = useState(false);
 
-  const updateIndicator = () => {
+  const labelSignature = options.map((o) => `${o.id}:${o.label}`).join('|');
+
+  const updateIndicator = useCallback(() => {
     const activeEl = btnRefs.current.get(value);
     if (!activeEl) return;
-    setIndicator({
-      left: activeEl.offsetLeft,
-      width: activeEl.offsetWidth,
+    setIndicator((prev) => {
+      const next = {
+        x: activeEl.offsetLeft,
+        y: activeEl.offsetTop,
+        width: activeEl.offsetWidth,
+        height: activeEl.offsetHeight,
+      };
+      return prev.x === next.x && prev.y === next.y && prev.width === next.width && prev.height === next.height
+        ? prev
+        : next;
     });
-  };
+  }, [value]);
 
   useIsomorphicLayoutEffect(() => {
     updateIndicator();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, options.length]);
+  }, [updateIndicator, labelSignature]);
 
   useEffect(() => {
-    window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+    if (!ready && indicator.width > 0) {
+      const raf = requestAnimationFrame(() => setReady(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [ready, indicator.width]);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    const ro = typeof ResizeObserver !== 'undefined' && el ? new ResizeObserver(updateIndicator) : null;
+    if (ro && el) ro.observe(el);
+    window.addEventListener('resize', updateIndicator, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [updateIndicator]);
 
   return (
     <div ref={wrapRef} role="group" aria-label={ariaLabel} className={`segmented flex-wrap ${className}`}>
       <div
-        className="segmented-indicator"
+        className={`segmented-indicator ${ready ? '' : 'is-instant'}`}
         aria-hidden="true"
         style={{
+          opacity: indicator.width > 0 ? 1 : 0,
           width: indicator.width ? `${indicator.width}px` : undefined,
-          transform: `translateX(${indicator.left}px)`,
+          height: indicator.height ? `${indicator.height}px` : undefined,
+          transform: `translate3d(${indicator.x}px, ${indicator.y}px, 0)`,
         }}
       />
       {options.map((opt) => {
@@ -66,7 +98,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(opt.id)}
-            className={`btn-tactile min-h-[40px] rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`btn-tactile font-medium transition-colors ${buttonClassName} ${
               active ? 'text-foreground' : 'text-muted hover-text'
             }`}
           >

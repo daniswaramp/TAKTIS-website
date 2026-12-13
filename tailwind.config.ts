@@ -26,7 +26,7 @@ export default {
       fontFamily: {
         display: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         ambient: 'var(--shadow-ambient)',

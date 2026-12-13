@@ -1,12 +1,16 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { content, type Content } from './content';
 import { contentEn } from './content.en';
+import { runWaveTransition } from './lib/wave';
 
 export type Lang = 'id' | 'en';
 const KEY = 'taktis-lang';
 const byLang: Record<Lang, Content> = { id: content, en: contentEn };
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'id', setLang: () => {} });
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang, triggerEl?: HTMLElement | null) => void }>({
+  lang: 'id',
+  setLang: () => {},
+});
 const OverrideCtx = createContext<Partial<Content> | null>(null);
 
 export function ContentOverrideProvider({ value, children }: { value: Partial<Content>; children: ReactNode }) {
@@ -15,20 +19,41 @@ export function ContentOverrideProvider({ value, children }: { value: Partial<Co
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('id');
+  const cleanupRef = useRef<(() => void) | null>(null);
 
   // Pre-rendered HTML is Indonesian; a saved choice is applied after hydration.
   useEffect(() => {
     if (localStorage.getItem(KEY) === 'en') setLangState('en');
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const setLang = (l: Lang) => {
-    localStorage.setItem(KEY, l);
-    setLangState(l);
-  };
+  const setLang = useCallback(
+    (l: Lang, triggerEl?: HTMLElement | null) => {
+      if (l === lang) return;
+      const apply = () => {
+        try {
+          localStorage.setItem(KEY, l);
+        } catch {
+          /* ignore storage access errors */
+        }
+        document.documentElement.lang = l;
+        setLangState(l);
+      };
+      if (triggerEl) {
+        void runWaveTransition(triggerEl, apply, cleanupRef);
+      } else {
+        apply();
+      }
+    },
+    [lang],
+  );
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 

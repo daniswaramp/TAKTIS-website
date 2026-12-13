@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from '../content';
 import { LangProvider } from '../i18n';
 import { pages } from '../lib/pages';
@@ -24,6 +24,11 @@ const topPaths = pages.filter((p) => content.ui.navTopLinks.includes(p.id as (ty
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.classList.remove('dark');
+  document.documentElement.lang = 'id';
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('Header', () => {
@@ -42,14 +47,33 @@ describe('Header', () => {
     expect(current[0]).toHaveAttribute('href', '/paket');
   });
 
-  it('switches the language and persists accessibility state', () => {
+  it('switches the language via the compact desktop toggle button', () => {
     setup();
-    const group = screen.getByRole('group', { name: content.ui.switchLabel });
-    expect(group).toHaveAttribute('data-active', 'id');
-    fireEvent.click(screen.getByRole('button', { name: 'English' }));
-    expect(group).toHaveAttribute('data-active', 'en');
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute('aria-pressed', 'false');
+    const toggle = screen.getByRole('button', { name: 'English' });
+    expect(toggle).toHaveAttribute('id', 'lang-toggle-btn');
+    expect(toggle).toHaveTextContent('ID');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveTextContent('EN');
+    expect(toggle).toHaveAttribute('aria-label', 'Bahasa Indonesia');
+    expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem('taktis-lang')).toBe('en');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveTextContent('ID');
+    expect(toggle).toHaveAttribute('aria-label', 'English');
+    expect(document.documentElement.lang).toBe('id');
+  });
+
+  it('keeps the two-button language switcher inside the mobile menu', () => {
+    setup();
+    fireEvent.click(screen.getByRole('button', { name: content.ui.menu }));
+    const panel = document.getElementById('mobile-menu-panel')!;
+    const idBtn = within(panel).getByRole('button', { name: 'Bahasa Indonesia' });
+    const enBtn = within(panel).getByRole('button', { name: 'English' });
+    expect(idBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(enBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(enBtn);
+    expect(idBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(enBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('toggles dark/light mode when the theme button is clicked', () => {
@@ -64,7 +88,79 @@ describe('Header', () => {
   it('has a desktop CTA linking to /kontak', () => {
     setup();
     const cta = screen.getByRole('link', { name: content.ui.menuCta });
+    expect(cta).toHaveAttribute('id', 'header-cta-kontak');
     expect(cta).toHaveAttribute('href', '/kontak');
+    expect(cta).not.toHaveClass('cta-docked-hidden');
+  });
+
+  it('hides #header-cta-kontak on /kontak and shows it on non-home pages', () => {
+    const kontak = setup('/kontak');
+    expect(document.getElementById('header-cta-kontak')).toHaveClass('cta-docked-hidden');
+    kontak.unmount();
+
+    setup('/paket');
+    expect(document.getElementById('header-cta-kontak')).not.toHaveClass('cta-docked-hidden');
+  });
+
+  it('syncs #header-cta-kontak and #hero-cta-secondary visibility on / scroll and cleans up on unmount', () => {
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    let heroTop = 200;
+    let bottomTop = 1200;
+    let bottomBottom = 1260;
+
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      if (this.id === 'hero-cta-secondary') {
+        return { top: heroTop, bottom: heroTop + 44 } as DOMRect;
+      }
+      if (this.id === 'home-bottom-cta-kontak') {
+        return { top: bottomTop, bottom: bottomBottom } as DOMRect;
+      }
+      return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 } as DOMRect;
+    });
+
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <ThemeProvider>
+          <LangProvider>
+            <Header />
+            <a id="hero-cta-secondary" href="/kontak">
+              Hero CTA
+            </a>
+            <a id="home-bottom-cta-kontak" href="/kontak">
+              Bottom CTA
+            </a>
+          </LangProvider>
+        </ThemeProvider>
+      </MemoryRouter>,
+    );
+
+    const headerCta = container.querySelector('#header-cta-kontak')!;
+    const heroCta = container.querySelector('#hero-cta-secondary')!;
+
+    // Initial state on / with hero visible below header
+    expect(headerCta).toHaveClass('cta-docked-hidden');
+    expect(heroCta).not.toHaveClass('cta-handed-off');
+
+    // Scroll past hero CTA while bottom CTA is still below viewport
+    heroTop = 40;
+    fireEvent.scroll(window);
+    expect(headerCta).not.toHaveClass('cta-docked-hidden');
+    expect(heroCta).toHaveClass('cta-handed-off');
+
+    // Bottom CTA scrolls into view -> header CTA docks hidden again
+    bottomTop = 400;
+    bottomBottom = 460;
+    fireEvent.scroll(window);
+    expect(headerCta).toHaveClass('cta-docked-hidden');
+    expect(heroCta).toHaveClass('cta-handed-off');
+
+    unmount();
+    expect(heroCta).not.toHaveClass('cta-handed-off');
   });
 
   it('toggles the mobile menu, closes on Escape and after choosing a page', () => {

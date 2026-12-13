@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useContent, useLang, type Lang } from '../i18n';
+import { triggerCtaHandoff } from '../lib/ctaHandoff';
+import { triggerRouteMorph } from '../lib/morph';
 import { pages, type PageId } from '../lib/pages';
 import { useTheme } from '../lib/theme';
 import type { NavItem } from '../puck/defaults';
@@ -20,6 +22,11 @@ export function Header() {
   const c = useContent();
   const { lang, setLang } = useLang();
   const { toggleTheme } = useTheme();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [ctaHidden, setCtaHidden] = useState(() => location.pathname === '/kontak');
+  const headerCtaRef = useRef<HTMLAnchorElement | null>(null);
+  const prevBottomVisibleRef = useRef<boolean | null>(null);
 
   useEffect(() => {
     if (typeof fetch !== 'function') return;
@@ -48,6 +55,104 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    prevBottomVisibleRef.current = null;
+    if (location.pathname === '/kontak') {
+      setCtaHidden(true);
+      return;
+    }
+
+    let rafId = 0;
+    let handoffRafId = 0;
+    let handedOffEl: HTMLElement | null = null;
+    const isHome = location.pathname === '/';
+    const routeMountedAt = Date.now();
+
+    const cancelPendingHandoffRaf = () => {
+      if (handoffRafId) {
+        window.cancelAnimationFrame(handoffRafId);
+        handoffRafId = 0;
+      }
+    };
+
+    const sync = () => {
+      const bottomCta = document.querySelector<HTMLElement>('[data-bottom-cta], #home-bottom-cta-kontak');
+      const bottomRect = bottomCta ? bottomCta.getBoundingClientRect() : null;
+      const bottomVisible = Boolean(bottomRect && bottomRect.top < window.innerHeight - 24 && bottomRect.bottom > 68);
+
+      let showHeaderCta = !bottomVisible;
+      if (isHome) {
+        const heroCta = document.getElementById('hero-cta-secondary');
+        const heroOverlapped = heroCta ? heroCta.getBoundingClientRect().top <= 68 : true;
+        showHeaderCta = heroOverlapped && !bottomVisible;
+        if (heroCta) {
+          heroCta.classList.toggle('cta-handed-off', heroOverlapped);
+          handedOffEl = heroOverlapped ? heroCta : null;
+        }
+      }
+
+      const prevBottomVisible = prevBottomVisibleRef.current;
+      prevBottomVisibleRef.current = bottomVisible;
+
+      const inRouteMorph =
+        (typeof document !== 'undefined' && document.documentElement.dataset.vt === 'morph') ||
+        Date.now() - routeMountedAt < 650;
+      if (inRouteMorph) {
+        cancelPendingHandoffRaf();
+      }
+
+      const headerCtaEl = headerCtaRef.current;
+      if (!inRouteMorph && prevBottomVisible !== null && prevBottomVisible !== bottomVisible) {
+        cancelPendingHandoffRaf();
+        if (bottomVisible && bottomCta && headerCtaEl) {
+          const headerRect = headerCtaEl.getBoundingClientRect();
+          const targetRect = bottomCta.getBoundingClientRect();
+          if (headerRect.width > 20 && headerRect.height > 0 && targetRect.width > 0 && targetRect.height > 0) {
+            triggerCtaHandoff(headerCtaEl, bottomCta);
+          }
+        } else if (!bottomVisible && showHeaderCta && bottomCta && headerCtaEl) {
+          let handoffRan = false;
+          handoffRafId = window.requestAnimationFrame(() => {
+            handoffRan = true;
+            handoffRafId = 0;
+            const latestHeaderCta = headerCtaRef.current;
+            if (!latestHeaderCta || !bottomCta.isConnected) return;
+            const headerRect = latestHeaderCta.getBoundingClientRect();
+            const sourceRect = bottomCta.getBoundingClientRect();
+            if (headerRect.width > 20 && headerRect.height > 0 && sourceRect.width > 0 && sourceRect.height > 0) {
+              triggerCtaHandoff(bottomCta, latestHeaderCta);
+            }
+          });
+          if (handoffRan) handoffRafId = 0;
+        }
+      }
+
+      setCtaHidden(!showHeaderCta);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      let ran = false;
+      rafId = window.requestAnimationFrame(() => {
+        ran = true;
+        rafId = 0;
+        sync();
+      });
+      if (ran) rafId = 0;
+    };
+
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      cancelPendingHandoffRaf();
+      prevBottomVisibleRef.current = null;
+      handedOffEl?.classList.remove('cta-handed-off');
+      document.getElementById('hero-cta-secondary')?.classList.remove('cta-handed-off');
+    };
+  }, [location.pathname]);
+
   const navItems: NavItem[] =
     customNav ??
     TOP_NAV_IDS.map((id) => {
@@ -65,12 +170,12 @@ export function Header() {
         scrolled ? 'glass-surface is-scrolled border-hairline' : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="flex min-h-[44px] items-center">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="flex min-h-[44px] items-center md:justify-self-start">
           <TaktisWordmark className="h-8 w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-7 md:flex md:justify-self-center" aria-label="Navigasi utama">
           {navItems.map((item) => (
             <NavLink
               key={item.id}
@@ -88,43 +193,45 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <div
-            role="group"
-            aria-label={c.ui.switchLabel}
-            data-active={lang}
-            className="hidden -space-x-px rounded-lg bg-surface shadow-ambient md:inline-flex"
+        <div className="flex items-center gap-2.5 md:justify-self-end">
+          <button
+            id="lang-toggle-btn"
+            type="button"
+            aria-label={lang === 'id' ? 'English' : 'Bahasa Indonesia'}
+            onClick={(e) => setLang(lang === 'id' ? 'en' : 'id', e.currentTarget)}
+            className="btn-tactile hidden h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 font-mono text-xs font-medium text-foreground shadow-ambient transition-colors hover-surface md:inline-flex"
           >
-            {langs.map(([code, short, name], idx) => (
-              <button
-                key={code}
-                type="button"
-                aria-label={name}
-                aria-pressed={lang === code}
-                onClick={() => setLang(code)}
-                className={`relative min-h-[36px] border border-hairline px-2.5 text-xs font-medium transition-colors focus-visible:z-10 ${
-                  idx === 0 ? 'rounded-s-lg' : 'rounded-e-lg'
-                } ${lang === code ? 'bg-accent text-accentForeground' : 'text-muted hover-text hover-surface'}`}
-              >
-                {short}
-              </button>
-            ))}
-          </div>
+            {lang === 'en' ? 'EN' : 'ID'}
+          </button>
 
           <button
             type="button"
             aria-label={c.ui.themeLabel}
             onClick={(e) => toggleTheme(e.currentTarget)}
-            className="btn-tactile relative inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground shadow-ambient hover-surface"
+            className="btn-tactile relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 text-foreground shadow-ambient hover-surface"
           >
-            <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-all duration-200 dark:-rotate-90 dark:scale-0" />
-            <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-all duration-200 dark:rotate-0 dark:scale-100" />
+            <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-transform duration-200 dark:-rotate-90 dark:scale-0" />
+            <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-transform duration-200 dark:rotate-0 dark:scale-100" />
           </button>
 
           <Link
+            ref={headerCtaRef}
+            id="header-cta-kontak"
             to="/kontak"
-            viewTransition
-            className="btn-tactile hidden min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-medium text-accentForeground shadow-ambient hover-accent md:inline-flex"
+            data-morph-cta="konsultasi-cta"
+            data-morph-title
+            onClick={(e) => {
+              e.preventDefault();
+              void triggerRouteMorph({
+                sourceEl: e.currentTarget,
+                targetKey: 'konsultasi-cta',
+                to: '/kontak',
+                navigate,
+              });
+            }}
+            className={`btn-tactile hidden min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-medium text-accentForeground shadow-ambient hover-accent md:inline-flex ${
+              ctaHidden ? 'cta-docked-hidden' : 'md:min-w-[168px]'
+            }`}
           >
             {c.ui.menuCta}
           </Link>
@@ -155,8 +262,8 @@ export function Header() {
                     type="button"
                     aria-label={name}
                     aria-pressed={lang === code}
-                    onClick={() => setLang(code)}
-                    className={`min-h-[44px] rounded-lg border border-hairline px-3 text-xs font-medium ${
+                    onClick={(e) => setLang(code, e.currentTarget)}
+                    className={`inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline p-0 font-mono text-xs font-medium ${
                       lang === code ? 'bg-accent text-accentForeground' : 'text-muted'
                     }`}
                   >
@@ -167,10 +274,10 @@ export function Header() {
                   type="button"
                   aria-label={c.ui.themeLabel}
                   onClick={(e) => toggleTheme(e.currentTarget)}
-                  className="btn-tactile relative inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground"
+                  className="btn-tactile relative inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-hairline bg-surface p-0 text-foreground"
                 >
-                  <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-all duration-200 dark:-rotate-90 dark:scale-0" />
-                  <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-all duration-200 dark:rotate-0 dark:scale-100" />
+                  <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-transform duration-200 dark:-rotate-90 dark:scale-0" />
+                  <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-transform duration-200 dark:rotate-0 dark:scale-100" />
                 </button>
                 <button
                   type="button"
@@ -198,8 +305,18 @@ export function Header() {
             <div className="pt-4">
               <Link
                 to="/kontak"
-                viewTransition
-                onClick={() => setOpen(false)}
+                data-morph-cta="konsultasi-cta"
+                data-morph-title
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  void triggerRouteMorph({
+                    sourceEl: e.currentTarget,
+                    targetKey: 'konsultasi-cta',
+                    to: '/kontak',
+                    navigate,
+                  });
+                }}
                 className="btn-tactile flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accentForeground"
               >
                 {c.ui.menuCta}

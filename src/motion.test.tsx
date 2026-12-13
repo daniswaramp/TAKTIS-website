@@ -1,8 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { ModuleMiniDashboard } from './components/ModuleMiniDashboard';
 import { OpnameDemo } from './components/OpnameDemo';
 import { ScrollProgress } from './components/ScrollProgress';
+import { SegmentedControl } from './components/SegmentedControl';
 import { content } from './content';
+import { MODULE_CODES } from './data/moduleDemos';
 import { isLowEnd } from './lib/motion';
 
 vi.mock('./lib/analytics', () => ({ track: vi.fn(), setConsent: vi.fn() }));
@@ -43,16 +46,50 @@ describe('OpnameDemo interactive app preview', () => {
   });
 });
 
+describe('SegmentedControl 2D morph', () => {
+  it('moves its shared indicator using translate3d across active options', () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(
+      <SegmentedControl
+        value="a"
+        onChange={onChange}
+        options={[
+          { id: 'a', label: 'Alpha' },
+          { id: 'b', label: 'Beta' },
+        ]}
+      />,
+    );
+    const indicator = container.querySelector<HTMLElement>('.segmented-indicator')!;
+    expect(indicator).not.toBeNull();
+    expect(indicator.style.transform).toContain('translate3d(');
+    fireEvent.click(screen.getByRole('button', { name: 'Beta' }));
+    expect(onChange).toHaveBeenCalledWith('b');
+    rerender(
+      <SegmentedControl
+        value="b"
+        onChange={onChange}
+        options={[
+          { id: 'a', label: 'Alpha' },
+          { id: 'b', label: 'Beta' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Beta' })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
 describe('Faq panels', () => {
-  it('opens and closes panels and updates hidden state', () => {
+  it('opens and closes panels via data-open and aria-hidden state', () => {
     const { container } = render(<Faq />);
     const panel0 = container.querySelector('#faq-panel-0')!;
     const panel1 = container.querySelector('#faq-panel-1')!;
-    expect(panel0).not.toHaveAttribute('hidden');
-    expect(panel1).toHaveAttribute('hidden');
+    expect(panel0).toHaveAttribute('data-open', 'true');
+    expect(panel0).toHaveAttribute('aria-hidden', 'false');
+    expect(panel1).toHaveAttribute('data-open', 'false');
+    expect(panel1).toHaveAttribute('aria-hidden', 'true');
     fireEvent.click(screen.getAllByRole('button')[1]);
-    expect(panel0).toHaveAttribute('hidden');
-    expect(panel1).not.toHaveAttribute('hidden');
+    expect(panel0).toHaveAttribute('data-open', 'false');
+    expect(panel1).toHaveAttribute('data-open', 'true');
   });
 });
 
@@ -68,5 +105,32 @@ describe('ScrollProgress', () => {
     fireEvent.scroll(window);
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     expect(bar.style.transform).toBe('scaleX(0.5)');
+  });
+});
+
+describe('ModuleMiniDashboard interactive previews', () => {
+  it.each(MODULE_CODES)('renders module %s demo cleanly', (code) => {
+    const { container } = render(<ModuleMiniDashboard code={code} />);
+    expect(container.querySelector(`[data-mod="${code}"]`)).not.toBeNull();
+  });
+
+  it('updates stock metrics on +/-5 click in module 01 and filters orders in module 04 and prompts in 07', () => {
+    const m1 = render(<ModuleMiniDashboard code="01" />);
+    expect(m1.container.querySelector('[data-role="donut-pct"]')).toHaveTextContent('75%');
+    fireEvent.click(screen.getByRole('button', { name: /Tambah Lakban Bening/i }));
+    expect(m1.container.querySelector('[data-role="donut-pct"]')).toHaveTextContent('75%');
+    fireEvent.click(screen.getByRole('button', { name: /Tambah Lakban Bening/i }));
+    expect(m1.container.querySelector('[data-role="donut-pct"]')).toHaveTextContent('100%');
+    m1.unmount();
+
+    const m4 = render(<ModuleMiniDashboard code="04" />);
+    expect(m4.container.querySelectorAll('[data-role="order-row"]')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Shopee' }));
+    expect(m4.container.querySelectorAll('[data-role="order-row"]')).toHaveLength(1);
+    m4.unmount();
+
+    const m7 = render(<ModuleMiniDashboard code="07" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Lacak Resi Order' }));
+    expect(m7.container.querySelector('[data-role="bot-intent"]')).toHaveTextContent('order.track');
   });
 });

@@ -19,11 +19,13 @@ vi.mock('../site.config', () => ({ site: mockSite }));
 vi.mock('../lib/analytics', () => ({ track: vi.fn(), setConsent: vi.fn() }));
 
 import { track } from '../lib/analytics';
+import { SectorWorkflow } from '../components/SectorWorkflow';
 import { About } from './About';
 import { CaseStudy } from './CaseStudy';
 import { Contact } from './Contact';
 import { Faq } from './Faq';
 import { Hero } from './Hero';
+import { HeroAnalytics } from './HeroAnalytics';
 import { HowItWorks } from './HowItWorks';
 import { Plans } from './Plans';
 import { Problem } from './Problem';
@@ -103,7 +105,7 @@ describe('sections', () => {
   });
 
   it('Services renders 7 core modules and 6 extension modules', () => {
-    const { container } = render(<Services />);
+    const { container } = render(<Services />, { wrapper: MemoryRouter });
     expect(container.querySelector('section#layanan')).not.toBeNull();
     content.modules.forEach((m) => {
       expect(screen.getByText(m.code)).toBeInTheDocument();
@@ -140,11 +142,12 @@ describe('sections', () => {
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
   });
 
-  it('CaseStudy shows interactive Opname demo without confidential leaks', () => {
+  it('CaseStudy shows interactive Module 01 stock demo without confidential leaks', () => {
     const { container } = render(<CaseStudy />);
     expect(container.querySelector('section#studi-kasus')).not.toBeNull();
     expect(heading(content.caseStudy.title)).toBeInTheDocument();
-    expect(screen.getByTestId('opname-pct')).toHaveTextContent('67%');
+    expect(container.querySelector('[data-mod="01"]')).not.toBeNull();
+    expect(container.querySelector('[data-role="donut-pct"]')).toHaveTextContent('75%');
     expect(leaks(container.innerHTML)).toEqual([]);
   });
 
@@ -173,5 +176,26 @@ describe('sections', () => {
     fireEvent.click(second);
     expect(second).toHaveAttribute('aria-expanded', 'true');
     expect(track).toHaveBeenCalledWith('faq_opened', expect.anything());
+  });
+
+  it('HeroAnalytics renders stock rows and updates order tooltip on hover', () => {
+    const { container } = render(<HeroAnalytics />);
+    expect(screen.getByText('Kopi Arabika')).toBeInTheDocument();
+    const chartWrap = container.querySelector('[data-ha-chart]')!;
+    expect(chartWrap).not.toHaveClass('is-hovering');
+    const secondZone = container.querySelector('.ha-hover-zone[data-idx="1"]')!;
+    fireEvent.mouseEnter(secondZone);
+    expect(chartWrap).toHaveClass('is-hovering');
+    expect(container.querySelector('[data-ha-tooltip]')?.textContent).toContain('Agu');
+  });
+
+  it('SectorWorkflow renders 3 steps and switches active step detail on click', () => {
+    const { container } = render(<SectorWorkflow sectorId="fnb-retail" />);
+    const steps = container.querySelectorAll('.sector-wf-btn');
+    expect(steps).toHaveLength(3);
+    expect(steps[0]).toHaveClass('is-active');
+    fireEvent.click(steps[2]);
+    expect(steps[2]).toHaveClass('is-active');
+    expect(steps[0]).not.toHaveClass('is-active');
   });
 });

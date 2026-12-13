@@ -2,10 +2,12 @@ import { Head as Helmet } from 'vite-react-ssg';
 import { useContent } from '../i18n';
 import {
   legalPages,
+  modulePages,
   pages,
   sectorPages,
   type AnyPageId,
   type LegalPageId,
+  type ModulePageId,
   type PageId,
   type SectorId,
 } from '../lib/pages';
@@ -13,6 +15,16 @@ import { site } from '../site.config';
 import { buildJsonLd } from './jsonld';
 
 function resolveSeo(content: ReturnType<typeof useContent>, page: AnyPageId): { title: string; description: string; path: string } {
+  const moduleMeta = modulePages.find((m) => m.id === page);
+  if (moduleMeta) {
+    const modSeo = content.seo.modules?.[page as ModulePageId];
+    return {
+      title: modSeo?.title ?? content.seo.title,
+      description: modSeo?.description ?? content.seo.description,
+      path: moduleMeta.path,
+    };
+  }
+
   const sectorMeta = sectorPages.find((s) => s.id === page);
   if (sectorMeta) {
     const sector = content.sectors.find((s) => s.id === (page as SectorId));

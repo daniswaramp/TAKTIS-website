@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { OpnameItem } from '../content';
 import { useContent } from '../i18n';
 import { SearchIcon } from './Icons';
+import { SegmentedControl } from './SegmentedControl';
 
 type FilterId = 'all' | 'sync' | 'miss';
 
@@ -71,23 +72,14 @@ export function OpnameDemo() {
         </div>
       </div>
 
-      <div className="mb-3 flex items-center gap-1.5" role="group" aria-label={op.filterAria}>
-        {op.filters.map((f) => {
-          const active = filter === f.id;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setFilter(f.id)}
-              className={`btn-tactile rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                active ? 'bg-accent text-accentForeground' : 'bg-surfaceTint text-muted hover-text'
-              }`}
-            >
-              {f.label}
-            </button>
-          );
-        })}
+      <div className="mb-3">
+        <SegmentedControl
+          value={filter}
+          onChange={setFilter}
+          ariaLabel={op.filterAria}
+          options={op.filters}
+          buttonClassName="min-h-[32px] rounded-md px-3 py-1 text-xs"
+        />
       </div>
 
       <div data-testid="opname-list" className="space-y-2">
@@ -108,7 +100,7 @@ export function OpnameDemo() {
                 <button
                   type="button"
                   onClick={() => toggleStatus(item.code)}
-                  className="btn-tactile min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium"
+                  className="btn-tactile min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200"
                   style={{
                     backgroundColor: isSync ? 'var(--status-sync-bg)' : 'var(--status-miss-bg)',
                     color: isSync ? 'var(--status-sync-fg)' : 'var(--status-miss-fg)',

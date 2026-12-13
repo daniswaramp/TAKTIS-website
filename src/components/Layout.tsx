@@ -16,7 +16,9 @@ function useRouteChange(pathname: string) {
       first.current = false;
       return;
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (document.documentElement.dataset.vt !== 'morph') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname]);
 }

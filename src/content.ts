@@ -100,6 +100,43 @@ export const content = {
           'Ceritakan proses usaha yang paling merepotkan lewat WhatsApp atau formulir pertanyaan. Konsultasi pertama dengan TAKTIS gratis, kami siap mendengarkan.',
       },
     },
+    modules: {
+      'modul-01': {
+        title: 'Modul 01: Otomasi Gudang dan Stok UMKM | TAKTIS',
+        description:
+          'Demo interaktif Modul 01 TAKTIS untuk memantau SKU gudang, mendeteksi supplier otomatis, dan menjaga rasio stok aman real-time bagi pemilik UMKM Indonesia.',
+      },
+      'modul-02': {
+        title: 'Modul 02: Pelacakan Produksi dan Perakitan | TAKTIS',
+        description:
+          'Demo interaktif Modul 02 TAKTIS untuk memantau tahap kerja batch produksi mulai dari potong, rakit, kontrol kualitas, hingga pengemasan siap kirim rapi.',
+      },
+      'modul-03': {
+        title: 'Modul 03: Integrasi Web, Marketplace & API | TAKTIS',
+        description:
+          'Demo interaktif Modul 03 TAKTIS untuk sinkronisasi otomatis stok toko online, webhook marketplace, dan pemantauan latensi API serta retry endpoint tertunda.',
+      },
+      'modul-04': {
+        title: 'Modul 04: Antrean Penjualan dan Pesanan | TAKTIS',
+        description:
+          'Demo interaktif Modul 04 TAKTIS untuk mengelola antrean pesanan lintas kanal WhatsApp, marketplace, dan web dengan pembaruan status pemrosesan cepat tepat.',
+      },
+      'modul-05': {
+        title: 'Modul 05: Otomatisasi Jadwal Konten UMKM | TAKTIS',
+        description:
+          'Demo interaktif Modul 05 TAKTIS untuk mengatur jadwal tayang konten mingguan, kontrol aktif atau jeda per kanal, serta kalkulasi volume unggahan otomatis.',
+      },
+      'modul-06': {
+        title: 'Modul 06: Sistem CRM dan Database Pelanggan | TAKTIS',
+        description:
+          'Demo interaktif Modul 06 TAKTIS untuk melacak daftar prioritas tindak lanjut pelanggan bisnis, penanda segmen pembeli, dan rasio penyelesaian retensi.',
+      },
+      'modul-07': {
+        title: 'Modul 07: Chatbot AI dan Layanan Pelanggan | TAKTIS',
+        description:
+          'Demo interaktif Modul 07 TAKTIS untuk menguji asisten layanan pelanggan otomatis yang terhubung ke data stok gudang dan jadwal pengiriman pesanan real-time.',
+      },
+    },
   },
   cta: {
     title: 'Siap merapikan proses yang paling merepotkan?',

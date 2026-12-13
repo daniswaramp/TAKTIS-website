@@ -36,6 +36,7 @@ export function TopographyBackground() {
     const win = window as Window & {
       __syncTopoTheme?: () => void;
       __triggerTopoRipple?: (rx: number, ry: number) => void;
+      __pauseTopo?: (ms: number) => void;
     };
     win.__syncTopoTheme = readLineColor;
     win.__triggerTopoRipple = (rx, ry) => {
@@ -65,7 +66,7 @@ export function TopographyBackground() {
 
     let width = wrap.clientWidth || window.innerWidth || 1024;
     let height = wrap.clientHeight || window.innerHeight || 768;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     let gl: WebGLRenderingContext | null = null;
     try {
@@ -76,7 +77,7 @@ export function TopographyBackground() {
     const ext = gl?.getExtension?.('OES_standard_derivatives') ?? null;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = wrap.clientWidth || window.innerWidth || 1024;
       height = wrap.clientHeight || window.innerHeight || 768;
       canvas.width = Math.max(1, Math.floor(width * dpr));
@@ -87,8 +88,57 @@ export function TopographyBackground() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
+    let active = true;
     let rafId = 0;
+    let pausedUntil = 0;
+    let pauseTimerId: ReturnType<typeof setTimeout> | null = null;
+    let resumeLoop: (() => void) | null = null;
     const startTime = performance.now();
+
+    const isPaused = (now = performance.now()) => document.hidden || now < pausedUntil;
+
+    win.__pauseTopo = (ms: number) => {
+      if (!active || ms <= 0) return;
+      const now = performance.now();
+      pausedUntil = Math.max(pausedUntil, now + ms);
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      if (pauseTimerId !== null) clearTimeout(pauseTimerId);
+      pauseTimerId = setTimeout(() => {
+        pauseTimerId = null;
+        if (active && !isReduced() && !isPaused()) {
+          resumeLoop?.();
+        }
+      }, Math.max(0, pausedUntil - now));
+    };
+
+    const onVisibility = () => {
+      if (!active) return;
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!isReduced() && !isPaused()) {
+        resumeLoop?.();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const cleanupCommon = () => {
+      active = false;
+      cancelAnimationFrame(rafId);
+      if (pauseTimerId !== null) {
+        clearTimeout(pauseTimerId);
+        pauseTimerId = null;
+      }
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('resize', resize);
+      delete win.__pauseTopo;
+      delete win.__syncTopoTheme;
+      delete win.__triggerTopoRipple;
+    };
 
     if (gl && ext) {
       const vsSource = `
@@ -186,7 +236,8 @@ export function TopographyBackground() {
 
       let frameCount = 0;
       const renderGL = (now: number) => {
-        if (!gl) return;
+        if (!gl || !active) return;
+        if (pausedUntil > 0 && isPaused(now)) return;
         if (frameCount % 30 === 0) readLineColor();
         frameCount++;
 
@@ -226,27 +277,17 @@ export function TopographyBackground() {
         gl.uniform4fv(uRipples, ripData);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-        if (!isReduced() && !document.hidden) {
+        if (active && !isReduced() && !isPaused()) {
           rafId = requestAnimationFrame(renderGL);
         }
       };
 
-      renderGL(performance.now());
-      const onVisibility = () => {
-        if (!document.hidden && !isReduced()) {
-          cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(renderGL);
-        }
-      };
-      document.addEventListener('visibilitychange', onVisibility);
-      return () => {
+      resumeLoop = () => {
         cancelAnimationFrame(rafId);
-        document.removeEventListener('visibilitychange', onVisibility);
-        window.removeEventListener('pointermove', onPointerMove);
-        window.removeEventListener('pointerleave', onPointerLeave);
-        window.removeEventListener('pointerdown', onPointerDown);
-        window.removeEventListener('resize', resize);
+        rafId = requestAnimationFrame(renderGL);
       };
+      renderGL(performance.now());
+      return cleanupCommon;
     }
 
     // 2D Canvas Marching-Squares Fallback
@@ -275,7 +316,8 @@ export function TopographyBackground() {
         );
       };
       const draw2D = (now: number) => {
-        if (!ctx) return;
+        if (!ctx || !active) return;
+        if (pausedUntil > 0 && isPaused(now)) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.scale(dpr, dpr);
@@ -317,20 +359,18 @@ export function TopographyBackground() {
           ctx.stroke();
         }
         ctx.restore();
-        if (!isReduced() && !document.hidden) {
+        if (active && !isReduced() && !isPaused()) {
           rafId = requestAnimationFrame(draw2D);
         }
+      };
+      resumeLoop = () => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(draw2D);
       };
       draw2D(performance.now());
     }
 
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('resize', resize);
-    };
+    return cleanupCommon;
   }, []);
 
   return (

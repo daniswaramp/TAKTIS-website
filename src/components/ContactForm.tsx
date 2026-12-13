@@ -72,9 +72,9 @@ export function ContactForm() {
   };
 
   return (
-    <div className="surface-card outer-squircle p-6 shadow-elevated sm:p-8">
+    <div data-morph-target="konsultasi-cta" className="surface-card outer-squircle p-6 shadow-elevated sm:p-8">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 className="text-lg font-semibold text-foreground">{f.title}</h2>
+        <h2 data-morph-title className="text-lg font-semibold text-foreground">{f.title}</h2>
         <span className="text-xs text-muted">
           <span className="font-medium text-rose-500">*</span> {f.requiredNote}
         </span>

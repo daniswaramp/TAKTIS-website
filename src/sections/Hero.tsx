@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { BrandIcon } from '../components/BrandIcon';
 import { CrowdHeroStage } from '../components/CrowdHeroStage';
-import { useContent } from '../i18n';
+import { useContent, useLang } from '../i18n';
 import { track, type EventName } from '../lib/analytics';
 import { getContactOptions, type ContactOption } from '../lib/contact';
+import { triggerRouteMorph } from '../lib/morph';
 import { site } from '../site.config';
 
 const event: Record<ContactOption['id'], EventName> = {
@@ -12,8 +14,10 @@ const event: Record<ContactOption['id'], EventName> = {
 };
 
 export function Hero() {
+  const { lang } = useLang();
   const c = useContent();
   const { hero } = c;
+  const navigate = useNavigate();
   const options = getContactOptions(site, c.contact);
   const waOption = options.find((o) => o.id === 'whatsapp') ?? options[0];
 
@@ -41,13 +45,25 @@ export function Hero() {
               onClick={() => track(event[waOption.id], { where: 'hero' })}
               className="btn-tactile hover-accent inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-2.5 text-base font-medium text-accentForeground shadow-ambient sm:w-auto"
             >
+              <BrandIcon id="whatsapp" className="h-[18px] w-[18px] shrink-0" />
               {hero.ctaPrimary}
             </a>
           )}
           <Link
+            id="hero-cta-secondary"
             to="/kontak"
-            viewTransition
-            onClick={() => track('form_clicked', { where: 'hero' })}
+            data-morph-cta="konsultasi-cta"
+            data-morph-title
+            onClick={(e) => {
+              e.preventDefault();
+              track('form_clicked', { where: 'hero' });
+              void triggerRouteMorph({
+                sourceEl: e.currentTarget,
+                targetKey: 'konsultasi-cta',
+                to: '/kontak',
+                navigate,
+              });
+            }}
             className="btn-tactile hover-surface inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-hairline bg-surface px-8 py-2.5 text-base font-medium text-foreground shadow-ambient sm:w-auto"
           >
             {hero.ctaSecondary}
@@ -59,7 +75,7 @@ export function Hero() {
 
       <CrowdHeroStage
         interactions={hero.interactions}
-        sellerBadge={hero.sellerBadge}
+        sellerBadge={lang === 'en' ? 'You' : 'Anda'}
         buyerBadge={hero.buyerBadge}
       />
     </section>

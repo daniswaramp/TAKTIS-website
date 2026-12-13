@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { CheckIcon } from '../components/Icons';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { useContent } from '../i18n';
@@ -7,9 +7,19 @@ import type { SectorId } from '../lib/pages';
 export function SectorPreview() {
   const c = useContent();
   const homeSectors = c.sectors.slice(0, 3);
-  const [selectedId, setSelectedId] = useState<SectorId>(homeSectors[0].id);
+  const [selection, setSelection] = useState<{ id: SectorId; dir: 1 | -1 }>({
+    id: homeSectors[0].id,
+    dir: 1,
+  });
+  const selectedId = selection.id;
   const activeSector = homeSectors.find((s) => s.id === selectedId) ?? homeSectors[0];
   const copy = c.sections.sectors;
+
+  const handleSelect = (nextId: SectorId) => {
+    const currIdx = homeSectors.findIndex((s) => s.id === selectedId);
+    const nextIdx = homeSectors.findIndex((s) => s.id === nextId);
+    setSelection({ id: nextId, dir: nextIdx >= currIdx ? 1 : -1 });
+  };
 
   return (
     <section className="bg-surfaceTint/70 py-20 md:py-28">
@@ -24,13 +34,17 @@ export function SectorPreview() {
         <div className="mb-10">
           <SegmentedControl
             value={selectedId}
-            onChange={setSelectedId}
+            onChange={handleSelect}
             ariaLabel={copy.homeTitle}
             options={homeSectors.map((sec) => ({ id: sec.id, label: sec.name }))}
           />
         </div>
 
-        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+        <div
+          key={activeSector.id}
+          className="swap-enter-x grid gap-10 md:grid-cols-2 md:gap-16"
+          style={{ '--swap-x': `${selection.dir * 10}px` } as CSSProperties}
+        >
           <div>
             <h3 className="mb-5 text-sm font-semibold text-muted">{c.caseStudy.beforeLabel}</h3>
             <ul className="space-y-4">

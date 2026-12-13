@@ -37,6 +37,43 @@ export const contentEn: Content = {
           'Tell us the process that bothers you most on WhatsApp or through the question form. Your first consultation with TAKTIS is free and we are ready to listen.',
       },
     },
+    modules: {
+      'modul-01': {
+        title: 'Module 01: Warehouse & Stock Automation | TAKTIS',
+        description:
+          'Interactive Module 01 TAKTIS preview for monitoring warehouse SKUs, auto-detecting suppliers, and tracking real-time stock health ratios for small business.',
+      },
+      'modul-02': {
+        title: 'Module 02: Production & Assembly Tracking | TAKTIS',
+        description:
+          'Interactive Module 02 TAKTIS preview for tracking production batch stages from cutting and assembly through quality checks to ready-to-ship packaging.',
+      },
+      'modul-03': {
+        title: 'Module 03: Web, Marketplace & API Sync | TAKTIS',
+        description:
+          'Interactive Module 03 TAKTIS preview for syncing online store inventory, marketplace webhooks, endpoint latency monitoring, and automated retry queues.',
+      },
+      'modul-04': {
+        title: 'Module 04: Multi-Channel Sales & Orders | TAKTIS',
+        description:
+          'Interactive Module 04 TAKTIS preview for managing cross-channel order queues from WhatsApp, marketplaces, and web stores with fast status updates.',
+      },
+      'modul-05': {
+        title: 'Module 05: Content Schedule Automation | TAKTIS',
+        description:
+          'Interactive Module 05 TAKTIS preview for weekly publishing schedules, per-channel active or paused controls, and automated weekly post volume counts.',
+      },
+      'modul-06': {
+        title: 'Module 06: Customer CRM & Retention Tracking | TAKTIS',
+        description:
+          'Interactive Module 06 TAKTIS preview for tracking priority B2B and B2C customer follow-ups, buyer segment tags, and daily completion ratios live.',
+      },
+      'modul-07': {
+        title: 'Module 07: AI Chatbot & Support Assistant | TAKTIS',
+        description:
+          'Interactive Module 07 TAKTIS preview for testing customer support AI prompts connected directly to live warehouse stock and shipping cutoff rules.',
+      },
+    },
   },
   cta: {
     title: 'Ready to tidy up the process that bothers you most?',

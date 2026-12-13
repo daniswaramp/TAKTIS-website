@@ -62,7 +62,7 @@ describe('language switcher', () => {
   it('starts in Indonesian', () => {
     setup();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.hero.title);
-    expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'English' })).toHaveTextContent('ID');
   });
 
   it('switches to English, updates html lang and remembers the choice', () => {
