@@ -10,6 +10,8 @@
     "check:confidential": "node scripts/check-confidential.mjs src public assets index.html supabase README.md dist"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",

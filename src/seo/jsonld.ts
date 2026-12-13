@@ -1,9 +1,9 @@
 import { content as defaultContent, type Content } from '../content';
-import type { PageId } from '../lib/pages';
+import type { AnyPageId } from '../lib/pages';
 import { site } from '../site.config';
 
 // Plans and FAQ markup belongs on the page that shows them (Paket). Without a page: everything.
-export function buildJsonLd(content: Content = defaultContent, page?: PageId): object[] {
+export function buildJsonLd(content: Content = defaultContent, page?: AnyPageId): object[] {
   const provider = { '@type': 'Organization', name: site.name, url: site.url };
   const showPlans = page === undefined || page === 'paket';
   return [
@@ -24,7 +24,7 @@ export function buildJsonLd(content: Content = defaultContent, page?: PageId): o
             description: p.forWho,
             provider,
             areaServed: 'ID',
-            offers: { '@type': 'Offer', priceCurrency: 'IDR', description: p.priceRange },
+            offers: { '@type': 'Offer', priceCurrency: 'IDR', description: p.priceFrom },
           })),
           {
             '@context': 'https://schema.org',

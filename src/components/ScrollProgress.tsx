@@ -1,19 +1,19 @@
 import { useRef } from 'react';
 import { useScrollProgress } from '../lib/useScrollProgress';
 
-// Thin reading-progress line on the bottom edge of the header.
 export function ScrollProgress() {
-  const bar = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   useScrollProgress((p) => {
     if (bar.current) bar.current.style.transform = `scaleX(${p})`;
   });
+
   return (
-    <span
+    <div
       ref={bar}
       aria-hidden="true"
       data-testid="scroll-progress"
       style={{ transform: 'scaleX(0)' }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-bright-teal"
+      className="pointer-events-none fixed left-0 top-0 z-[60] h-[2px] w-full origin-left bg-accentBright"
     />
   );
 }

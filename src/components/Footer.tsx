@@ -1,29 +1,92 @@
 import { Link } from 'react-router-dom';
-import { assets } from '../lib/assets';
-import { getContactOptions } from '../lib/contact';
 import { useContent } from '../i18n';
-import { pages } from '../lib/pages';
+import { getContactOptions } from '../lib/contact';
+import { legalPages, pages } from '../lib/pages';
 import { site } from '../site.config';
+import { BrandIcon } from './BrandIcon';
+import { useConsentBanner } from './ConsentBanner';
+import { TaktisWordmark } from './Icons';
+
+const SITE_MAP_IDS = ['layanan', 'solusi', 'paket', 'studi-kasus', 'tentang', 'kontak'] as const;
 
 export function Footer() {
   const c = useContent();
+  const { openBanner } = useConsentBanner();
   const wa = getContactOptions(site, c.contact)[0];
+
+  const legalLabels: Record<(typeof legalPages)[number]['id'], string> = {
+    privasi: c.legal.privasi.title,
+    syarat: c.legal.syarat.title,
+    cookie: c.legal.cookie.title,
+    'hapus-data': c.legal['hapus-data'].title,
+  };
+
   return (
-    <footer className="border-t border-border bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-8 md:flex-row md:items-center">
-        <img src={assets.logoTagline} alt="TAKTIS" className="h-12 w-auto" />
-        <nav aria-label={c.ui.footerNavLabel} className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm font-medium text-body">
-          {pages.map((p, i) => (
-            <Link key={p.id} to={p.path} viewTransition className="link-micro hover:text-logo-teal">
-              {c.ui.nav[i]}
+    <footer className="glass-surface mt-20 py-14">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-12 grid gap-10 md:grid-cols-12">
+          <div className="space-y-4 md:col-span-5">
+            <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="inline-flex items-center">
+              <TaktisWordmark className="h-10 w-auto" />
             </Link>
-          ))}
-        </nav>
-        <div className="font-mono text-xs text-body">
-          <a href={wa.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-logo-teal underline">
-            WhatsApp
-          </a>
-          <p className="mt-2">© {new Date().getFullYear()} {site.name}</p>
+            <div className="flex items-center gap-2 pt-1">
+              <a
+                href={wa.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="btn-tactile inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground hover-surface"
+              >
+                <BrandIcon id="whatsapp" className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <h4 className="mb-4 text-sm font-semibold text-foreground">{c.ui.footerNavLabel}</h4>
+            <nav aria-label={c.ui.footerNavLabel}>
+              <ul className="space-y-2.5">
+                {SITE_MAP_IDS.map((id) => {
+                  const idx = pages.findIndex((p) => p.id === id);
+                  const page = pages[idx];
+                  return (
+                    <li key={id}>
+                      <Link to={page.path} viewTransition className="text-sm text-muted transition-colors hover-text">
+                        {c.ui.nav[idx]}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="md:col-span-4">
+            <h4 className="mb-4 text-sm font-semibold text-foreground">{c.ui.footerLegalLabel}</h4>
+            <ul className="space-y-2.5">
+              {legalPages.map((lp) => (
+                <li key={lp.id}>
+                  <Link to={lp.path} viewTransition className="text-sm text-muted transition-colors hover-text">
+                    {legalLabels[lp.id]}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={openBanner}
+                  className="text-sm text-muted transition-colors hover-text"
+                >
+                  {c.ui.cookieSettings}
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-3 pt-4 text-xs text-subtleText sm:flex-row sm:items-center">
+          <p>{c.ui.copyright}</p>
+          <p>{c.ui.footerTagline}</p>
         </div>
       </div>
     </footer>

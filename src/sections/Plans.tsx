@@ -1,44 +1,74 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { CheckIcon } from '../components/Icons';
+import { RevealGroup } from '../components/RevealGroup';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
 
-export function Plans() {
+export function Plans({ asPage = false }: { asPage?: boolean }) {
   const c = useContent();
-  const { plans } = c;
+  const s = c.sections.plans;
+
   return (
-    <section id="paket" className="py-16">
-      <div className="mx-auto max-w-6xl px-4">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{c.sections.plans.eyebrow}</p>
-        <h1 className="mt-2 text-3xl">{c.sections.plans.title}</h1>
-        <div className="stagger mt-8 grid gap-5 md:grid-cols-3">
-          {plans.map((p) => {
-            const featured = p.id === 'bertumbuh';
-            return (
+    <section id="paket" className={asPage ? 'panel-enter py-16 md:py-24' : 'py-20 md:py-28'}>
+      <div className="mx-auto max-w-6xl px-6">
+        {asPage ? (
+          <div className="mb-14 max-w-3xl space-y-4">
+            <h1 className="text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-5xl">
+              {s.title}
+            </h1>
+            <p className="text-base leading-relaxed text-bodyText sm:text-lg">{s.subtitle}</p>
+          </div>
+        ) : (
+          <h2 className="mb-12 text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-foreground sm:text-3xl">
+            {s.title}
+          </h2>
+        )}
+
+        <RevealGroup className="grid gap-6 md:grid-cols-3 md:gap-8">
+          {c.plans.map((plan, idx) => (
             <article
-              key={p.id}
-              data-featured={featured ? 'true' : undefined}
-              className={`spot flex flex-col rounded-g2-md bg-white p-6 ${featured ? 'border-2 border-logo-teal shadow-lg' : 'border border-border'}`}
+              key={plan.id}
+              data-featured={plan.featured ? 'true' : undefined}
+              style={{ '--stagger': idx } as CSSProperties}
+              className={`reveal-item outer-squircle glass-surface flex flex-col border p-8 ${
+                plan.featured ? 'border-accent/60 shadow-elevated' : 'border-hairline shadow-ambient'
+              }`}
             >
-              <h3 className="text-xl">{p.name}</h3>
-              <p className="mt-2 font-display text-2xl font-extrabold text-logo-teal">{p.priceRange}</p>
-              <p className="mt-2 font-sans text-sm text-body">{p.forWho}</p>
-              <ul className="mt-4 flex-1 list-disc space-y-1 pl-5 font-sans text-sm text-body">
-                {p.includes.map((i) => (
-                  <li key={i}>{i}</li>
+              <div className="mb-6">
+                {asPage ? (
+                  <h2 className="mb-2 text-lg font-semibold text-foreground">{plan.name}</h2>
+                ) : (
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">{plan.name}</h3>
+                )}
+                <p className="mb-2 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
+                <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
+              </div>
+
+              <ul className="mb-8 flex-grow space-y-3">
+                {plan.includes.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
+                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accentHover" />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
+
               <Link
                 to="/kontak"
                 viewTransition
-                onClick={() => track('plan_viewed', { plan: p.id })}
-                className={`btn-micro mt-6 rounded-g2-sm px-4 py-2 text-center font-sans text-sm font-semibold ${featured ? 'btn-shine bg-logo-teal text-white' : 'border border-border text-deep-navy'}`}
+                onClick={() => track('plan_viewed', { plan: plan.id })}
+                className={`btn-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium ${
+                  plan.featured
+                    ? 'bg-accent text-accentForeground shadow-ambient hover-accent'
+                    : 'border border-hairline bg-surfaceTint text-foreground hover-surface'
+                }`}
               >
-                {c.ui.askPlan} {p.name}
+                {s.askPlan}
               </Link>
             </article>
-            );
-          })}
-        </div>
+          ))}
+        </RevealGroup>
       </div>
     </section>
   );

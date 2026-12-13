@@ -1,8 +1,7 @@
-import { BrandIcon } from '../components/BrandIcon';
-import { ToolsStrip } from '../components/ToolsStrip';
+import { Link } from 'react-router-dom';
+import { CrowdHeroStage } from '../components/CrowdHeroStage';
 import { useContent } from '../i18n';
 import { track, type EventName } from '../lib/analytics';
-import { assets } from '../lib/assets';
 import { getContactOptions, type ContactOption } from '../lib/contact';
 import { site } from '../site.config';
 
@@ -15,33 +14,54 @@ const event: Record<ContactOption['id'], EventName> = {
 export function Hero() {
   const c = useContent();
   const { hero } = c;
-  const label = (o: ContactOption) =>
-    o.id === 'whatsapp' ? hero.ctaPrimary : o.id === 'booking' ? hero.ctaSecondary : o.label;
+  const options = getContactOptions(site, c.contact);
+  const waOption = options.find((o) => o.id === 'whatsapp') ?? options[0];
+
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-      <div className="min-w-0">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-logo-teal">{hero.eyebrow}</p>
-        <h1 className="mt-3 text-4xl md:text-5xl">{hero.title}</h1>
-        <p className="mt-4 font-sans text-lg font-medium text-body">{hero.lede}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {getContactOptions(site, c.contact).map((o, i) => (
+    <section className="hero-viewport-section relative flex w-full flex-col justify-between overflow-x-clip pt-3 pb-0 sm:pt-4 lg:pt-6">
+      <div className="relative z-40 mx-auto max-w-4xl shrink-0 px-6 text-center">
+        <h1 className="mx-auto mb-2.5 max-w-4xl text-3xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[3.1rem] xl:text-[3.35rem]">
+          <span className="sr-only">{hero.title}</span>
+          <span aria-hidden="true" className="uppercase">
+            {hero.titleLead}{' '}
+            <span className="not-italic text-accent">{hero.titleHighlight}</span>
+          </span>
+        </h1>
+
+        <p className="mx-auto mb-3 max-w-3xl text-base leading-relaxed text-bodyText sm:text-lg">
+          {hero.lede}
+        </p>
+
+        <div className="mb-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {waOption && (
             <a
-              key={o.id}
-              href={o.href}
+              href={waOption.href}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track(event[o.id], { where: 'hero' })}
-              className={`btn-micro inline-flex items-center gap-2 rounded-g2-sm px-5 py-3 font-sans text-sm font-bold ${i === 0 ? 'btn-shine bg-logo-teal text-white' : 'border border-border bg-white text-deep-navy'}`}
+              onClick={() => track(event[waOption.id], { where: 'hero' })}
+              className="btn-tactile hover-accent inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-2.5 text-base font-medium text-accentForeground shadow-ambient sm:w-auto"
             >
-              {o.id === 'whatsapp' && <BrandIcon id="whatsapp" className="h-4 w-4" />}
-              {label(o)}
+              {hero.ctaPrimary}
             </a>
-          ))}
+          )}
+          <Link
+            to="/kontak"
+            viewTransition
+            onClick={() => track('form_clicked', { where: 'hero' })}
+            className="btn-tactile hover-surface inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-hairline bg-surface px-8 py-2.5 text-base font-medium text-foreground shadow-ambient sm:w-auto"
+          >
+            {hero.ctaSecondary}
+          </Link>
         </div>
-        <p className="mt-3 font-sans text-sm text-body">{hero.note}</p>
-        <ToolsStrip />
+
+        <p className="text-xs text-muted">{hero.note}</p>
       </div>
-      <img src={assets.heroHome} alt={c.ui.heroAlt} className="hero-float w-full" />
+
+      <CrowdHeroStage
+        interactions={hero.interactions}
+        sellerBadge={hero.sellerBadge}
+        buyerBadge={hero.buyerBadge}
+      />
     </section>
   );
 }

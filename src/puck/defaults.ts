@@ -105,7 +105,7 @@ export function getDefaultPuckData(slug: string, lang: Lang): PuckPageData {
           plans: c.plans.map((p) => ({
             id: p.id,
             name: p.name,
-            priceRange: p.priceRange,
+            priceRange: p.priceFrom,
             forWho: p.forWho,
             includesText: p.includes.join('\n'),
           })),

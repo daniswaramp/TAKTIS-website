@@ -50,6 +50,7 @@ export const useContent = (): Content => {
     sections: ov.sections
       ? {
           services: ov.sections.services ? { ...base.sections.services, ...ov.sections.services } : base.sections.services,
+          sectors: ov.sections.sectors ? { ...base.sections.sectors, ...ov.sections.sectors } : base.sections.sectors,
           plans: ov.sections.plans ? { ...base.sections.plans, ...ov.sections.plans } : base.sections.plans,
           faq: ov.sections.faq ? { ...base.sections.faq, ...ov.sections.faq } : base.sections.faq,
         }

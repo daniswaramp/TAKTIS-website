@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CtaBar } from '../components/CtaBar';
-import type { Module, Plan } from '../content';
+import type { Content, Module, Plan } from '../content';
 import { ContentOverrideProvider, useContent } from '../i18n';
 import { About } from '../sections/About';
 import { CaseStudy } from '../sections/CaseStudy';
@@ -163,6 +163,7 @@ function ServicesBlockView(p: Record<string, unknown>) {
           sections: {
             ...c.sections,
             services: {
+              ...c.sections.services,
               eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : c.sections.services.eyebrow,
               title: typeof p.title === 'string' && p.title ? p.title : c.sections.services.title,
             },
@@ -184,19 +185,21 @@ function PlansBlockView(p: Record<string, unknown>) {
   const plans: Plan[] = raw
     .map((item, idx) => {
       if (!item || typeof item !== 'object') return null;
-      const obj = item as { id?: unknown; name?: unknown; priceRange?: unknown; forWho?: unknown; includesText?: unknown };
+      const obj = item as { id?: unknown; name?: unknown; priceRange?: unknown; priceFrom?: unknown; forWho?: unknown; includesText?: unknown };
       const fallback = basePlans.find((bp) => bp.id === obj.id) ?? basePlans[idx % basePlans.length];
       const id = typeof obj.id === 'string' && validIds.has(obj.id as Plan['id']) ? (obj.id as Plan['id']) : fallback.id;
       const includes =
         typeof obj.includesText === 'string' && obj.includesText.trim()
           ? obj.includesText.split('\n').map((s) => s.trim()).filter(Boolean)
           : fallback.includes;
+      const rawPrice = typeof obj.priceFrom === 'string' && obj.priceFrom ? obj.priceFrom : typeof obj.priceRange === 'string' && obj.priceRange ? obj.priceRange : fallback.priceFrom;
       return {
         id,
         name: typeof obj.name === 'string' && obj.name ? obj.name : fallback.name,
-        priceRange: typeof obj.priceRange === 'string' && obj.priceRange ? obj.priceRange : fallback.priceRange,
+        priceFrom: rawPrice,
         forWho: typeof obj.forWho === 'string' && obj.forWho ? obj.forWho : fallback.forWho,
         includes,
+        featured: fallback.featured,
       };
     })
     .filter((pl): pl is Plan => pl !== null);
@@ -208,11 +211,12 @@ function PlansBlockView(p: Record<string, unknown>) {
           sections: {
             ...c.sections,
             plans: {
+              ...c.sections.plans,
               eyebrow: typeof p.eyebrow === 'string' && p.eyebrow ? p.eyebrow : c.sections.plans.eyebrow,
               title: typeof p.title === 'string' && p.title ? p.title : c.sections.plans.title,
             },
           },
-          plans: plans.length ? plans : basePlans,
+          plans: (plans.length ? plans : basePlans) as Content['plans'],
         }}
       >
         <Plans />

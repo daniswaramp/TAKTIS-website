@@ -23,24 +23,32 @@ const titles = [
 ];
 
 describe('content', () => {
-  it('has 7 modules with brand colors and titles', () => {
+  it('has 7 core modules with brand colors and titles plus 6 extension modules', () => {
     expect(content.modules.map((m) => m.code)).toEqual(['01', '02', '03', '04', '05', '06', '07']);
     content.modules.forEach((m, i) => {
       expect([m.fill, m.stroke]).toEqual(colors[m.code]);
       expect(m.title).toBe(titles[i]);
     });
+    expect(content.extensionModules.map((m) => m.code)).toEqual(['08', '09', '10', '11', '12', '13']);
   });
 
   it('module icons exist under assets/iso', () => {
     content.modules.forEach((m) => expect(existsSync(`assets/iso/${m.icon}`)).toBe(true));
   });
 
-  it('shows the agreed price ranges', () => {
-    expect(content.plans.map((p) => p.priceRange)).toEqual([
-      'Rp 500rb–1,2jt',
-      'Rp 2,5jt–3,5jt',
-      'Rp 5,4jt–7,5jt',
+  it('shows the starting prices matching the redesigned site', () => {
+    expect(content.plans.map((p) => p.priceFrom)).toEqual([
+      'Mulai dari Rp 499rb',
+      'Mulai dari Rp 1,999jt',
+      'Mulai dari Rp 3,999jt',
     ]);
+  });
+
+  it('has 8 sectors across business, education and research groups', () => {
+    expect(content.sectors).toHaveLength(8);
+    expect(content.sectors.filter((s) => s.group === 'usaha')).toHaveLength(6);
+    expect(content.sectors.filter((s) => s.group === 'pendidikan')).toHaveLength(1);
+    expect(content.sectors.filter((s) => s.group === 'riset')).toHaveLength(1);
   });
 
   it('no longer advertises the monthly retainer price anywhere', () => {

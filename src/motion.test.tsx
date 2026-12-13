@@ -1,13 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { content } from './content';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { OpnameDemo } from './components/OpnameDemo';
 import { ScrollProgress } from './components/ScrollProgress';
+import { content } from './content';
 import { isLowEnd } from './lib/motion';
-import { useSpotlight } from './lib/useSpotlight';
 
 vi.mock('./lib/analytics', () => ({ track: vi.fn(), setConsent: vi.fn() }));
 
-import { CaseStudy } from './sections/CaseStudy';
 import { Faq } from './sections/Faq';
 
 describe('isLowEnd', () => {
@@ -21,71 +20,39 @@ describe('isLowEnd', () => {
   });
 });
 
-describe('useSpotlight', () => {
-  const original = window.matchMedia;
-  beforeEach(() => {
-    Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true });
-  });
-  afterEach(() => {
-    window.matchMedia = original;
-  });
-  const Probe = () => {
-    useSpotlight();
-    return <div className="spot" data-testid="card" />;
-  };
-  const move = (el: Element) => fireEvent(el, new MouseEvent('pointermove', { bubbles: true, clientX: 40, clientY: 25 }));
+describe('OpnameDemo interactive app preview', () => {
+  it('filters by search and status, and toggles item status to recalculate progress', () => {
+    render(<OpnameDemo />);
+    expect(screen.getByTestId('opname-pct')).toHaveTextContent('67%');
 
-  it('moves the card glow with the mouse', () => {
-    window.matchMedia = (() => ({ matches: true })) as unknown as typeof window.matchMedia;
-    render(<Probe />);
-    const card = screen.getByTestId('card');
-    move(card);
-    expect(card.style.getPropertyValue('--mx')).toBe('40px');
-    expect(card.style.getPropertyValue('--my')).toBe('25px');
-  });
+    // Toggle item BRG-305 from Data hilang -> Sinkron => 100%
+    fireEvent.click(within(screen.getByTestId('opname-list')).getByRole('button', { name: content.caseStudy.opname.missingText }));
+    expect(screen.getByTestId('opname-pct')).toHaveTextContent('100%');
 
-  it('does nothing on touch screens', () => {
-    window.matchMedia = (() => ({ matches: false })) as unknown as typeof window.matchMedia;
-    render(<Probe />);
-    const card = screen.getByTestId('card');
-    move(card);
-    expect(card.style.getPropertyValue('--mx')).toBe('');
-  });
-});
+    // Filter by Missing data -> empty state since all synced
+    fireEvent.click(screen.getByRole('button', { name: content.caseStudy.opname.filters[2].label }));
+    expect(screen.getByText(content.caseStudy.opname.emptyLabel)).toBeInTheDocument();
 
-describe('CaseStudy before/after slider', () => {
-  const label = content.caseStudy.compareLabel;
-  const pos = (c: HTMLElement) => c.querySelector<HTMLElement>('.compare')!.style.getPropertyValue('--v');
-
-  it('is a labelled range that starts in the middle and keeps both lists readable', () => {
-    const { container } = render(<CaseStudy />);
-    const slider = screen.getByRole('slider', { name: label });
-    expect(slider).toHaveValue('50');
-    expect(pos(container)).toBe('50%');
-    expect(screen.getByText(content.caseStudy.before[0])).toBeInTheDocument();
-    expect(screen.getByText(content.caseStudy.after[0])).toBeInTheDocument();
-  });
-
-  it('moves the divider with the slider and jumps with the Before and After buttons', () => {
-    const { container } = render(<CaseStudy />);
-    fireEvent.change(screen.getByRole('slider', { name: label }), { target: { value: '30' } });
-    expect(pos(container)).toBe('30%');
-    fireEvent.click(screen.getByRole('button', { name: content.caseStudy.beforeLabel }));
-    expect(pos(container)).toBe('100%');
-    fireEvent.click(screen.getByRole('button', { name: content.caseStudy.afterLabel }));
-    expect(pos(container)).toBe('0%');
+    // Reset filter & search by code
+    fireEvent.click(screen.getByRole('button', { name: content.caseStudy.opname.filters[0].label }));
+    fireEvent.change(screen.getByLabelText(content.caseStudy.opname.searchLabel), {
+      target: { value: 'BRG-104' },
+    });
+    expect(screen.getByText('Kopi Arabika Gayo 1kg')).toBeInTheDocument();
+    expect(screen.queryByText('Susu Oat Barista 1L')).toBeNull();
   });
 });
 
 describe('Faq panels', () => {
-  it('open and close through data-open and stay hidden from assistive tech while closed', () => {
+  it('opens and closes panels and updates hidden state', () => {
     const { container } = render(<Faq />);
-    const panel = container.querySelector('#faq-0')!;
-    expect(panel).toHaveAttribute('data-open', 'false');
-    expect(panel).toHaveAttribute('aria-hidden', 'true');
-    fireEvent.click(screen.getAllByRole('button')[0]);
-    expect(panel).toHaveAttribute('data-open', 'true');
-    expect(panel).toHaveAttribute('aria-hidden', 'false');
+    const panel0 = container.querySelector('#faq-panel-0')!;
+    const panel1 = container.querySelector('#faq-panel-1')!;
+    expect(panel0).not.toHaveAttribute('hidden');
+    expect(panel1).toHaveAttribute('hidden');
+    fireEvent.click(screen.getAllByRole('button')[1]);
+    expect(panel0).toHaveAttribute('hidden');
+    expect(panel1).not.toHaveAttribute('hidden');
   });
 });
 

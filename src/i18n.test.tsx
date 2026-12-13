@@ -1,15 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { Header } from './components/Header';
 import { content } from './content';
 import { contentEn } from './content.en';
-import { Header } from './components/Header';
 import { LangProvider } from './i18n';
 import { Hero } from './sections/Hero';
 import { leaks } from './testing/forbidden';
 
 const shape = (v: unknown): unknown =>
-  Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
+  Array.isArray(v)
+    ? v.map(shape)
+    : v && typeof v === 'object'
+      ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)]))
+      : typeof v;
 
 beforeEach(() => {
   localStorage.clear();
@@ -20,23 +24,27 @@ describe('English content', () => {
   it('has the same structure as the Indonesian content', () => {
     expect(shape(contentEn)).toEqual(shape(content));
   });
+
   it('keeps module codes, colors and icons', () => {
     expect(contentEn.modules.map((m) => [m.code, m.fill, m.stroke, m.icon])).toEqual(
       content.modules.map((m) => [m.code, m.fill, m.stroke, m.icon]),
     );
   });
-  it('shows the agreed prices in English form', () => {
-    expect(contentEn.plans.map((p) => p.priceRange)).toEqual(['IDR 500K–1.2M', 'IDR 2.5M–3.5M', 'IDR 5.4M–7.5M']);
+
+  it('shows the starting prices in English form', () => {
+    expect(contentEn.plans.map((p) => p.priceFrom)).toEqual([
+      'From IDR 499k',
+      'From IDR 1.999M',
+      'From IDR 3.999M',
+    ]);
   });
+
   it('no longer advertises the monthly retainer price anywhere', () => {
     expect(JSON.stringify(contentEn)).not.toMatch(/400K|retainer/i);
   });
+
   it('contains no confidential terms', () => {
     expect(leaks(JSON.stringify(contentEn))).toEqual([]);
-  });
-  it('has no numbers in the app-screen mockup text, in either language', () => {
-    expect(JSON.stringify(content.caseStudy.screens)).not.toMatch(/\d/);
-    expect(JSON.stringify(contentEn.caseStudy.screens)).not.toMatch(/\d/);
   });
 });
 

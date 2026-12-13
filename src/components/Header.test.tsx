@@ -4,73 +4,72 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { content } from '../content';
 import { LangProvider } from '../i18n';
 import { pages } from '../lib/pages';
+import { ThemeProvider } from '../lib/theme';
 import { Header } from './Header';
 
 const setup = (path = '/') =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <LangProvider>
-        <Header />
-      </LangProvider>
+      <ThemeProvider>
+        <LangProvider>
+          <Header />
+        </LangProvider>
+      </ThemeProvider>
     </MemoryRouter>,
   );
-const mainNav = () => screen.getByRole('navigation', { name: /utama/i });
 
-beforeEach(() => localStorage.clear());
+const mainNav = () => screen.getByRole('navigation', { name: /utama/i });
+const topPaths = pages.filter((p) => content.ui.navTopLinks.includes(p.id as (typeof content.ui.navTopLinks)[number])).map((p) => p.path);
+
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.classList.remove('dark');
+});
 
 describe('Header', () => {
-  it('links to every page, in order', () => {
+  it('links to top nav pages in order', () => {
     setup();
     const links = within(mainNav()).getAllByRole('link');
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(pages.map((p) => p.path));
-    expect(links.map((a) => a.textContent)).toEqual(content.ui.nav);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(topPaths);
   });
 
   it('marks only the current page', () => {
     setup('/paket');
-    const current = within(mainNav()).getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page');
+    const current = within(mainNav())
+      .getAllByRole('link')
+      .filter((a) => a.getAttribute('aria-current') === 'page');
     expect(current).toHaveLength(1);
     expect(current[0]).toHaveAttribute('href', '/paket');
   });
 
-  it('gives every nav item a decorative glow that appears on hover', () => {
-    setup();
-    const links = within(mainNav()).getAllByRole('link');
-    links.forEach((a) => {
-      expect(a.className).toContain('glow-item');
-      const aura = a.querySelector('.glow-aura');
-      expect(aura).not.toBeNull();
-      expect(aura).toHaveAttribute('aria-hidden', 'true');
-    });
-  });
-
-  it('slides the language thumb and keeps the choice accessible', () => {
+  it('switches the language and persists accessibility state', () => {
     setup();
     const group = screen.getByRole('group', { name: content.ui.switchLabel });
     expect(group).toHaveAttribute('data-active', 'id');
-    expect(group.querySelector('.lang-thumb')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'English' }));
     expect(group).toHaveAttribute('data-active', 'en');
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('shows the WhatsApp logo on the header WhatsApp button', () => {
+  it('toggles dark/light mode when the theme button is clicked', () => {
     setup();
-    const wa = screen.getByRole('link', { name: 'WhatsApp' });
-    expect(wa.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+    const toggle = screen.getByRole('button', { name: content.ui.themeLabel });
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('taktis-theme')).toBe('dark');
   });
 
-  it('adds a consultation button to the mobile menu only', () => {
+  it('has a desktop CTA linking to /kontak', () => {
     setup();
     const cta = screen.getByRole('link', { name: content.ui.menuCta });
     expect(cta).toHaveAttribute('href', '/kontak');
-    expect(cta.className).toContain('md:hidden');
   });
 
   it('toggles the mobile menu, closes on Escape and after choosing a page', () => {
     setup();
-    const btn = screen.getByRole('button', { name: /menu/i });
+    const btn = screen.getByRole('button', { name: content.ui.menu });
     expect(btn).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
@@ -81,7 +80,7 @@ describe('Header', () => {
     expect(btn).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('gets a shadow once the page is scrolled', () => {
+  it('applies scrolled glass class once the page is scrolled', () => {
     setup();
     const header = screen.getByRole('banner');
     expect(header).not.toHaveClass('is-scrolled');

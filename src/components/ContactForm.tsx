@@ -3,12 +3,20 @@ import { useContent, useLang } from '../i18n';
 import { track } from '../lib/analytics';
 import { FIELDS, validateContactForm, type Field, type FieldError } from '../lib/contactForm';
 import { site } from '../site.config';
+import { CheckIcon } from './Icons';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-const inputClass = 'field-input w-full rounded-g2-sm border border-border bg-white px-3 py-2 font-sans text-base text-deep-navy';
-const inputType: Record<Exclude<Field, 'message'>, string> = { name: 'text', email: 'email', phone: 'tel' };
-const autoComplete: Record<Exclude<Field, 'message'>, string> = { name: 'name', email: 'email', phone: 'tel' };
+const inputType: Record<Exclude<Field, 'message'>, string> = {
+  name: 'text',
+  email: 'email',
+  phone: 'tel',
+};
+const autoComplete: Record<Exclude<Field, 'message'>, string> = {
+  name: 'name',
+  email: 'email',
+  phone: 'tel',
+};
 
 export function ContactForm() {
   const f = useContent().contact.form;
@@ -16,7 +24,6 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, FieldError>>>({});
   const [status, setStatus] = useState<Status>('idle');
 
-  // Cloudflare's spam check: only loaded when a site key is configured.
   useEffect(() => {
     if (!site.turnstileSiteKey || document.querySelector('script[data-turnstile]')) return;
     const s = document.createElement('script');
@@ -57,74 +64,126 @@ export function ContactForm() {
     }
   }
 
+  const placeholderFor = (field: Field) => {
+    if (field === 'name') return f.namePlaceholder;
+    if (field === 'email') return f.emailPlaceholder;
+    if (field === 'phone') return f.phonePlaceholder;
+    return f.messagePlaceholder;
+  };
+
   return (
-    <div className="mt-10 rounded-g2-lg bg-white p-6 text-left md:p-8">
-      <h3 className="font-display text-2xl font-extrabold text-deep-navy">{f.title}</h3>
-      <p className="mt-2 font-sans text-base text-body">{f.lede}</p>
-      <form noValidate onSubmit={onSubmit} aria-label={f.title} className="mt-6 grid gap-4">
-        <p className="font-sans text-sm text-body">{f.requiredNote}</p>
-        {FIELDS.map((field) => {
-          const id = `contact-${field}`;
-          const err = errors[field];
-          const shared = {
-            id,
-            name: field,
-            required: true,
-            className: inputClass,
-            'aria-invalid': err ? true : undefined,
-            'aria-describedby': err ? `${id}-error` : undefined,
-          } as const;
-          return (
-            <div key={field}>
-              <div className="field">
-                {field === 'message' ? (
-                  <textarea {...shared} rows={4} maxLength={2000} placeholder=" " />
-                ) : (
-                  <input {...shared} type={inputType[field]} autoComplete={autoComplete[field]} maxLength={254} placeholder=" " />
+    <div className="surface-card outer-squircle p-6 shadow-elevated sm:p-8">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h2 className="text-lg font-semibold text-foreground">{f.title}</h2>
+        <span className="text-xs text-muted">
+          <span className="font-medium text-rose-500">*</span> {f.requiredNote}
+        </span>
+      </div>
+
+      <form noValidate onSubmit={onSubmit} aria-label={f.title} className="space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          {(['name', 'email', 'phone'] as const).map((field) => {
+            const id = `contact-${field}`;
+            const err = errors[field];
+            return (
+              <div key={field} className="relative">
+                <span className="absolute start-3 top-0 z-10 -translate-y-1/2 bg-surface px-1.5 text-xs font-medium text-foreground">
+                  <label htmlFor={id}>{f[field]}</label>
+                  <span className="text-rose-500" aria-hidden="true"> *</span>
+                </span>
+                <input
+                  id={id}
+                  name={field}
+                  type={inputType[field]}
+                  autoComplete={autoComplete[field]}
+                  required
+                  maxLength={254}
+                  placeholder={placeholderFor(field)}
+                  aria-invalid={err ? true : undefined}
+                  aria-describedby={err ? `${id}-error` : undefined}
+                  className="inner-squircle min-h-[44px] w-full border border-hairline bg-background px-3.5 py-2.5 text-foreground placeholder:text-subtleText focus:border-accentHover focus:outline-none"
+                />
+                {err && (
+                  <p id={`${id}-error`} className="mt-1.5 text-xs text-rose-500">
+                    {err === 'required' ? f.errors.required : f.errors[field]}
+                  </p>
                 )}
-                <label htmlFor={id} className="field-label font-sans text-base">
-                  {f[field]}
-                </label>
               </div>
-              {err && (
-                <p id={`${id}-error`} className="fade-up mt-1 font-sans text-sm text-red-700">
-                  {err === 'required' ? f.errors.required : f.errors[field]}
-                </p>
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
+
+          <div className="relative">
+            <label
+              htmlFor="contact-sector"
+              className="absolute start-3 top-0 z-10 -translate-y-1/2 bg-surface px-1.5 text-xs font-medium text-foreground"
+            >
+              {f.sector}
+            </label>
+            <input
+              id="contact-sector"
+              name="sector"
+              type="text"
+              maxLength={120}
+              placeholder={f.sectorPlaceholder}
+              className="inner-squircle min-h-[44px] w-full border border-hairline bg-background px-3.5 py-2.5 text-foreground placeholder:text-subtleText focus:border-accentHover focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="relative">
+          <span className="absolute start-3 top-0 z-10 -translate-y-1/2 bg-surface px-1.5 text-xs font-medium text-foreground">
+            <label htmlFor="contact-message">{f.message}</label>
+            <span className="text-rose-500" aria-hidden="true"> *</span>
+          </span>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={4}
+            required
+            maxLength={2000}
+            placeholder={f.messagePlaceholder}
+            aria-invalid={errors.message ? true : undefined}
+            aria-describedby={errors.message ? 'contact-message-error' : undefined}
+            className="inner-squircle w-full border border-hairline bg-background px-3.5 py-3 text-foreground placeholder:text-subtleText focus:border-accentHover focus:outline-none"
+          />
+          {errors.message && (
+            <p id="contact-message-error" className="mt-1.5 text-xs text-rose-500">
+              {errors.message === 'required' ? f.errors.required : f.errors.message}
+            </p>
+          )}
+        </div>
+
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label>
             Website
             <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
           </label>
         </div>
+
         {site.turnstileSiteKey && <div className="cf-turnstile" data-sitekey={site.turnstileSiteKey} />}
-        <div>
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="btn-micro btn-shine rounded-g2-sm bg-logo-teal px-5 py-3 font-sans text-sm font-semibold text-white disabled:opacity-60"
-          >
-            {status === 'sending' && <span className="spinner" aria-hidden="true" />}
-            {status === 'sending' ? f.sending : f.submit}
-          </button>
-        </div>
+
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+          className="btn-tactile inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-accent px-8 py-3 text-base font-medium text-accentForeground shadow-ambient hover-accent disabled:opacity-60"
+        >
+          {status === 'sending' ? f.sending : f.submit}
+        </button>
+
         {status === 'sent' && (
-          <p role="status" className="fade-up flex items-center gap-2 font-sans text-sm font-semibold text-logo-teal">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="draw-check h-5 w-5">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
+          <p role="status" className="flex items-center gap-2 text-sm font-medium text-accent">
+            <CheckIcon className="h-4 w-4 shrink-0" />
             {f.success}
           </p>
         )}
+
         {status === 'failed' && (
-          <p role="alert" className="fade-up font-sans text-sm font-semibold text-red-700">
+          <p role="alert" className="text-sm font-medium text-rose-500">
             {f.failed}
           </p>
         )}
-        <p className="font-sans text-xs text-body">{f.privacy}</p>
+
+        <p className="text-xs text-muted">{f.privacy}</p>
       </form>
     </div>
   );

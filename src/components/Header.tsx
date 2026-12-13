@@ -1,28 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { assets } from '../lib/assets';
 import { useContent, useLang, type Lang } from '../i18n';
-import { getContactOptions } from '../lib/contact';
 import { pages, type PageId } from '../lib/pages';
-import { track } from '../lib/analytics';
+import { useTheme } from '../lib/theme';
 import type { NavItem } from '../puck/defaults';
-import { site } from '../site.config';
-import { BrandIcon } from './BrandIcon';
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon, TaktisWordmark } from './Icons';
 
 const langs: [Lang, string, string][] = [
   ['id', 'ID', 'Bahasa Indonesia'],
   ['en', 'EN', 'English'],
 ];
 
-// Soft colour that blooms behind a nav item on hover and on the current page.
-const aura: Record<PageId, string> = {
-  beranda: 'rgba(20,184,166,0.32)',
-  layanan: 'rgba(14,165,233,0.30)',
-  paket: 'rgba(99,102,241,0.28)',
-  'studi-kasus': 'rgba(245,158,11,0.28)',
-  tentang: 'rgba(16,185,129,0.28)',
-  kontak: 'rgba(139,92,246,0.28)',
-};
+const TOP_NAV_IDS: PageId[] = ['layanan', 'solusi', 'paket', 'studi-kasus', 'tentang'];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -30,7 +19,7 @@ export function Header() {
   const [customNav, setCustomNav] = useState<NavItem[] | null>(null);
   const c = useContent();
   const { lang, setLang } = useLang();
-  const wa = getContactOptions(site, c.contact)[0];
+  const { toggleTheme } = useTheme();
 
   useEffect(() => {
     if (typeof fetch !== 'function') return;
@@ -38,11 +27,8 @@ export function Header() {
     fetch(`/api/site?lang=${lang}`, { signal: ctrl.signal })
       .then((res) => (res && res.ok ? (res.json() as Promise<{ ok?: boolean; nav?: NavItem[] | null }>) : null))
       .then((json) => {
-        if (json?.ok && Array.isArray(json.nav) && json.nav.length > 0) {
-          setCustomNav(json.nav);
-        } else {
-          setCustomNav(null);
-        }
+        if (json?.ok && Array.isArray(json.nav) && json.nav.length > 0) setCustomNav(json.nav);
+        else setCustomNav(null);
       })
       .catch(() => setCustomNav(null));
     return () => ctrl.abort();
@@ -56,7 +42,7 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -64,102 +50,164 @@ export function Header() {
 
   const navItems: NavItem[] =
     customNav ??
-    pages.map((p, i) => ({
-      id: p.id,
-      label: c.ui.nav[i],
-      href: p.path,
-    }));
+    TOP_NAV_IDS.map((id) => {
+      const idx = pages.findIndex((p) => p.id === id);
+      return {
+        id,
+        label: c.ui.nav[idx],
+        href: pages[idx].path,
+      };
+    });
 
   return (
-    <header className={`site-header sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link to="/" aria-label="TAKTIS, ke beranda">
-          <img src={assets.logoTitle} alt="TAKTIS" className="h-8 w-auto" />
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+        scrolled ? 'glass-surface is-scrolled border-hairline' : 'border-transparent bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link to="/" viewTransition aria-label="TAKTIS, ke beranda" className="flex min-h-[44px] items-center">
+          <TaktisWordmark className="h-8 w-auto" />
         </Link>
-        <button
-          type="button"
-          className="btn-micro rounded-g2-sm border border-border px-3 py-2 font-sans text-sm font-semibold text-deep-navy md:hidden"
-          aria-expanded={open}
-          aria-controls="menu-utama"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {c.ui.menu}
-        </button>
-        <div
-          id="menu-utama"
-          className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-3 border-b border-border bg-white p-4 md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
-        >
-          <nav aria-label="Navigasi utama" className="glow-nav-wrap flex flex-col gap-1 rounded-g2-md md:flex-row md:items-center md:rounded-full">
-            {navItems.map((item) => {
-              const auraColor = aura[item.id as PageId] ?? 'rgba(20,184,166,0.28)';
-              const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-              return (
-                <div key={item.id} className="group/nav relative">
-                  <NavLink
-                    to={item.href}
-                    end={item.href === '/'}
-                    onClick={() => setOpen(false)}
-                    className="glow-item whitespace-nowrap font-sans text-sm font-medium text-navy"
-                  >
-                    <span className="glow-aura" aria-hidden="true" style={{ background: `radial-gradient(circle, ${auraColor} 0%, transparent 72%)` }} />
-                    <span className="glow-label inline-flex items-center gap-1">
-                      {item.label}
-                      {hasChildren && <span aria-hidden="true" className="text-[10px] opacity-60">▾</span>}
-                    </span>
-                  </NavLink>
-                  {hasChildren && (
-                    <div className="ml-4 mt-1 flex flex-col gap-1 md:invisible md:absolute md:left-0 md:top-full md:z-50 md:ml-0 md:mt-1.5 md:min-w-[180px] md:rounded-g2-md md:border md:border-white/95 md:bg-white/90 md:p-1.5 md:opacity-0 md:shadow-lg md:backdrop-blur-xl md:transition md:group-focus-within/nav:visible md:group-focus-within/nav:opacity-100 md:group-hover/nav:visible md:group-hover/nav:opacity-100">
-                      {item.children!.map((sub) => (
-                        <Link
-                          key={sub.id}
-                          to={sub.href}
-                          onClick={() => setOpen(false)}
-                          className="rounded-g2-sm px-3 py-2 font-sans text-xs font-medium text-deep-navy hover:bg-teal-50/70 hover:text-logo-teal"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
+
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigasi utama">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.id}
+              to={item.href}
+              viewTransition
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `min-h-[44px] inline-flex items-center px-1 text-sm transition-colors hover-text ${
+                  isActive ? 'font-medium text-foreground' : 'text-muted'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <div
+            role="group"
+            aria-label={c.ui.switchLabel}
+            data-active={lang}
+            className="hidden -space-x-px rounded-lg bg-surface shadow-ambient md:inline-flex"
+          >
+            {langs.map(([code, short, name], idx) => (
+              <button
+                key={code}
+                type="button"
+                aria-label={name}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+                className={`relative min-h-[36px] border border-hairline px-2.5 text-xs font-medium transition-colors focus-visible:z-10 ${
+                  idx === 0 ? 'rounded-s-lg' : 'rounded-e-lg'
+                } ${lang === code ? 'bg-accent text-accentForeground' : 'text-muted hover-text hover-surface'}`}
+              >
+                {short}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label={c.ui.themeLabel}
+            onClick={(e) => toggleTheme(e.currentTarget)}
+            className="btn-tactile relative inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground shadow-ambient hover-surface"
+          >
+            <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-all duration-200 dark:-rotate-90 dark:scale-0" />
+            <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-all duration-200 dark:rotate-0 dark:scale-100" />
+          </button>
+
           <Link
             to="/kontak"
-            onClick={() => setOpen(false)}
-            className="btn-micro rounded-g2-sm bg-logo-teal px-4 py-3 text-center font-sans text-sm font-semibold text-white md:hidden"
+            viewTransition
+            className="btn-tactile hidden min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2 text-sm font-medium text-accentForeground shadow-ambient hover-accent md:inline-flex"
           >
             {c.ui.menuCta}
           </Link>
+
+          <button
+            type="button"
+            aria-label={c.ui.menu}
+            aria-expanded={open}
+            aria-controls="mobile-menu-panel"
+            onClick={() => setOpen((v) => !v)}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-foreground hover-surface md:hidden"
+          >
+            <MenuIcon className="h-6 w-6" />
+          </button>
         </div>
-        <div role="group" aria-label={c.ui.switchLabel} data-active={lang} className="lang-switcher font-mono text-xs font-semibold">
-          <span className="lang-thumb" aria-hidden="true" />
-          {langs.map(([code, short, name]) => (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              aria-label={name}
-              aria-pressed={lang === code}
-              onClick={() => setLang(code)}
-              className={`lang-btn ${lang === code ? 'is-active' : ''}`}
-            >
-              {short}
-            </button>
-          ))}
-        </div>
-        <a
-          href={wa.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track('whatsapp_clicked', { where: 'header' })}
-          className="btn-micro hidden rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white md:inline-flex md:items-center md:gap-2"
-        >
-          <BrandIcon id="whatsapp" className="h-4 w-4" />
-          WhatsApp
-        </a>
       </div>
+
+      {open && (
+        <div id="mobile-menu-panel" className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 bg-background/85 backdrop-blur-md" onClick={() => setOpen(false)} />
+          <div className="panel-enter fixed inset-x-0 top-0 space-y-2 border-b border-hairline bg-surface p-6 shadow-elevated">
+            <div className="flex items-center justify-between pb-4">
+              <span className="text-lg font-semibold text-foreground">TAKTIS</span>
+              <div className="flex items-center gap-2">
+                {langs.map(([code, short, name]) => (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-label={name}
+                    aria-pressed={lang === code}
+                    onClick={() => setLang(code)}
+                    className={`min-h-[44px] rounded-lg border border-hairline px-3 text-xs font-medium ${
+                      lang === code ? 'bg-accent text-accentForeground' : 'text-muted'
+                    }`}
+                  >
+                    {short}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  aria-label={c.ui.themeLabel}
+                  onClick={(e) => toggleTheme(e.currentTarget)}
+                  className="btn-tactile relative inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-lg border border-hairline bg-surface text-foreground"
+                >
+                  <SunIcon className="h-[18px] w-[18px] rotate-0 scale-100 transition-all duration-200 dark:-rotate-90 dark:scale-0" />
+                  <MoonIcon className="absolute h-[18px] w-[18px] rotate-90 scale-0 transition-all duration-200 dark:rotate-0 dark:scale-100" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={c.ui.menuClose}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center text-muted hover-text"
+                >
+                  <CloseIcon className="h-6 w-6" />
+                </button>
+              </div>
+            </div>
+            <nav className="space-y-1" aria-label="Menu seluler">
+              {navItems.map((item) => (
+                <Link
+                  key={item.id}
+                  to={item.href}
+                  viewTransition
+                  onClick={() => setOpen(false)}
+                  className="block flex min-h-[44px] w-full items-center px-2 text-left text-base text-muted hover-text"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="pt-4">
+              <Link
+                to="/kontak"
+                viewTransition
+                onClick={() => setOpen(false)}
+                className="btn-tactile flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accentForeground"
+              >
+                {c.ui.menuCta}
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

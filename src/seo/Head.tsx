@@ -1,13 +1,49 @@
 import { Head as Helmet } from 'vite-react-ssg';
 import { useContent } from '../i18n';
-import { pages, type PageId } from '../lib/pages';
+import {
+  legalPages,
+  pages,
+  sectorPages,
+  type AnyPageId,
+  type LegalPageId,
+  type PageId,
+  type SectorId,
+} from '../lib/pages';
 import { site } from '../site.config';
 import { buildJsonLd } from './jsonld';
 
-export function Head({ page }: { page: PageId }) {
+function resolveSeo(content: ReturnType<typeof useContent>, page: AnyPageId): { title: string; description: string; path: string } {
+  const sectorMeta = sectorPages.find((s) => s.id === page);
+  if (sectorMeta) {
+    const sector = content.sectors.find((s) => s.id === (page as SectorId));
+    if (sector) {
+      return { title: sector.seo.title, description: sector.seo.description, path: sectorMeta.path };
+    }
+  }
+
+  const legalMeta = legalPages.find((l) => l.id === page);
+  if (legalMeta) {
+    const doc = content.legal[page as LegalPageId];
+    return { title: doc.seo.title, description: doc.seo.description, path: legalMeta.path };
+  }
+
+  const mainMeta = pages.find((p) => p.id === page);
+  const path = mainMeta?.path ?? '/';
+  if (page === 'beranda') {
+    return { title: content.seo.title, description: content.seo.description, path };
+  }
+  const pageSeo = content.seo.pages[page as Exclude<PageId, 'beranda'>];
+  return {
+    title: pageSeo?.title ?? content.seo.title,
+    description: pageSeo?.description ?? content.seo.description,
+    path,
+  };
+}
+
+export function Head({ page }: { page: AnyPageId }) {
   const content = useContent();
-  const { title, description } = page === 'beranda' ? content.seo : content.seo.pages[page];
-  const url = `${site.url}${pages.find((p) => p.id === page)!.path}`;
+  const { title, description, path } = resolveSeo(content, page);
+  const url = `${site.url}${path}`;
   const image = `${site.url}/og.png`;
   const json = JSON.stringify(buildJsonLd(content, page)).replace(/</g, '\\u003c');
   return (

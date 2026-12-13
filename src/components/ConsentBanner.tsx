@@ -1,40 +1,96 @@
-import { useEffect, useState } from 'react';
-import { setConsent } from '../lib/analytics';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useContent } from '../i18n';
+import { setConsent } from '../lib/analytics';
 
 const KEY = 'taktis-consent';
 
-export function ConsentBanner() {
+type ConsentContextValue = {
+  visible: boolean;
+  openBanner: () => void;
+  closeBanner: () => void;
+};
+
+const ConsentContext = createContext<ConsentContextValue>({
+  visible: false,
+  openBanner: () => {},
+  closeBanner: () => {},
+});
+
+export function ConsentProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false);
-  const { consent } = useContent().ui;
 
   useEffect(() => {
-    const saved = localStorage.getItem(KEY);
-    if (saved === 'granted') setConsent(true);
-    else if (saved === null) setVisible(true);
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === 'granted' || saved === 'accepted') setConsent(true);
+      else if (saved === null) {
+        const id = window.setTimeout(() => setVisible(true), 600);
+        return () => window.clearTimeout(id);
+      }
+    } catch {
+      /* ignore */
+    }
   }, []);
 
+  const openBanner = useCallback(() => setVisible(true), []);
+  const closeBanner = useCallback(() => setVisible(false), []);
+
+  return <ConsentContext.Provider value={{ visible, openBanner, closeBanner }}>{children}</ConsentContext.Provider>;
+}
+
+export function useConsentBanner() {
+  return useContext(ConsentContext);
+}
+
+export function ConsentBanner() {
+  const { visible, closeBanner } = useConsentBanner();
+  const { consent } = useContent().ui;
+
   const choose = (granted: boolean) => {
-    localStorage.setItem(KEY, granted ? 'granted' : 'denied');
+    try {
+      localStorage.setItem(KEY, granted ? 'granted' : 'denied');
+    } catch {
+      /* ignore */
+    }
     setConsent(granted);
-    setVisible(false);
+    closeBanner();
   };
 
   if (!visible) return null;
+
   return (
-    <div role="region" aria-label={consent.aria} className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white p-4 shadow-lg">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p className="font-sans text-sm text-body">
-          {consent.text}
-        </p>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => choose(false)} className="rounded-g2-sm border border-border px-4 py-2 font-sans text-sm font-semibold text-deep-navy">
-            {consent.decline}
-          </button>
-          <button type="button" onClick={() => choose(true)} className="rounded-g2-sm bg-logo-teal px-4 py-2 font-sans text-sm font-semibold text-white">
-            {consent.accept}
-          </button>
-        </div>
+    <div
+      role="region"
+      aria-label={consent.aria}
+      className="surface-card outer-squircle panel-enter fixed bottom-6 left-6 right-6 z-50 p-5 shadow-elevated md:left-auto md:right-6 md:max-w-sm"
+    >
+      <p className="mb-4 text-sm leading-relaxed text-bodyText">
+        {consent.text}{' '}
+        <Link to="/privasi" className="text-foreground underline hover-text">
+          {consent.privacyLink}
+        </Link>{' '}
+        &amp;{' '}
+        <Link to="/cookie" className="text-foreground underline hover-text">
+          {consent.cookieLink}
+        </Link>
+        .
+      </p>
+      <div className="flex gap-3">
+        <button
+          type="button"
+          onClick={() => choose(true)}
+          className="btn-tactile min-h-[44px] flex-1 rounded-full bg-accent px-4 text-sm font-medium text-accentForeground hover-accent"
+        >
+          {consent.accept}
+        </button>
+        <button
+          type="button"
+          onClick={() => choose(false)}
+          className="btn-tactile min-h-[44px] flex-1 rounded-full bg-surfaceTint px-4 text-sm font-medium text-muted hover-text"
+        >
+          {consent.decline}
+        </button>
       </div>
     </div>
   );

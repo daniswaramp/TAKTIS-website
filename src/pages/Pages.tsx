@@ -1,17 +1,17 @@
 import { CtaBar } from '../components/CtaBar';
 import { DynamicPage } from '../components/DynamicPage';
 import { About } from '../sections/About';
-import { CaseStudy } from '../sections/CaseStudy';
+import { CaseStudy, CaseStudyPreview } from '../sections/CaseStudy';
 import { Contact } from '../sections/Contact';
 import { Faq } from '../sections/Faq';
 import { Hero } from '../sections/Hero';
 import { HowItWorks } from '../sections/HowItWorks';
 import { Plans } from '../sections/Plans';
 import { Problem } from '../sections/Problem';
-import { Services } from '../sections/Services';
+import { SectorPreview } from '../sections/SectorPreview';
+import { Services, ServicesPreview } from '../sections/Services';
 import { Head } from '../seo/Head';
 
-// Sections are direct children of <main> (the Layout), which the scroll snap and reveal CSS rely on.
 export const HomePage = () => (
   <>
     <Head page="beranda" />
@@ -21,7 +21,12 @@ export const HomePage = () => (
         <>
           <Hero />
           <Problem />
+          <ServicesPreview />
+          <SectorPreview />
           <HowItWorks />
+          <CaseStudyPreview />
+          <Plans />
+          <Faq />
           <CtaBar />
         </>
       }
@@ -51,7 +56,7 @@ export const PlansPage = () => (
       slug="paket"
       fallback={
         <>
-          <Plans />
+          <Plans asPage />
           <Faq />
           <CtaBar />
         </>
@@ -90,7 +95,6 @@ export const AboutPage = () => (
   </>
 );
 
-// The contact page is the call to action, so it has no bar of its own.
 export const ContactPage = () => (
   <>
     <Head page="kontak" />
