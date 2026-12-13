@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Header } from './components/Header';
 import { content } from './content';
 import { contentEn } from './content.en';
@@ -75,6 +75,19 @@ describe('language switcher', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bahasa Indonesia' }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.hero.title);
     expect(document.documentElement.lang).toBe('id');
+  });
+
+  it('swaps the words in place with a short fade, without a page-wide transition', () => {
+    const vt = vi.fn();
+    (document as Document & { startViewTransition?: unknown }).startViewTransition = vt;
+    setup();
+    const heading = screen.getByRole('heading', { level: 1 });
+    fireEvent.click(screen.getByRole('button', { name: 'English' }));
+    expect(vt).not.toHaveBeenCalled();
+    expect(screen.getByRole('heading', { level: 1 })).toBe(heading);
+    expect(heading).toHaveTextContent(contentEn.hero.title);
+    expect(document.documentElement.dataset.langSwap).toBe('');
+    Reflect.deleteProperty(document, "startViewTransition");
   });
 
   it('restores a saved English choice on load', () => {

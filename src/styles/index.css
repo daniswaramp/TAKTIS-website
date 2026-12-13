@@ -330,6 +330,28 @@ html:not(.dark) .btn-tactile * {
   z-index: 9999;
 }
 
+/* Language switch: text swaps in place, then settles in with a short fade (i18n.tsx). */
+@keyframes langSettle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html[data-lang-swap] #main,
+html[data-lang-swap] footer,
+html[data-lang-swap] header nav {
+  animation: langSettle 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-lang-swap] #main,
+  html[data-lang-swap] footer,
+  html[data-lang-swap] header nav {
+    animation: none;
+  }
+}
+
 /* Route shared-element morph View Transition */
 html[data-vt='morph'] .panel-enter,
 html[data-vt='morph'] .reveal-item {

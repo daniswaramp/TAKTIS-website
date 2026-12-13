@@ -1,7 +1,24 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  startTransition,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { content, type Content } from './content';
 import { contentEn } from './content.en';
-import { runWaveTransition } from './lib/wave';
+import { getWaveOrigin } from './lib/wave';
+import { prefersLightMotion } from './lib/morph';
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const prefersReduced = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export type Lang = 'id' | 'en';
 const KEY = 'taktis-lang';
@@ -19,38 +36,52 @@ export function ContentOverrideProvider({ value, children }: { value: Partial<Co
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('id');
-  const cleanupRef = useRef<(() => void) | null>(null);
+  // Set by a user's switch, so the soft fade runs only then and not for a saved choice on load.
+  const swapRef = useRef(false);
 
   // Pre-rendered HTML is Indonesian; a saved choice is applied after hydration.
   useEffect(() => {
     if (localStorage.getItem(KEY) === 'en') setLangState('en');
-    return () => {
-      cleanupRef.current?.();
-      cleanupRef.current = null;
-    };
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // The switch swaps text in place: same page, same layout, same scroll position, nothing
+  // re-mounted. A full-page view transition used to freeze the page while it snapshotted and
+  // re-rendered everything; now the new words just settle in with a short fade.
+  useIsoLayoutEffect(() => {
+    if (!swapRef.current) return;
+    swapRef.current = false;
+    const root = document.documentElement;
+    delete root.dataset.langSwap;
+    void root.offsetWidth; // restart the fade if the user switches again quickly
+    root.dataset.langSwap = '';
+    const id = setTimeout(() => {
+      delete root.dataset.langSwap;
+    }, 260);
+    return () => clearTimeout(id);
+  }, [lang]);
+
   const setLang = useCallback(
     (l: Lang, triggerEl?: HTMLElement | null) => {
       if (l === lang) return;
-      const apply = () => {
-        try {
-          localStorage.setItem(KEY, l);
-        } catch {
-          /* ignore storage access errors */
-        }
-        document.documentElement.lang = l;
-        setLangState(l);
-      };
-      if (triggerEl) {
-        void runWaveTransition(triggerEl, apply, cleanupRef);
-      } else {
-        apply();
+      try {
+        localStorage.setItem(KEY, l);
+      } catch {
+        /* ignore storage access errors */
       }
+      document.documentElement.lang = l;
+      const soft = !prefersReduced() && !prefersLightMotion();
+      if (triggerEl && soft) {
+        const { x, y } = getWaveOrigin(triggerEl);
+        (window as Window & { __triggerTopoRipple?: (rx: number, ry: number) => void }).__triggerTopoRipple?.(x, y);
+      }
+      swapRef.current = soft;
+      // A transition render keeps the page responsive on slow phones: React can yield between
+      // components instead of blocking the main thread for the whole page at once.
+      startTransition(() => setLangState(l));
     },
     [lang],
   );
