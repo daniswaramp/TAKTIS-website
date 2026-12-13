@@ -14,6 +14,65 @@ type ViewTransitionDocument = Document & {
 
 let activeCleanup: (() => void) | null = null;
 
+/** The title inside a morphing card; it flies as its own layer so the text glides instead of stretching. */
+function findTitle(el: HTMLElement | null): HTMLElement | null {
+  return el?.querySelector<HTMLElement>('[data-morph-title]') ?? null;
+}
+
+/** Corner radius as drawn, so a pill (9999px) morphs from half its height instead of from 9999px. */
+function visibleRadius(el: HTMLElement, rect: DOMRect): string {
+  const raw = parseFloat(getComputedStyle(el).borderTopLeftRadius || '0');
+  const r = Math.min(Number.isFinite(raw) ? raw : 0, rect.height / 2, rect.width / 2);
+  return `${Math.max(0, Math.round(r * 10) / 10)}px`;
+}
+
+const TARGET_WAIT_MS = 2000;
+const TARGET_POLL_MS = 16;
+
+/** Resolves with the destination card once the route at `toPath` has rendered it, or null on timeout. */
+async function waitForTarget(
+  selector: string,
+  sourceEl: HTMLElement,
+  toPath: string,
+): Promise<HTMLElement | null> {
+  const deadline = Date.now() + TARGET_WAIT_MS;
+  let settledPolls = 0;
+  for (;;) {
+    const arrived = window.location.pathname === toPath || !sourceEl.isConnected;
+    if (arrived) {
+      const matches = Array.from(document.querySelectorAll<HTMLElement>(selector));
+      const candidate = matches.find((el) => el !== sourceEl && el.isConnected);
+      if (candidate) return candidate;
+      // React can reuse the very same card node for the next page (module chip to module chip);
+      // once the URL has changed and a render has had time to land, that node is the target.
+      if (settledPolls >= 2 && matches.includes(sourceEl)) return sourceEl;
+      settledPolls += 1;
+    }
+    if (Date.now() >= deadline) return null;
+    await new Promise<void>((r) => setTimeout(r, TARGET_POLL_MS));
+  }
+}
+
+type LowEndNavigator = Navigator & {
+  deviceMemory?: number;
+  connection?: { saveData?: boolean };
+};
+
+/**
+ * Devices that asked to save data or report little memory or few cores skip the morph and change
+ * page at once: a view transition snapshots the whole page, which is what stutters on them.
+ */
+export function prefersLightMotion(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const nav = navigator as LowEndNavigator;
+  if (nav.connection?.saveData) return true;
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 2) return true;
+  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 2) {
+    return true;
+  }
+  return false;
+}
+
 export interface TriggerRouteMorphOptions {
   sourceEl: HTMLElement | null;
   targetKey: string;
@@ -47,6 +106,7 @@ export async function triggerRouteMorph({
 
   if (
     prefersReduced ||
+    prefersLightMotion() ||
     !sourceEl ||
     !sourceEl.isConnected ||
     !targetKey ||
@@ -74,12 +134,19 @@ export async function triggerRouteMorph({
     ? `[data-morph-target="${escapedKey}"][data-morph-sector="${escapedSector}"], [data-morph-target="${escapedKey}"]`
     : `[data-morph-target="${escapedKey}"]`;
 
+  const toPath = new URL(to, window.location.href).pathname;
+
   const root = document.documentElement;
   root.dataset.vt = 'morph';
   sourceEl.style.viewTransitionName = 'morph-card';
+  const sourceTitle = findTitle(sourceEl);
+  if (sourceTitle) sourceTitle.style.viewTransitionName = 'morph-title';
+  root.style.setProperty('--vt-radius-from', visibleRadius(sourceEl, sourceRect));
+  root.style.setProperty('--vt-radius-to', root.style.getPropertyValue('--vt-radius-from'));
   (window as Window & { __pauseTopo?: (ms: number) => void }).__pauseTopo?.(460);
 
   let targetEl: HTMLElement | null = null;
+  let targetTitle: HTMLElement | null = null;
   let transition: ViewTransitionLike | null = null;
   let transitionFinished = false;
   let navigated = false;
@@ -94,9 +161,19 @@ export async function triggerRouteMorph({
       transition?.skipTransition?.();
     }
     sourceEl.style.viewTransitionName = '';
+    if (sourceTitle) sourceTitle.style.viewTransitionName = '';
     if (targetEl) {
       targetEl.style.viewTransitionName = '';
     }
+    if (targetTitle) targetTitle.style.viewTransitionName = '';
+    root.style.removeProperty('--vt-radius-from');
+    root.style.removeProperty('--vt-radius-to');
+    // While the morph runs, CSS holds .panel-enter at `animation: none`. Dropping that rule would
+    // start the entrance fade from opacity 0 on a page that is already showing, which reads as a
+    // blink just after the card lands. Mark the panels as entered so they stay put.
+    document.querySelectorAll<HTMLElement>('.panel-enter').forEach((el) => {
+      el.setAttribute('data-entered', '');
+    });
     if (root.dataset.vt === 'morph') {
       delete root.dataset.vt;
     }
@@ -109,18 +186,15 @@ export async function triggerRouteMorph({
   try {
     transition = doc.startViewTransition(async () => {
       sourceEl.style.viewTransitionName = '';
+      if (sourceTitle) sourceTitle.style.viewTransitionName = '';
       flushSync(() => {
         navigated = true;
         navigate(to);
       });
-      for (let i = 0; i < 4; i++) {
-        const candidate = document.querySelector<HTMLElement>(selector);
-        if (candidate && candidate !== sourceEl) {
-          targetEl = candidate;
-          break;
-        }
-        await new Promise<void>((r) => requestAnimationFrame(() => r()));
-      }
+      // The new page normally renders inside flushSync (main.tsx drops vite-react-ssg's empty
+      // static loaders). If a route ever commits later, wait for it with timers:
+      // requestAnimationFrame does not run while a view transition holds rendering.
+      targetEl = await waitForTarget(selector, sourceEl, toPath);
       window.scrollTo?.({ top: 0, left: 0, behavior: 'instant' });
       if (targetEl) {
         const rect = targetEl.getBoundingClientRect();
@@ -128,6 +202,12 @@ export async function triggerRouteMorph({
           targetEl.scrollIntoView?.({ block: 'center', behavior: 'instant' as ScrollBehavior });
         }
         targetEl.style.viewTransitionName = 'morph-card';
+        root.style.setProperty('--vt-radius-to', visibleRadius(targetEl, targetEl.getBoundingClientRect()));
+        // Only pair titles when both cards have one; a lone title would just fade.
+        if (sourceTitle) {
+          targetTitle = findTitle(targetEl);
+          if (targetTitle) targetTitle.style.viewTransitionName = 'morph-title';
+        }
       }
     });
 
@@ -143,10 +223,12 @@ export async function triggerRouteMorph({
       },
     );
 
+    // The safety cap starts once the new page is in, so a slow first load can't cut the morph short.
+    await Promise.resolve(transition.updateCallbackDone).catch(() => {});
     await Promise.race([
       finishedPromise,
       new Promise<void>((r) => {
-        timerId = setTimeout(r, 520);
+        timerId = setTimeout(r, 700);
       }),
     ]);
   } catch {

@@ -217,6 +217,10 @@ html:not(.dark) .btn-tactile * {
 .panel-enter {
   animation: panelEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+/* Set by morph.ts on a page that arrived through a card morph: it is already on screen. */
+.panel-enter[data-entered] {
+  animation: none;
+}
 
 /* Sliding Segmented Control (2D morph + shared timing family) */
 .segmented {
@@ -358,12 +362,15 @@ html[data-vt='morph'] header {
     opacity: 1;
   }
 }
+/* No-dip cross-fades: the outgoing layer stays fully opaque underneath while the incoming one
+   fades in on top. Fading both at once (with normal blending) lets the background show through
+   mid-way, which reads as a blink. Opacity only, so it stays on the compositor. */
 :root[data-vt='morph']::view-transition-old(root) {
-  animation: vtFadeOut 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-new(root) {
-  animation: vtFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+  animation: vtFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-group(morph-card) {
@@ -371,10 +378,21 @@ html[data-vt='morph'] header {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 70;
 }
+/* The card's corners morph too: a pill CTA rounds out into the squircle card (and back).
+   morph.ts sets --vt-radius-from / --vt-radius-to from the two elements as drawn. */
+@keyframes vtCardRadius {
+  from {
+    border-radius: var(--vt-radius-from, 20px);
+  }
+  to {
+    border-radius: var(--vt-radius-to, 20px);
+  }
+}
 :root[data-vt='morph']::view-transition-image-pair(morph-card) {
   isolation: isolate;
   overflow: clip;
-  border-radius: 20px;
+  border-radius: var(--vt-radius-to, 20px);
+  animation: vtCardRadius 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 :root[data-vt='morph']::view-transition-old(morph-card),
 :root[data-vt='morph']::view-transition-new(morph-card) {
@@ -385,10 +403,154 @@ html[data-vt='morph'] header {
   mix-blend-mode: normal;
 }
 :root[data-vt='morph']::view-transition-old(morph-card) {
-  animation: vtFadeOut 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: none;
 }
 :root[data-vt='morph']::view-transition-new(morph-card) {
-  animation: vtFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  animation: vtFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Shared title: the card's heading flies as its own layer, so it slides and resizes
+   between the two pages instead of stretching inside the card snapshot. */
+:root[data-vt='morph']::view-transition-group(morph-title) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 71;
+}
+:root[data-vt='morph']::view-transition-old(morph-title),
+:root[data-vt='morph']::view-transition-new(morph-title) {
+  mix-blend-mode: normal;
+}
+:root[data-vt='morph']::view-transition-old(morph-title) {
+  animation: vtFadeOut 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt='morph']::view-transition-new(morph-title) {
+  animation: vtFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Plain page changes (React Router links with viewTransition; morph and wave set data-vt and
+   style their own): the header stays put and only the page content lifts out and settles in,
+   instead of the whole window cross-fading. view-transition-name does nothing outside a transition. */
+html:not([data-vt]) header.site-header {
+  view-transition-name: site-header;
+}
+html:not([data-vt]) #main {
+  view-transition-name: page-main;
+}
+:root:not([data-vt])::view-transition-group(site-header) {
+  animation: none;
+  z-index: 60;
+}
+:root:not([data-vt])::view-transition-group(page-main) {
+  animation: none;
+}
+@keyframes vtPageOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vtPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+:root:not([data-vt])::view-transition-old(page-main) {
+  animation: vtPageOut 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root:not([data-vt])::view-transition-new(page-main) {
+  animation: vtPageIn 280ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+/* Mobile menu: the three lines morph into an X, and the panel lifts away on close. */
+.menu-toggle-icon line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 240ms var(--ease-morph),
+    opacity 160ms var(--ease-morph);
+}
+.menu-toggle-icon[data-open='true'] .mt-l1 {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle-icon[data-open='true'] .mt-l2 {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.menu-toggle-icon[data-open='true'] .mt-l3 {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@keyframes menuLine1In {
+  from {
+    transform: none;
+  }
+}
+@keyframes menuLine2In {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* backwards fill: the morph plays from the menu lines, then the [data-open] state holds the X
+   and its transition can morph it back when the panel closes. */
+.menu-toggle-icon--enter[data-open='true'] .mt-l1,
+.menu-toggle-icon--enter[data-open='true'] .mt-l3 {
+  animation: menuLine1In 260ms var(--ease-morph) 40ms backwards;
+}
+.menu-toggle-icon--enter[data-open='true'] .mt-l2 {
+  animation: menuLine2In 200ms var(--ease-morph) 40ms backwards;
+}
+@keyframes panelExit {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.panel-exit {
+  animation: panelExit 200ms var(--ease-morph) forwards;
+}
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes backdropOut {
+  to {
+    opacity: 0;
+  }
+}
+.menu-backdrop-enter {
+  animation: backdropIn 220ms var(--ease-morph) both;
+}
+.menu-backdrop-exit {
+  animation: backdropOut 200ms var(--ease-morph) forwards;
+}
+
+/* Footer social icons take their brand colour on hover. */
+.footer-social {
+  transition:
+    color 160ms var(--ease-morph),
+    background-color 160ms var(--ease-morph);
+}
+.footer-social[aria-disabled='true'] {
+  cursor: default;
+}
+@media (hover: hover) {
+  .footer-social[data-social='instagram']:hover {
+    color: #e4405f;
+  }
+  .footer-social[data-social='linkedin']:hover {
+    color: #0a66c2;
+  }
+  html.dark .footer-social[data-social='linkedin']:hover {
+    color: #4c9be8;
+  }
+}
+.footer-social[data-social='instagram']:focus-visible {
+  color: #e4405f;
+}
+.footer-social[data-social='linkedin']:focus-visible {
+  color: #0a66c2;
 }
 
 .theme-wave-fallback {
@@ -847,6 +1009,9 @@ html.dark .workflow-svg-img {
   }
   .reveal-item,
   .panel-enter,
+  .panel-exit,
+  .menu-backdrop-enter,
+  .menu-backdrop-exit,
   .swap-enter-x,
   .swap-enter-y {
     opacity: 1 !important;
@@ -873,6 +1038,10 @@ html.dark .workflow-svg-img {
   }
   .hero-taktis-logo.is-answering {
     transform: none;
+  }
+  .menu-toggle-icon line {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
   }
   .hero-crowd-bob,
   .crowd-cursor,

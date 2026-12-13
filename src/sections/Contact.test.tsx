@@ -74,4 +74,13 @@ describe('Contact', () => {
     render(<Contact />);
     expect(screen.getAllByRole('link')).toHaveLength(1);
   });
+
+  it('puts the question form first and keeps WhatsApp as a secondary option', () => {
+    const { container } = render(<Contact />);
+    const form = container.querySelector('form');
+    const wa = screen.getByRole('link', { name: content.contact.labels.whatsapp });
+    expect(form).not.toBeNull();
+    expect(form!.compareDocumentPosition(wa) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(wa).not.toHaveAttribute('data-cta-primary');
+  });
 });

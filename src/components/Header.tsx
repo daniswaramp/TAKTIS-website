@@ -3,10 +3,11 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useContent, useLang, type Lang } from '../i18n';
 import { triggerCtaHandoff } from '../lib/ctaHandoff';
 import { triggerRouteMorph } from '../lib/morph';
+import { prefersReducedMotion } from '../lib/motion';
 import { pages, type PageId } from '../lib/pages';
 import { useTheme } from '../lib/theme';
 import type { NavItem } from '../puck/defaults';
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon, TaktisWordmark } from './Icons';
+import { MenuToggleIcon, MoonIcon, SunIcon, TaktisWordmark } from './Icons';
 
 const langs: [Lang, string, string][] = [
   ['id', 'ID', 'Bahasa Indonesia'],
@@ -15,8 +16,13 @@ const langs: [Lang, string, string][] = [
 
 const TOP_NAV_IDS: PageId[] = ['layanan', 'solusi', 'paket', 'studi-kasus', 'tentang'];
 
+/** How long the mobile menu panel takes to leave; matches .panel-exit in styles/index.css. */
+const MENU_EXIT_MS = 200;
+
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [customNav, setCustomNav] = useState<NavItem[] | null>(null);
   const c = useContent();
@@ -24,6 +30,36 @@ export function Header() {
   const { toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+  // Opens, or closes at once (used when a page is chosen, since the page change takes over).
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) => {
+    clearCloseTimer();
+    setClosing(false);
+    setOpenState(next);
+  };
+  // Closes with the exit animation: the panel lifts away while the X morphs back into the menu lines.
+  const closeMenu = () => {
+    if (!open || closeTimerRef.current !== null) return;
+    if (prefersReducedMotion()) {
+      setOpen(false);
+      return;
+    }
+    setClosing(true);
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      setClosing(false);
+      setOpenState(false);
+    }, MENU_EXIT_MS);
+  };
+  const menuShown = open && !closing;
+
+  useEffect(() => () => clearCloseTimer(), []);
   const [ctaHidden, setCtaHidden] = useState(() => location.pathname === '/kontak');
   const headerCtaRef = useRef<HTMLAnchorElement | null>(null);
   const prevBottomVisibleRef = useRef<boolean | null>(null);
@@ -43,7 +79,7 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeMenu();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
@@ -90,6 +126,13 @@ export function Header() {
           handedOffEl = heroOverlapped ? heroCta : null;
         }
       }
+
+      // Any other consult CTA on screen (e.g. "Konsultasi modul ini") makes the header one a duplicate.
+      const pageCtaVisible = Array.from(document.querySelectorAll<HTMLElement>('[data-page-cta]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top < window.innerHeight - 24 && r.bottom > 68;
+      });
+      if (pageCtaVisible) showHeaderCta = false;
 
       const prevBottomVisible = prevBottomVisibleRef.current;
       prevBottomVisibleRef.current = bottomVisible;
@@ -166,7 +209,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
         scrolled ? 'glass-surface is-scrolled border-hairline' : 'border-transparent bg-transparent'
       }`}
     >
@@ -239,20 +282,29 @@ export function Header() {
           <button
             type="button"
             aria-label={c.ui.menu}
-            aria-expanded={open}
+            aria-expanded={menuShown}
             aria-controls="mobile-menu-panel"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => (menuShown ? closeMenu() : setOpen(true))}
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-foreground hover-surface md:hidden"
           >
-            <MenuIcon className="h-6 w-6" />
+            <MenuToggleIcon open={menuShown} className="h-6 w-6" />
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-menu-panel" className="fixed inset-0 z-50 md:hidden">
-          <div className="fixed inset-0 bg-background/85 backdrop-blur-md" onClick={() => setOpen(false)} />
-          <div className="panel-enter fixed inset-x-0 top-0 space-y-2 border-b border-hairline bg-surface p-6 shadow-elevated">
+        <div
+          id="mobile-menu-panel"
+          data-closing={closing ? 'true' : undefined}
+          className={`fixed inset-0 z-50 md:hidden ${closing ? 'pointer-events-none' : ''}`}
+        >
+          <div
+            className={`fixed inset-0 bg-background/85 backdrop-blur-md ${closing ? 'menu-backdrop-exit' : 'menu-backdrop-enter'}`}
+            onClick={closeMenu}
+          />
+          <div
+            className={`${closing ? 'panel-exit' : 'panel-enter'} fixed inset-x-0 top-0 space-y-2 border-b border-hairline bg-surface p-6 shadow-elevated`}
+          >
             <div className="flex items-center justify-between pb-4">
               <span className="text-lg font-semibold text-foreground">TAKTIS</span>
               <div className="flex items-center gap-2">
@@ -282,10 +334,10 @@ export function Header() {
                 <button
                   type="button"
                   aria-label={c.ui.menuClose}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="flex min-h-[44px] min-w-[44px] items-center justify-center text-muted hover-text"
                 >
-                  <CloseIcon className="h-6 w-6" />
+                  <MenuToggleIcon open={!closing} enter className="h-6 w-6" />
                 </button>
               </div>
             </div>

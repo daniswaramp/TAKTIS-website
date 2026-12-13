@@ -220,3 +220,53 @@ export function RobotIcon({ className = 'w-4 h-4' }: IconProps) {
     </svg>
   );
 }
+
+// Phosphor InstagramLogo (regular weight).
+export function InstagramLogoIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 256 256" fill="currentColor" className={className} aria-hidden="true" focusable="false">
+      <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z" />
+    </svg>
+  );
+}
+
+// Phosphor LinkedinLogo (regular weight).
+export function LinkedinLogoIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 256 256" fill="currentColor" className={className} aria-hidden="true" focusable="false">
+      <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
+    </svg>
+  );
+}
+
+/**
+ * Menu icon whose three lines morph into an X. `open` sets the end state; `enter` plays the
+ * lines-to-X morph once on mount (used by the close button inside the mobile menu panel).
+ */
+export function MenuToggleIcon({
+  open = false,
+  enter = false,
+  className = 'h-6 w-6',
+}: {
+  open?: boolean;
+  enter?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      className={`menu-toggle-icon ${enter ? 'menu-toggle-icon--enter' : ''} ${className}`}
+      data-open={open ? 'true' : 'false'}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <line className="mt-l1" x1="4" y1="6" x2="20" y2="6" />
+      <line className="mt-l2" x1="4" y1="12" x2="20" y2="12" />
+      <line className="mt-l3" x1="4" y1="18" x2="20" y2="18" />
+    </svg>
+  );
+}

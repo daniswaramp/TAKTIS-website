@@ -140,7 +140,7 @@ export const content = {
   },
   cta: {
     title: 'Siap merapikan proses yang paling merepotkan?',
-    text: 'Konsultasi pertama gratis. Ceritakan prosesnya lewat WhatsApp atau formulir, lalu kita lihat bagian mana yang paling layak diotomasi lebih dulu.',
+    text: 'Konsultasi pertama gratis. Ceritakan prosesnya lewat formulir atau WhatsApp, lalu kita lihat bagian mana yang paling layak diotomasi lebih dulu.',
     secondary: 'Kirim pertanyaan',
   },
   hero: {
@@ -710,7 +710,7 @@ export const content = {
     title: 'Mari bicara tentang usaha Anda',
     lede: 'Konsultasi pertama gratis. Pilih cara yang paling nyaman, semuanya berujung ke kami langsung.',
     whatsappTitle: 'Chat via WhatsApp',
-    whatsappHint: 'Cara tercepat untuk bercerita tentang proses usaha Anda.',
+    whatsappHint: 'Kalau lebih suka chat, ceritakan proses usaha Anda di sini.',
     privacyTitle: 'Privasi data Anda',
     privacyNote: 'Data yang Anda kirim hanya dipakai untuk menanggapi permintaan Anda dan tidak dibagikan ke pihak lain.',
     labels: { whatsapp: 'Chat via WhatsApp', booking: 'Jadwalkan Konsultasi Gratis', form: 'Isi Formulir' },

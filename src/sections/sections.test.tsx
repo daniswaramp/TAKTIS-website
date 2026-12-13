@@ -53,6 +53,14 @@ describe('sections', () => {
     fireEvent.click(wa);
     expect(track).toHaveBeenCalledWith('whatsapp_clicked', expect.anything());
 
+    // The consultation form is the main call to action; WhatsApp is the second option.
+    const consult = screen.getByRole('link', { name: content.hero.ctaSecondary });
+    expect(consult).toHaveAttribute('href', '/kontak');
+    expect(consult).toHaveAttribute('data-cta-primary');
+    expect(wa).not.toHaveAttribute('data-cta-primary');
+    const heroLinks = screen.getAllByRole('link');
+    expect(heroLinks.indexOf(consult)).toBeLessThan(heroLinks.indexOf(wa));
+
     const layers = [...container.querySelectorAll<HTMLElement>('[data-hero-layer]')].map(
       (el) => el.dataset.heroLayer,
     );
