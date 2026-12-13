@@ -62,7 +62,8 @@ export function Header() {
   useEffect(() => () => clearCloseTimer(), []);
   const [ctaHidden, setCtaHidden] = useState(() => location.pathname === '/kontak');
   const headerCtaRef = useRef<HTMLAnchorElement | null>(null);
-  const prevBottomVisibleRef = useRef<boolean | null>(null);
+  const prevShowRef = useRef<boolean | null>(null);
+  const prevPartnerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (typeof fetch !== 'function') return;
@@ -92,7 +93,8 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    prevBottomVisibleRef.current = null;
+    prevShowRef.current = null;
+    prevPartnerRef.current = null;
     if (location.pathname === '/kontak') {
       setCtaHidden(true);
       return;
@@ -117,9 +119,12 @@ export function Header() {
       const bottomVisible = Boolean(bottomRect && bottomRect.top < window.innerHeight - 24 && bottomRect.bottom > 68);
 
       let showHeaderCta = !bottomVisible;
+      let heroCta: HTMLElement | null = null;
+      let heroInView = false;
       if (isHome) {
-        const heroCta = document.getElementById('hero-cta-secondary');
+        heroCta = document.getElementById('hero-cta-secondary');
         const heroOverlapped = heroCta ? heroCta.getBoundingClientRect().top <= 68 : true;
+        heroInView = Boolean(heroCta) && !heroOverlapped;
         showHeaderCta = heroOverlapped && !bottomVisible;
         if (heroCta) {
           heroCta.classList.toggle('cta-handed-off', heroOverlapped);
@@ -128,14 +133,20 @@ export function Header() {
       }
 
       // Any other consult CTA on screen (e.g. "Konsultasi modul ini") makes the header one a duplicate.
-      const pageCtaVisible = Array.from(document.querySelectorAll<HTMLElement>('[data-page-cta]')).some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.height > 0 && r.top < window.innerHeight - 24 && r.bottom > 68;
-      });
-      if (pageCtaVisible) showHeaderCta = false;
+      const pageCta =
+        Array.from(document.querySelectorAll<HTMLElement>('[data-page-cta]')).find((el) => {
+          const r = el.getBoundingClientRect();
+          return r.height > 0 && r.top < window.innerHeight - 24 && r.bottom > 68;
+        }) ?? null;
+      if (pageCta) showHeaderCta = false;
 
-      const prevBottomVisible = prevBottomVisibleRef.current;
-      prevBottomVisibleRef.current = bottomVisible;
+      // The page button that stands in for the header one while it is hidden.
+      const partner: HTMLElement | null = bottomVisible ? bottomCta : pageCta ?? (heroInView ? heroCta : null);
+
+      const prevShow = prevShowRef.current;
+      prevShowRef.current = showHeaderCta;
+      const prevPartner = prevPartnerRef.current;
+      prevPartnerRef.current = partner;
 
       const inRouteMorph =
         (typeof document !== 'undefined' && document.documentElement.dataset.vt === 'morph') ||
@@ -144,29 +155,24 @@ export function Header() {
         cancelPendingHandoffRaf();
       }
 
+      // Shared element: one button travels between the header and the page button it hands off to.
       const headerCtaEl = headerCtaRef.current;
-      if (!inRouteMorph && prevBottomVisible !== null && prevBottomVisible !== bottomVisible) {
+      if (!inRouteMorph && prevShow !== null && prevShow !== showHeaderCta && headerCtaEl) {
         cancelPendingHandoffRaf();
-        if (bottomVisible && bottomCta && headerCtaEl) {
+        if (!showHeaderCta && partner) {
           const headerRect = headerCtaEl.getBoundingClientRect();
-          const targetRect = bottomCta.getBoundingClientRect();
-          if (headerRect.width > 20 && headerRect.height > 0 && targetRect.width > 0 && targetRect.height > 0) {
-            triggerCtaHandoff(headerCtaEl, bottomCta);
-          }
-        } else if (!bottomVisible && showHeaderCta && bottomCta && headerCtaEl) {
-          let handoffRan = false;
+          if (headerRect.width > 20 && headerRect.height > 0) triggerCtaHandoff(headerCtaEl, partner);
+        } else if (showHeaderCta && prevPartner && prevPartner.isConnected) {
+          const source = prevPartner;
+          const sourceRect = source.getBoundingClientRect();
+          // Read the header button's size before it starts expanding.
           handoffRafId = window.requestAnimationFrame(() => {
-            handoffRan = true;
             handoffRafId = 0;
             const latestHeaderCta = headerCtaRef.current;
-            if (!latestHeaderCta || !bottomCta.isConnected) return;
-            const headerRect = latestHeaderCta.getBoundingClientRect();
-            const sourceRect = bottomCta.getBoundingClientRect();
-            if (headerRect.width > 20 && headerRect.height > 0 && sourceRect.width > 0 && sourceRect.height > 0) {
-              triggerCtaHandoff(bottomCta, latestHeaderCta);
-            }
+            if (!latestHeaderCta || !source.isConnected) return;
+            if (getComputedStyle(latestHeaderCta).display === 'none') return;
+            if (sourceRect.width > 0 && sourceRect.height > 0) triggerCtaHandoff(source, latestHeaderCta);
           });
-          if (handoffRan) handoffRafId = 0;
         }
       }
 
@@ -190,7 +196,8 @@ export function Header() {
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
       cancelPendingHandoffRaf();
-      prevBottomVisibleRef.current = null;
+      prevShowRef.current = null;
+      prevPartnerRef.current = null;
       handedOffEl?.classList.remove('cta-handed-off');
       document.getElementById('hero-cta-secondary')?.classList.remove('cta-handed-off');
     };
