@@ -34,7 +34,6 @@ export function CtaBar({ whatsapp }: { whatsapp?: CtaBarWhatsApp } = {}) {
             data-cta-primary
             data-bottom-cta="konsultasi-cta"
             data-morph-cta="konsultasi-cta"
-            data-morph-title
             onClick={(e) => {
               e.preventDefault();
               track('form_clicked', { where: 'cta' });
@@ -47,7 +46,7 @@ export function CtaBar({ whatsapp }: { whatsapp?: CtaBarWhatsApp } = {}) {
             }}
             className="btn-tactile hover-accent inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-8 py-3.5 text-base font-medium text-accentForeground shadow-ambient"
           >
-            {c.cta.secondary}
+            <span data-morph-title>{c.cta.secondary}</span>
           </Link>
           <a
             href={wa.href}

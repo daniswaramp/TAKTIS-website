@@ -82,6 +82,28 @@ export interface TriggerRouteMorphOptions {
 }
 
 /** Shared-element morph across React Router route changes using native View Transitions + flushSync. */
+const RESHAPE_RATIO = 1.6;
+
+/** True when the two boxes differ so much in shape that scaling one into the other would distort it. */
+export function isReshape(a: { width: number; height: number }, b: { width: number; height: number }): boolean {
+  if (!a.width || !a.height || !b.width || !b.height) return false;
+  const ra = a.width / a.height;
+  const rb = b.width / b.height;
+  const shape = ra > rb ? ra / rb : rb / ra;
+  const area = (b.width * b.height) / (a.width * a.height);
+  return shape > RESHAPE_RATIO || area > 12 || area < 1 / 12;
+}
+
+function solidBg(el: HTMLElement): string {
+  let node: HTMLElement | null = el;
+  while (node) {
+    const bg = getComputedStyle(node).backgroundColor;
+    if (bg && bg !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg)) return bg;
+    node = node.parentElement;
+  }
+  return 'transparent';
+}
+
 export async function triggerRouteMorph({
   sourceEl,
   targetKey,
@@ -168,6 +190,9 @@ export async function triggerRouteMorph({
     if (targetTitle) targetTitle.style.viewTransitionName = '';
     root.style.removeProperty('--vt-radius-from');
     root.style.removeProperty('--vt-radius-to');
+    root.style.removeProperty('--vt-bg-from');
+    root.style.removeProperty('--vt-bg-to');
+    delete root.dataset.vtShape;
     // While the morph runs, CSS holds .panel-enter at `animation: none`. Dropping that rule would
     // start the entrance fade from opacity 0 on a page that is already showing, which reads as a
     // blink just after the card lands. Mark the panels as entered so they stay put.
@@ -202,7 +227,15 @@ export async function triggerRouteMorph({
           targetEl.scrollIntoView?.({ block: 'center', behavior: 'instant' as ScrollBehavior });
         }
         targetEl.style.viewTransitionName = 'morph-card';
-        root.style.setProperty('--vt-radius-to', visibleRadius(targetEl, targetEl.getBoundingClientRect()));
+        const targetRect = targetEl.getBoundingClientRect();
+        root.style.setProperty('--vt-radius-to', visibleRadius(targetEl, targetRect));
+        // A pill growing into a big card can't be a scaled picture of the pill: it would blow up
+        // into a blurry blob. Morph the box itself (size, corners, colour) and cross-fade contents.
+        if (isReshape(sourceRect, targetRect)) {
+          root.dataset.vtShape = 'reshape';
+          root.style.setProperty('--vt-bg-from', solidBg(sourceEl));
+          root.style.setProperty('--vt-bg-to', solidBg(targetEl));
+        }
         // Only pair titles when both cards have one; a lone title would just fade.
         if (sourceTitle) {
           targetTitle = findTitle(targetEl);

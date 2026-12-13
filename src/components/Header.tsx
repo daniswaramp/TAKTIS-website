@@ -269,7 +269,6 @@ export function Header() {
             id="header-cta-kontak"
             to="/kontak"
             data-morph-cta="konsultasi-cta"
-            data-morph-title
             onClick={(e) => {
               e.preventDefault();
               void triggerRouteMorph({
@@ -283,7 +282,7 @@ export function Header() {
               ctaHidden ? 'cta-docked-hidden' : 'md:min-w-[168px]'
             }`}
           >
-            {c.ui.menuCta}
+            <span data-morph-title>{c.ui.menuCta}</span>
           </Link>
 
           <button
@@ -365,7 +364,6 @@ export function Header() {
               <Link
                 to="/kontak"
                 data-morph-cta="konsultasi-cta"
-                data-morph-title
                 onClick={(e) => {
                   e.preventDefault();
                   setOpen(false);
@@ -378,7 +376,7 @@ export function Header() {
                 }}
                 className="btn-tactile flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-accentForeground"
               >
-                {c.ui.menuCta}
+                <span data-morph-title>{c.ui.menuCta}</span>
               </Link>
             </div>
           </div>

@@ -409,6 +409,31 @@ html[data-vt='morph'] header {
   animation: vtFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Reshape: a small pill grows into a big card (morph.ts sets data-vt-shape). Scaling the pill's
+   picture would blow it up into a smeared blob, so the box itself morphs: its size, corners and
+   colour travel, the pill's picture drops out at once, and the card's own content fades in late. */
+@keyframes vtCardBg {
+  from {
+    background-color: var(--vt-bg-from, transparent);
+  }
+  to {
+    background-color: var(--vt-bg-to, transparent);
+  }
+}
+:root[data-vt='morph'][data-vt-shape='reshape']::view-transition-image-pair(morph-card) {
+  background-color: var(--vt-bg-to, transparent);
+  animation:
+    vtCardRadius 340ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    vtCardBg 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt='morph'][data-vt-shape='reshape']::view-transition-old(morph-card) {
+  object-fit: fill;
+  animation: vtFadeOut 90ms linear both;
+}
+:root[data-vt='morph'][data-vt-shape='reshape']::view-transition-new(morph-card) {
+  animation: vtFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
 /* Shared title: the card's heading flies as its own layer, so it slides and resizes
    between the two pages instead of stretching inside the card snapshot. */
 :root[data-vt='morph']::view-transition-group(morph-title) {

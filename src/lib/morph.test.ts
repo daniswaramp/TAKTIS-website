@@ -100,4 +100,48 @@ describe('triggerRouteMorph', () => {
     expect(document.documentElement.dataset.vt).toBeUndefined();
     expect(document.querySelector<HTMLElement>('section.panel-enter')?.hasAttribute('data-entered')).toBe(true);
   });
+
+  it('reshapes a pill button into the contact card: flags the shape change and passes both colours', async () => {
+    window.history.replaceState(null, '', '/');
+    const pill = document.createElement('a');
+    pill.dataset.morphCta = 'konsultasi-cta';
+    pill.style.backgroundColor = 'rgb(13, 148, 136)';
+    const label = document.createElement('span');
+    label.setAttribute('data-morph-title', '');
+    pill.appendChild(label);
+    pill.getBoundingClientRect = () => ({ ...rect, width: 190, height: 48, bottom: 148, right: 190 }) as DOMRect;
+    document.body.appendChild(pill);
+
+    let shapeDuring: string | undefined;
+    let bgFrom = '';
+    let bgTo = '';
+    let titlePaired: string | null = null;
+    vtDoc().startViewTransition = (cb: () => Promise<void>) => {
+      const done = cb().then(() => {
+        const root = document.documentElement;
+        shapeDuring = root.dataset.vtShape;
+        bgFrom = root.style.getPropertyValue('--vt-bg-from');
+        bgTo = root.style.getPropertyValue('--vt-bg-to');
+        titlePaired =
+          document.querySelector<HTMLElement>('[data-morph-target] [data-morph-title]')?.style.viewTransitionName ?? null;
+      });
+      return { updateCallbackDone: done, ready: done, finished: done, skipTransition: () => {} };
+    };
+    const navigate = vi.fn((to: string) => {
+      window.history.pushState(null, '', to);
+      pill.remove();
+      const form = card('konsultasi-cta');
+      form.style.backgroundColor = 'rgb(255, 255, 255)';
+      form.getBoundingClientRect = () => ({ ...rect, width: 600, height: 640, bottom: 740, right: 600 }) as DOMRect;
+      document.body.appendChild(form);
+    }) as unknown as NavigateFunction;
+
+    await triggerRouteMorph({ sourceEl: pill, targetKey: 'konsultasi-cta', to: '/kontak', navigate });
+
+    expect(shapeDuring).toBe('reshape');
+    expect(bgFrom).toBe('rgb(13, 148, 136)');
+    expect(bgTo).toBe('rgb(255, 255, 255)');
+    expect(titlePaired).toBe('morph-title');
+    expect(document.documentElement.dataset.vtShape).toBeUndefined();
+  });
 });

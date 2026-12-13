@@ -117,7 +117,6 @@ export function ServicesPreview() {
                       <Link
                         to="/kontak"
                         data-morph-cta="konsultasi-cta"
-                        data-morph-title
                         onClick={(e) => {
                           e.preventDefault();
                           void triggerRouteMorph({
@@ -129,7 +128,7 @@ export function ServicesPreview() {
                         }}
                         className="btn-tactile inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-accent transition-colors hover-text"
                       >
-                        {s.askModule}
+                        <span data-morph-title>{s.askModule}</span>
                       </Link>
                     </div>
                   </div>
@@ -213,7 +212,6 @@ export function ServicesPreview() {
                   <Link
                     to="/kontak"
                     data-morph-cta="konsultasi-cta"
-                    data-morph-title
                     onClick={(e) => {
                       e.preventDefault();
                       void triggerRouteMorph({
@@ -225,7 +223,7 @@ export function ServicesPreview() {
                     }}
                     className="btn-tactile inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-accent transition-colors hover-text"
                   >
-                    {s.askModule}
+                    <span data-morph-title>{s.askModule}</span>
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
                 </div>

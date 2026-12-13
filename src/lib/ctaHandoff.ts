@@ -56,7 +56,9 @@ export function triggerCtaHandoff(fromEl: HTMLElement, toEl: HTMLElement): void 
 
   const fromRect = fromEl.getBoundingClientRect();
   const toRect = toEl.getBoundingClientRect();
-  if (!isRectWithinReasonableBounds(fromRect) || !isRectWithinReasonableBounds(toRect)) return;
+  // The target may still be collapsed (the header button grows as it appears); it is read live each frame.
+  if (!isRectWithinReasonableBounds(fromRect)) return;
+  if (toRect.width <= 0 && toRect.height <= 0 && getComputedStyle(toEl).display === 'none') return;
 
   const duration = prefersLightMotion() ? 200 : 300;
   (window as Window & { __pauseTopo?: (ms: number) => void }).__pauseTopo?.(duration + 60);

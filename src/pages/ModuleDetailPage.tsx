@@ -115,7 +115,6 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                   type="button"
                   data-page-cta
                   data-morph-cta="konsultasi-cta"
-                  data-morph-title
                   onClick={(e) =>
                     void triggerRouteMorph({
                       sourceEl: e.currentTarget,
@@ -126,7 +125,7 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                   }
                   className="btn-tactile hover-accent inline-flex min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accentForeground shadow-ambient"
                 >
-                  {isEN ? 'Consult on this module' : 'Konsultasi modul ini'}
+                  <span data-morph-title>{isEN ? 'Consult on this module' : 'Konsultasi modul ini'}</span>
                 </button>
               </div>
             </div>
