@@ -102,7 +102,7 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                 >
                   {mTitle}
                 </h1>
-                <p className="text-sm leading-relaxed text-bodyText sm:text-base">{mSubtitle}</p>
+                <p className="text-balance text-sm leading-relaxed text-bodyText sm:text-base">{mSubtitle}</p>
               </div>
 
               <ul className="space-y-3 px-1">

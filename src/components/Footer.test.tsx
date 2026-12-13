@@ -16,6 +16,8 @@ vi.mock('../site.config', () => ({
     contactEmail: null,
     turnstileSiteKey: null,
     locale: 'id-ID',
+    instagramUrl: 'https://instagram.com/taktis.solution/',
+    linkedinUrl: null,
   },
 }));
 
@@ -59,7 +61,7 @@ describe('Footer', () => {
     expect(screen.getByRole('region', { name: content.ui.consent.aria })).toBeInTheDocument();
   });
 
-  it('shows Instagram and LinkedIn icons that do nothing until their URLs are set', () => {
+  it('links Instagram to the TAKTIS account in a new tab', () => {
     render(
       <MemoryRouter>
         <ConsentProvider>
@@ -67,11 +69,24 @@ describe('Footer', () => {
         </ConsentProvider>
       </MemoryRouter>,
     );
-    ['Instagram', 'LinkedIn'].forEach((name) => {
-      const link = screen.getByRole('link', { name });
-      expect(link).toHaveAttribute('aria-disabled', 'true');
-      expect(link).not.toHaveAttribute('target');
-      expect(fireEvent.click(link)).toBe(false);
-    });
+    const link = screen.getByRole('link', { name: 'Instagram' });
+    expect(link).toHaveAttribute('href', 'https://instagram.com/taktis.solution/');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('shows the LinkedIn icon that does nothing until its URL is set', () => {
+    render(
+      <MemoryRouter>
+        <ConsentProvider>
+          <Footer />
+        </ConsentProvider>
+      </MemoryRouter>,
+    );
+    const link = screen.getByRole('link', { name: 'LinkedIn' });
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).not.toHaveAttribute('target');
+    expect(fireEvent.click(link)).toBe(false);
   });
 });

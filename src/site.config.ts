@@ -7,8 +7,8 @@ export const site = {
   contactEmail: null as string | null,
   turnstileSiteKey: '0x4AAAAAAGheBhLUC9DxYgGL' as string | null,
   locale: 'id-ID',
-  // TODO(Danis): paste the real profile URLs. While null, the footer shows the icons without a link.
-  instagramUrl: null as string | null,
+  // TODO(Danis): paste the LinkedIn profile URL. While null, the footer shows the icon without a link.
+  instagramUrl: 'https://instagram.com/taktis.solution/' as string | null,
   linkedinUrl: null as string | null,
 } as const;
 

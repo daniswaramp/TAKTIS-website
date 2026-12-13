@@ -90,11 +90,11 @@ export function CaseStudy() {
           </div>
         </div>
 
-        <div className="max-w-2xl">
-          <h2 className="mb-2 text-xl font-semibold text-foreground">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="mb-2 text-center text-xl font-semibold text-foreground">
             {isEN ? 'Sample Module 01 — Warehouse & Inventory' : 'Contoh modul 01 — Gudang & Stok'}
           </h2>
-          <p className="mb-6 text-sm text-muted">
+          <p className="mx-auto mb-6 max-w-xl text-balance text-center text-sm text-muted">
             {isEN
               ? 'Try filtering by supplier or adjusting stock counts to see the warehouse health ratio.'
               : 'Coba filter supplier atau ubah jumlah stok untuk melihat rasio kesehatan gudang.'}

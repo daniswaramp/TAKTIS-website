@@ -45,7 +45,7 @@ export function Footer() {
                 <BrandIcon id="whatsapp" className="h-5 w-5" />
               </a>
               {SOCIAL_LINKS.map(({ id, label, Icon, url }) => {
-                // TODO(Danis): set instagramUrl / linkedinUrl in src/site.config.ts. Until then the
+                // TODO(Danis): set linkedinUrl in src/site.config.ts. Until a URL is set the
                 // icon shows but the link does nothing.
                 const href = url();
                 return (
