@@ -2,11 +2,15 @@ import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CtaBar } from '../components/CtaBar';
 import { ArrowLeftIcon, CheckIcon } from '../components/Icons';
+import { DemoScroller } from '../components/DemoScroller';
 import { ModuleIcon, ModuleMiniDashboard } from '../components/ModuleMiniDashboard';
 import { MODULE_CODES, MODULE_DEMOS_EN, MODULE_DEMOS_ID, type ModuleCode } from '../data/moduleDemos';
 import { useContent, useLang } from '../i18n';
 import { triggerRouteMorph } from '../lib/morph';
 import { Head } from '../seo/Head';
+
+/** Width at which the demo dashboards show their full layout without squeezing or cutting text. */
+const DEMO_MIN_WIDTH = 560;
 
 /** Detail page for core TAKTIS modules (/layanan/01..07) with quick-switch pills and interactive preview. */
 export function ModuleDetailPage({ code }: { code: ModuleCode }) {
@@ -155,7 +159,12 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
                     Live Preview
                   </span>
                 </div>
-                <ModuleMiniDashboard code={code} />
+                <DemoScroller
+                  minWidth={DEMO_MIN_WIDTH}
+                  hint={isEN ? 'Swipe to see the whole demo' : 'Geser untuk melihat seluruh demo'}
+                >
+                  <ModuleMiniDashboard code={code} />
+                </DemoScroller>
               </div>
             </div>
           </div>
