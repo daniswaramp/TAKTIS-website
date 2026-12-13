@@ -127,6 +127,13 @@ export function Header() {
         }
       }
 
+      // Any other consult CTA on screen (e.g. "Konsultasi modul ini") makes the header one a duplicate.
+      const pageCtaVisible = Array.from(document.querySelectorAll<HTMLElement>('[data-page-cta]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top < window.innerHeight - 24 && r.bottom > 68;
+      });
+      if (pageCtaVisible) showHeaderCta = false;
+
       const prevBottomVisible = prevBottomVisibleRef.current;
       prevBottomVisibleRef.current = bottomVisible;
 

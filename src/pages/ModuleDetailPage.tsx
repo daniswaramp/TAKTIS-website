@@ -113,6 +113,7 @@ export function ModuleDetailPage({ code }: { code: ModuleCode }) {
               <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"
+                  data-page-cta
                   data-morph-cta="konsultasi-cta"
                   data-morph-title
                   onClick={(e) =>

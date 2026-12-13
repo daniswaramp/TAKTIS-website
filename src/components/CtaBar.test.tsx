@@ -43,4 +43,18 @@ describe('CtaBar', () => {
     setup();
     expect(screen.getByRole('link', { name: content.cta.secondary })).toHaveAttribute('href', '/kontak');
   });
+
+  it("swaps in a page's own WhatsApp button so the page shows only one", () => {
+    const onClick = vi.fn();
+    render(
+      <MemoryRouter>
+        <CtaBar whatsapp={{ href: 'https://wa.me/6287870851641?text=halo', label: 'Tanya untuk bidang ini', onClick }} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('link', { name: content.contact.labels.whatsapp })).toBeNull();
+    const wa = screen.getByRole('link', { name: 'Tanya untuk bidang ini' });
+    expect(wa).toHaveAttribute('href', 'https://wa.me/6287870851641?text=halo');
+    fireEvent.click(wa);
+    expect(onClick).toHaveBeenCalled();
+  });
 });

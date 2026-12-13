@@ -6,10 +6,19 @@ import { triggerRouteMorph } from '../lib/morph';
 import { site } from '../site.config';
 import { BrandIcon } from './BrandIcon';
 
-export function CtaBar() {
+export interface CtaBarWhatsApp {
+  href: string;
+  label: string;
+  onClick?: () => void;
+}
+
+/** `whatsapp` swaps in a page's own WhatsApp button (e.g. a sector's prefilled message), so the page
+ *  doesn't show two WhatsApp buttons one above the other. */
+export function CtaBar({ whatsapp }: { whatsapp?: CtaBarWhatsApp } = {}) {
   const c = useContent();
   const navigate = useNavigate();
-  const wa = getContactOptions(site, c.contact)[0];
+  const defaultWa = getContactOptions(site, c.contact)[0];
+  const wa = whatsapp ?? { href: defaultWa.href, label: defaultWa.label, onClick: () => track('whatsapp_clicked', { where: 'cta' }) };
 
   return (
     <section aria-labelledby="cta-title" className="py-20 md:py-28">
@@ -23,7 +32,7 @@ export function CtaBar() {
             href={wa.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track('whatsapp_clicked', { where: 'cta' })}
+            onClick={wa.onClick}
             className="btn-tactile hover-accent inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-base font-medium text-accentForeground shadow-ambient"
           >
             <BrandIcon id="whatsapp" className="h-[18px] w-[18px] shrink-0" />

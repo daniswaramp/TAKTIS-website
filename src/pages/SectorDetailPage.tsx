@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BrandIcon } from '../components/BrandIcon';
 import { CtaBar } from '../components/CtaBar';
 import { ArrowLeftIcon, CheckIcon } from '../components/Icons';
 import { SectorWorkflow } from '../components/SectorWorkflow';
@@ -121,20 +120,15 @@ export function SectorDetailPage({ sectorId }: { sectorId: SectorId }) {
               ))}
             </div>
           </div>
-
-          <a
-            href={buildWhatsAppUrl(site.whatsapp, sector.waMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('whatsapp_clicked', { where: 'sector', sector: sector.id })}
-            className="btn-tactile hover-accent inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-base font-medium text-accentForeground shadow-ambient"
-          >
-            <BrandIcon id="whatsapp" className="h-[18px] w-[18px]" />
-            {copy.askSector}
-          </a>
         </div>
       </section>
-      <CtaBar />
+      <CtaBar
+        whatsapp={{
+          href: buildWhatsAppUrl(site.whatsapp, sector.waMessage),
+          label: copy.askSector,
+          onClick: () => track('whatsapp_clicked', { where: 'sector', sector: sector.id }),
+        }}
+      />
     </>
   );
 }
