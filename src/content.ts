@@ -936,6 +936,7 @@ export const content = {
       servicesHeading: 'Layanan',
       backendHeading: 'Backend',
       detailsOpen: 'Lihat rincian',
+      detailsClose: 'Tutup',
       examplesHeading: 'Contoh aplikasi (demo)',
       examplesNote: 'Contoh ilustrasi. TAKTIS belum punya klien, jadi ini bukan proyek yang sudah dikerjakan.',
       prosHeading: 'Kelebihan',

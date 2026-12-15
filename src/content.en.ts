@@ -860,6 +860,7 @@ export const contentEn: Content = {
       servicesHeading: 'Services',
       backendHeading: 'Backend',
       detailsOpen: 'See details',
+      detailsClose: 'Close',
       examplesHeading: 'Example apps (demo)',
       examplesNote: 'Illustrative examples. TAKTIS has no clients yet, so these are not past projects.',
       prosHeading: 'Pros',

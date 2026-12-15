@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import type { Plan } from '../content';
-import { CaretDownIcon, CheckIcon, MinusIcon } from '../components/Icons';
+import { CheckIcon } from '../components/Icons';
+import { PlanModal } from '../components/PlanModal';
 import { RevealGroup } from '../components/RevealGroup';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
@@ -37,53 +38,6 @@ function VpsOptions({ plan, heading }: { plan: Plan; heading: string }) {
         {current.note}
       </p>
     </div>
-  );
-}
-
-function Details({ plan }: { plan: Plan }) {
-  const s = useContent().sections.plans;
-  return (
-    <details className="group mb-6">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-sm font-medium text-accentHover [&::-webkit-details-marker]:hidden">
-        {s.detailsOpen}
-        <CaretDownIcon className="h-4 w-4 transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="mt-2 space-y-5">
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-foreground">{s.examplesHeading}</p>
-          <p className="mb-2 text-xs leading-relaxed text-bodyText">{s.examplesNote}</p>
-          <ul className="list-disc space-y-2 pl-5">
-            {plan.examples.map((item) => (
-              <li key={item} className="text-sm leading-relaxed text-bodyText">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-foreground">{s.prosHeading}</p>
-          <ul className="space-y-2">
-            {plan.pros.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
-                <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accentHover" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-foreground">{s.consHeading}</p>
-          <ul className="space-y-2">
-            {plan.cons.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
-                <MinusIcon className="mt-1 h-4 w-4 shrink-0 text-bodyText" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </details>
   );
 }
 
@@ -130,7 +84,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           ))}
         </ul>
         {plan.vps.length > 0 && <VpsOptions plan={plan} heading={s.backendHeading} />}
-        <Details plan={plan} />
+        <PlanModal plan={plan} />
       </div>
 
       <Link

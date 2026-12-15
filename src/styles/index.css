@@ -589,6 +589,24 @@ html:not([data-vt]) #main {
 .menu-backdrop-exit {
   animation: backdropOut 200ms var(--ease-morph) forwards;
 }
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@keyframes modalOut {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.modal-enter {
+  animation: modalIn 240ms var(--ease-morph) both;
+}
+.modal-exit {
+  animation: modalOut 200ms var(--ease-morph) forwards;
+}
 
 /* Footer social icons take their brand colour on hover. */
 .footer-social {
@@ -1076,6 +1094,8 @@ html.dark .workflow-svg-img {
   .panel-exit,
   .menu-backdrop-enter,
   .menu-backdrop-exit,
+  .modal-enter,
+  .modal-exit,
   .swap-enter-x,
   .swap-enter-y {
     opacity: 1 !important;
