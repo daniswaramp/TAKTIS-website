@@ -543,7 +543,7 @@ export const contentEn: Content = {
         'No backend and no server to keep running',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Hosted free on Cloudflare Pages. No server cost.' },
+        { id: 'free', label: 'Free hosting', note: 'Hosted on Cloudflare Pages at no hosting cost. No server.' },
       ],
       examples: [
         'Merge 3 branch sales Excel files into 1 clean report',
@@ -571,11 +571,11 @@ export const contentEn: Content = {
       forWho: 'For one workflow, one team and small data.',
       includes: [
         'One ready module pointed at your data',
-        'Free-tier backend with Cloudflare hosting',
+        'Managed cloud backend with Cloudflare hosting',
         'Short user guide',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Free-tier database with Cloudflare hosting. No server cost.' },
+        { id: 'cloud', label: 'Managed cloud', note: 'Cloud database with Cloudflare hosting, managed by TAKTIS for a monthly fee. No server of your own to rent.' },
       ],
       examples: [
         'Stock count from a phone, with photos',
@@ -585,11 +585,11 @@ export const contentEn: Content = {
       ],
       pros: [
         'Quick to set up, about 1 to 2 days',
-        'Tool cost of about IDR 0 per month',
+        'No server of your own to rent',
         'A light first step for your business',
       ],
       cons: [
-        'Free-tier limits can change',
+        'Usage quotas apply and can change',
         'Little room for custom work',
       ],
       featured: false,
@@ -604,19 +604,30 @@ export const contentEn: Content = {
       includes: [
         'Two or more ready modules, connected',
         'Ready-made connections: WhatsApp, Google Sheets, marketplace, web forms',
-        'You pick the backend: free tier, shared TAKTIS VPS, or your own VPS',
+        'You pick the backend: managed cloud, shared TAKTIS VPS, or your own VPS',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Free-tier database with Cloudflare hosting. No server cost.' },
+        {
+          id: 'cloud',
+          label: 'Managed cloud',
+          note: 'Cloud database with Cloudflare hosting, managed by TAKTIS for a monthly fee. No server of your own to rent.',
+          priceFrom: 'IDR 3,499,000',
+          priceNote: '+ IDR 149k/month',
+        },
         {
           id: 'shared',
           label: 'Shared TAKTIS VPS',
           note: 'One slot on a shared TAKTIS server. Bandwidth is shared, and one outage affects every client on that server.',
+          priceFrom: 'IDR 3,999,000',
+          priceNote: '+ IDR 249k/month',
+          recommended: true,
         },
         {
           id: 'dedicated',
           label: 'VPS bought for you',
-          note: 'A VPS just for you, bought and added to the quote. TAKTIS handles renewal, connectors and the tunnel.',
+          note: 'A VPS just for you, bought and quoted separately. The monthly fee includes management: renewal, connectors and the tunnel.',
+          priceFrom: 'IDR 3,999,000',
+          priceNote: '+ IDR 449k/month, VPS quoted separately',
         },
       ],
       examples: [
@@ -861,6 +872,7 @@ export const contentEn: Content = {
       backendHeading: 'Backend',
       detailsOpen: 'See details',
       detailsClose: 'Close',
+      oneOffHeading: 'Or start small',
       examplesHeading: 'Example apps (demo)',
       examplesNote: 'Illustrative examples. TAKTIS has no clients yet, so these are not past projects.',
       prosHeading: 'Pros',

@@ -11,7 +11,16 @@ const EXIT_MS = 200;
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** "Lihat rincian" button plus the pop-up it opens (portal, animated in and out, focus kept inside). */
-export function PlanModal({ plan }: { plan: Plan }) {
+export function PlanModal({
+  plan,
+  price,
+  compact = false,
+}: {
+  plan: Plan;
+  /** Price for the backend currently selected on the card. */
+  price: { priceFrom: string; priceNote: string };
+  compact?: boolean;
+}) {
   const s = useContent().sections.plans;
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -92,7 +101,7 @@ export function PlanModal({ plan }: { plan: Plan }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="mb-6 flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-accentHover"
+        className={`flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-accentHover ${compact ? '' : 'mb-6'}`}
       >
         {s.detailsOpen}
       </button>
@@ -118,7 +127,7 @@ export function PlanModal({ plan }: { plan: Plan }) {
                     {plan.name}
                   </h2>
                   <p className="text-xl font-semibold tabular-nums text-foreground">
-                    {plan.priceFrom} <span className="text-sm font-medium">{plan.priceNote}</span>
+                    {price.priceFrom} <span className="text-sm font-medium">{price.priceNote}</span>
                   </p>
                 </div>
                 <button
@@ -133,6 +142,25 @@ export function PlanModal({ plan }: { plan: Plan }) {
               </div>
 
               <div className="space-y-6 overflow-y-auto overscroll-contain p-6">
+                {compact && (
+                  <div>
+                    <p className="mb-1 text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
+                    <p className="mb-3 mt-4 text-xs font-semibold uppercase tracking-wide text-foreground">{s.servicesHeading}</p>
+                    <ul className="space-y-2">
+                      {plan.includes.map((item) => (
+                        <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
+                          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accentHover" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {plan.vps.length > 0 && (
+                      <p className="mt-3 text-sm leading-relaxed text-bodyText">
+                        <span className="font-medium text-foreground">{plan.vps[0].label}:</span> {plan.vps[0].note}
+                      </p>
+                    )}
+                  </div>
+                )}
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-foreground">{s.examplesHeading}</p>
                   <p className="mb-3 text-xs leading-relaxed text-bodyText">{s.examplesNote}</p>

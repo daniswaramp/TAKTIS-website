@@ -51,10 +51,20 @@ describe('content', () => {
     expect(Object.fromEntries(content.plans.map((p) => [p.id, p.vps.map((v) => v.id)]))).toEqual({
       spark: [],
       lite: ['free'],
-      starter: ['free'],
-      growth: ['free', 'shared', 'dedicated'],
+      starter: ['cloud'],
+      growth: ['cloud', 'shared', 'dedicated'],
       enterprise: ['dedicated'],
     });
+    // Each Growth backend carries its own price; the default (shared) matches the plan's headline price.
+    const growth = content.plans.find((p) => p.id === 'growth')!;
+    expect(growth.vps.map((v) => [v.id, v.priceFrom, v.priceNote])).toEqual([
+      ['cloud', 'Rp 3.499.000', '+ Rp 149rb/bulan'],
+      ['shared', 'Rp 3.999.000', '+ Rp 249rb/bulan'],
+      ['dedicated', 'Rp 3.999.000', '+ Rp 449rb/bulan, VPS dihitung terpisah'],
+    ]);
+    const rec = growth.vps.find((v) => v.recommended)!;
+    expect([rec.priceFrom, rec.priceNote]).toEqual([growth.priceFrom, growth.priceNote]);
+    expect(JSON.stringify(content.plans)).not.toMatch(/free tier/i);
     content.plans.forEach((p) => {
       expect(p.examples.length).toBeGreaterThan(0);
       expect(p.pros.length).toBeGreaterThan(0);

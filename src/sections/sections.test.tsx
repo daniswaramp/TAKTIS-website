@@ -153,14 +153,19 @@ describe('sections', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText(content.sections.plans.exclusions)).toBeInTheDocument();
 
-    // Growth lets the visitor switch between the three backend options.
-    const [free, shared, dedicated] = growth.vps;
+    // Growth: the price follows the selected backend (Shared is selected first).
+    const [cloud, shared, dedicated] = growth.vps;
     const g = within(featured[0] as HTMLElement);
-    expect(g.getByRole('button', { name: free.label })).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(g.getByRole('button', { name: shared.label }));
     expect(g.getByRole('button', { name: shared.label })).toHaveAttribute('aria-pressed', 'true');
-    expect(g.getByText(shared.note)).toBeInTheDocument();
-    expect(g.getByRole('button', { name: dedicated.label })).toHaveAttribute('aria-pressed', 'false');
+    expect(g.getByText(shared.priceNote!)).toBeInTheDocument();
+    fireEvent.click(g.getByRole('button', { name: cloud.label }));
+    expect(g.getByRole('button', { name: cloud.label })).toHaveAttribute('aria-pressed', 'true');
+    expect(g.getByText(cloud.priceFrom!)).toBeInTheDocument();
+    expect(g.getByText(cloud.priceNote!)).toBeInTheDocument();
+    expect(g.getByText(cloud.note)).toBeInTheDocument();
+    fireEvent.click(g.getByRole('button', { name: dedicated.label }));
+    expect(g.getByText(dedicated.priceNote!)).toBeInTheDocument();
+    expect(g.queryByText(cloud.priceNote!)).toBeNull();
 
     fireEvent.click(screen.getAllByRole('link', { name: content.sections.plans.askPlan })[0]);
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
@@ -172,8 +177,10 @@ describe('sections', () => {
     const card = container.querySelector('article[data-featured="true"]') as HTMLElement;
     const trigger = within(card).getByRole('button', { name: content.sections.plans.detailsOpen });
 
+    fireEvent.click(within(card).getByRole('button', { name: growth.vps[0].label }));
     fireEvent.click(trigger);
     const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText(growth.vps[0].priceFrom!, { exact: false })).toBeInTheDocument();
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(within(dialog).getByRole('heading', { name: growth.name })).toBeInTheDocument();
     expect(within(dialog).getByText(content.sections.plans.examplesNote)).toBeInTheDocument();

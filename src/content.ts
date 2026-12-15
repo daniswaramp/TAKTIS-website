@@ -36,7 +36,16 @@ export type Sector = {
   seo: { title: string; description: string };
 };
 
-export type PlanVps = { id: 'free' | 'shared' | 'dedicated'; label: string; note: string };
+export type PlanVps = {
+  id: 'free' | 'cloud' | 'shared' | 'dedicated';
+  label: string;
+  note: string;
+  /** Price shown on the card while this option is selected; falls back to the plan's own price. */
+  priceFrom?: string;
+  priceNote?: string;
+  /** Selected first when the visitor opens the card. */
+  recommended?: boolean;
+};
 
 export type Plan = {
   id: 'spark' | 'lite' | 'starter' | 'growth' | 'enterprise';
@@ -619,7 +628,7 @@ export const content = {
         'Tanpa backend dan tanpa server yang harus dijaga',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Di-host gratis di Cloudflare Pages. Tanpa biaya server.' },
+        { id: 'free', label: 'Hosting gratis', note: 'Di-host di Cloudflare Pages tanpa biaya hosting. Tanpa server.' },
       ],
       examples: [
         'Gabungkan file Excel penjualan dari 3 cabang menjadi 1 laporan rapi',
@@ -647,11 +656,11 @@ export const content = {
       forWho: 'Untuk satu alur kerja, satu tim, dan data yang masih kecil.',
       includes: [
         'Satu modul siap pakai yang diarahkan ke data Anda',
-        'Backend free tier dengan hosting di Cloudflare',
+        'Backend cloud terkelola dengan hosting di Cloudflare',
         'Panduan pemakaian singkat',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Database free tier dengan hosting Cloudflare. Tanpa biaya server.' },
+        { id: 'cloud', label: 'Cloud terkelola', note: 'Database cloud dengan hosting Cloudflare, dikelola TAKTIS lewat biaya bulanan. Tanpa sewa server sendiri.' },
       ],
       examples: [
         'Stock opname dari HP, dengan foto',
@@ -661,11 +670,11 @@ export const content = {
       ],
       pros: [
         'Cepat dipasang, sekitar 1 sampai 2 hari',
-        'Biaya tools sekitar Rp 0 per bulan',
+        'Tanpa sewa server sendiri',
         'Langkah pertama yang ringan untuk usaha Anda',
       ],
       cons: [
-        'Batas free tier bisa berubah',
+        'Ada batas kuota pemakaian yang bisa berubah',
         'Sedikit ruang untuk kustomisasi',
       ],
       featured: false,
@@ -680,19 +689,30 @@ export const content = {
       includes: [
         'Dua modul siap pakai atau lebih yang saling terhubung',
         'Koneksi siap pakai: WhatsApp, Google Sheets, marketplace, form web',
-        'Anda memilih backend: free tier, VPS bersama TAKTIS, atau VPS khusus Anda',
+        'Anda memilih backend: cloud terkelola, VPS bersama TAKTIS, atau VPS khusus Anda',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Database free tier dengan hosting Cloudflare. Tanpa biaya server.' },
+        {
+          id: 'cloud',
+          label: 'Cloud terkelola',
+          note: 'Database cloud dengan hosting Cloudflare, dikelola TAKTIS lewat biaya bulanan. Tanpa sewa server sendiri.',
+          priceFrom: 'Rp 3.499.000',
+          priceNote: '+ Rp 149rb/bulan',
+        },
         {
           id: 'shared',
           label: 'VPS bersama TAKTIS',
           note: 'Satu slot di server bersama milik TAKTIS. Bandwidth dibagi, dan satu gangguan berdampak ke semua klien di server itu.',
+          priceFrom: 'Rp 3.999.000',
+          priceNote: '+ Rp 249rb/bulan',
+          recommended: true,
         },
         {
           id: 'dedicated',
           label: 'VPS dibeli untuk Anda',
-          note: 'VPS khusus untuk Anda, dibeli dan dimasukkan ke penawaran. TAKTIS mengurus perpanjangan, konektor, dan tunnel.',
+          note: 'VPS khusus untuk Anda, dibeli dan dihitung terpisah di penawaran. Biaya bulanan sudah termasuk pengelolaan: perpanjangan, konektor, dan tunnel.',
+          priceFrom: 'Rp 3.999.000',
+          priceNote: '+ Rp 449rb/bulan, VPS dihitung terpisah',
         },
       ],
       examples: [
@@ -937,6 +957,7 @@ export const content = {
       backendHeading: 'Backend',
       detailsOpen: 'Lihat rincian',
       detailsClose: 'Tutup',
+      oneOffHeading: 'Atau mulai dari yang kecil',
       examplesHeading: 'Contoh aplikasi (demo)',
       examplesNote: 'Contoh ilustrasi. TAKTIS belum punya klien, jadi ini bukan proyek yang sudah dikerjakan.',
       prosHeading: 'Kelebihan',
