@@ -24,7 +24,7 @@ export function buildJsonLd(content: Content = defaultContent, page?: AnyPageId)
             description: p.forWho,
             provider,
             areaServed: 'ID',
-            offers: { '@type': 'Offer', priceCurrency: 'IDR', description: p.priceFrom },
+            offers: { '@type': 'Offer', priceCurrency: 'IDR', description: `${p.priceFrom} ${p.priceNote}` },
           })),
           {
             '@context': 'https://schema.org',

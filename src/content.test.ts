@@ -37,11 +37,29 @@ describe('content', () => {
   });
 
   it('shows the starting prices matching the redesigned site', () => {
-    expect(content.plans.map((p) => p.priceFrom)).toEqual([
-      'Mulai dari Rp 499rb',
-      'Mulai dari Rp 1,999jt',
-      'Mulai dari Rp 3,999jt',
+    expect(content.plans.map((p) => [p.name, p.priceFrom, p.priceNote])).toEqual([
+      ['Spark', 'Mulai dari Rp 99rb', 'Kustom mulai Rp 249rb, sekali bayar'],
+      ['Lite', 'Rp 499rb', 'Sekali bayar'],
+      ['Starter', 'Rp 1.499.000', '+ Rp 99rb/bulan'],
+      ['Growth', 'Rp 3.999.000', '+ Rp 249rb/bulan'],
+      ['Enterprise', 'Mulai dari Rp 9.999.000', '+ Rp 999rb/bulan'],
     ]);
+  });
+
+  it('marks only Growth as most popular and lists VPS options per plan', () => {
+    expect(content.plans.filter((p) => p.featured).map((p) => p.id)).toEqual(['growth']);
+    expect(Object.fromEntries(content.plans.map((p) => [p.id, p.vps.map((v) => v.id)]))).toEqual({
+      spark: [],
+      lite: ['free'],
+      starter: ['free'],
+      growth: ['free', 'shared', 'dedicated'],
+      enterprise: ['dedicated'],
+    });
+    content.plans.forEach((p) => {
+      expect(p.examples.length).toBeGreaterThan(0);
+      expect(p.pros.length).toBeGreaterThan(0);
+      expect(p.cons.length).toBeGreaterThan(0);
+    });
   });
 
   it('has 8 sectors across business, education and research groups', () => {

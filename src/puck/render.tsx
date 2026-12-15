@@ -181,7 +181,7 @@ function PlansBlockView(p: Record<string, unknown>) {
   const c = useContent();
   const basePlans = c.plans;
   const raw = Array.isArray(p.plans) ? p.plans : [];
-  const validIds = new Set<Plan['id']>(['starter', 'bertumbuh', 'custom']);
+  const validIds = new Set<Plan['id']>(['spark', 'lite', 'starter', 'growth', 'enterprise']);
   const plans: Plan[] = raw
     .map((item, idx) => {
       if (!item || typeof item !== 'object') return null;
@@ -194,12 +194,12 @@ function PlansBlockView(p: Record<string, unknown>) {
           : fallback.includes;
       const rawPrice = typeof obj.priceFrom === 'string' && obj.priceFrom ? obj.priceFrom : typeof obj.priceRange === 'string' && obj.priceRange ? obj.priceRange : fallback.priceFrom;
       return {
+        ...fallback,
         id,
         name: typeof obj.name === 'string' && obj.name ? obj.name : fallback.name,
         priceFrom: rawPrice,
         forWho: typeof obj.forWho === 'string' && obj.forWho ? obj.forWho : fallback.forWho,
         includes,
-        featured: fallback.featured,
       };
     })
     .filter((pl): pl is Plan => pl !== null);

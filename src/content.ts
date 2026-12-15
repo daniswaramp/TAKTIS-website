@@ -36,13 +36,26 @@ export type Sector = {
   seo: { title: string; description: string };
 };
 
+export type PlanVps = { id: 'free' | 'shared' | 'dedicated'; label: string; note: string };
+
 export type Plan = {
-  id: 'starter' | 'bertumbuh' | 'custom';
+  id: 'spark' | 'lite' | 'starter' | 'growth' | 'enterprise';
   name: string;
   priceFrom: string;
+  /** Second price line: monthly fee or "one-off" note. */
+  priceNote: string;
   forWho: string;
+  /** Services included. */
   includes: string[];
+  /** Backend / VPS choices; empty when the plan has no backend. */
+  vps: PlanVps[];
+  /** Demo examples only (TAKTIS has no clients yet). */
+  examples: string[];
+  pros: string[];
+  cons: string[];
   featured: boolean;
+  /** Small one-off products shown in their own row below the main plans. */
+  oneOff: boolean;
 };
 
 export type Faq = { q: string; a: string };
@@ -564,36 +577,181 @@ export const content = {
   ] satisfies Sector[],
   plans: [
     {
+      id: 'spark',
+      name: 'Spark',
+      priceFrom: 'Mulai dari Rp 99rb',
+      priceNote: 'Kustom mulai Rp 249rb, sekali bayar',
+      forWho: 'Untuk pemilik usaha yang sudah mencatat penjualan atau stok di Excel dan ingin melihatnya sekilas.',
+      includes: [
+        'PivotTable, PivotChart, dan slicer di file Excel Anda sendiri',
+        'Tampilan rapi seperti Power BI',
+        'Cukup tekan Refresh saat ada data baru',
+      ],
+      vps: [],
+      examples: [
+        'Dashboard penjualan per produk dan per bulan, dengan slicer',
+        'Dashboard stok yang menampilkan barang yang hampir habis',
+        'Ringkasan pengeluaran per kategori dengan grafik bulanan',
+        'Perbandingan cabang: penjualan tiap cabang berdampingan',
+      ],
+      pros: [
+        'Tetap memakai Excel, tanpa perlu belajar hal baru',
+        'Tanpa server dan tanpa biaya tools',
+        'Paling cepat selesai dan harga paling ringan',
+      ],
+      cons: [
+        'Butuh data sumber yang rapi dan konsisten',
+        'Refresh dilakukan manual',
+        'Tampilannya tidak serapi Power BI',
+      ],
+      featured: false,
+      oneOff: true,
+    },
+    {
+      id: 'lite',
+      name: 'Lite',
+      priceFrom: 'Rp 499rb',
+      priceNote: 'Sekali bayar',
+      forWho: 'Untuk yang tiap minggu menggabungkan file Excel yang sama secara manual.',
+      includes: [
+        'Satu halaman HTML: seret file, diproses di browser, hasil diunduh',
+        'Bisa dipakai offline atau di-host gratis di Cloudflare Pages',
+        'Tanpa backend dan tanpa server yang harus dijaga',
+      ],
+      vps: [
+        { id: 'free', label: 'Free tier', note: 'Di-host gratis di Cloudflare Pages. Tanpa biaya server.' },
+      ],
+      examples: [
+        'Gabungkan file Excel penjualan dari 3 cabang menjadi 1 laporan rapi',
+        'Rapikan daftar pelanggan: nama, nomor HP, data ganda',
+        'Cocokkan daftar harga supplier dengan kode produk sendiri',
+        'Ubah export order marketplace menjadi lembar barang keluar',
+      ],
+      pros: [
+        'Data tidak pernah keluar dari komputer Anda',
+        'Tanpa biaya tools dan tanpa server',
+        'Cepat dibuat dan mudah dicoba',
+      ],
+      cons: [
+        'Perubahan logika berarti kirim file baru',
+        'File mudah disalin dan disebar',
+      ],
+      featured: false,
+      oneOff: true,
+    },
+    {
       id: 'starter',
       name: 'Starter',
-      priceFrom: 'Mulai dari Rp 499rb',
-      forWho: 'Untuk usaha yang baru ingin merapikan satu proses.',
-      includes: ['Satu alur kerja diotomasi', 'Sesi pemetaan kebutuhan', 'Panduan pemakaian singkat'],
+      priceFrom: 'Rp 1.499.000',
+      priceNote: '+ Rp 99rb/bulan',
+      forWho: 'Untuk satu alur kerja, satu tim, dan data yang masih kecil.',
+      includes: [
+        'Satu modul siap pakai yang diarahkan ke data Anda',
+        'Backend free tier dengan hosting di Cloudflare',
+        'Panduan pemakaian singkat',
+      ],
+      vps: [
+        { id: 'free', label: 'Free tier', note: 'Database free tier dengan hosting Cloudflare. Tanpa biaya server.' },
+      ],
+      examples: [
+        'Stock opname dari HP, dengan foto',
+        'Catatan order sederhana untuk order lewat WhatsApp',
+        'Halaman katalog produk dengan tombol pesan via WhatsApp',
+        'Catatan kas masuk dan keluar harian untuk toko kecil',
+      ],
+      pros: [
+        'Cepat dipasang, sekitar 1 sampai 2 hari',
+        'Biaya tools sekitar Rp 0 per bulan',
+        'Langkah pertama yang ringan untuk usaha Anda',
+      ],
+      cons: [
+        'Batas free tier bisa berubah',
+        'Sedikit ruang untuk kustomisasi',
+      ],
       featured: false,
+      oneOff: false,
     },
     {
-      id: 'bertumbuh',
-      name: 'UMKM Bertumbuh',
-      priceFrom: 'Mulai dari Rp 1,999jt',
-      forWho: 'Untuk usaha yang mulai ramai dan butuh beberapa proses saling terhubung.',
+      id: 'growth',
+      name: 'Growth',
+      priceFrom: 'Rp 3.999.000',
+      priceNote: '+ Rp 249rb/bulan',
+      forWho: 'Untuk usaha kecil yang data stok, order, dan chat-nya masih terpisah-pisah.',
       includes: [
-        'Beberapa modul yang saling terhubung',
-        'Penyesuaian dengan alat yang sudah dipakai',
-        'Pendampingan awal setelah berjalan',
+        'Dua modul siap pakai atau lebih yang saling terhubung',
+        'Koneksi siap pakai: WhatsApp, Google Sheets, marketplace, form web',
+        'Anda memilih backend: free tier, VPS bersama TAKTIS, atau VPS khusus Anda',
+      ],
+      vps: [
+        { id: 'free', label: 'Free tier', note: 'Database free tier dengan hosting Cloudflare. Tanpa biaya server.' },
+        {
+          id: 'shared',
+          label: 'VPS bersama TAKTIS',
+          note: 'Satu slot di server bersama milik TAKTIS. Bandwidth dibagi, dan satu gangguan berdampak ke semua klien di server itu.',
+        },
+        {
+          id: 'dedicated',
+          label: 'VPS dibeli untuk Anda',
+          note: 'VPS khusus untuk Anda, dibeli dan dimasukkan ke penawaran. TAKTIS mengurus perpanjangan, konektor, dan tunnel.',
+        },
+      ],
+      examples: [
+        'Stok dan order di satu tempat: stok berkurang otomatis saat ada order',
+        'Notifikasi WhatsApp ke pemilik untuk setiap order baru',
+        'Laporan penjualan harian dikirim ke Google Sheets',
+        'Order dari marketplace ditarik ke satu daftar',
+        'Daftar pelanggan sederhana (CRM) dengan pengingat follow-up',
+      ],
+      pros: [
+        'Data di satu tempat, modul saling terhubung',
+        'Koneksi siap pakai untuk WhatsApp, Sheets, marketplace, dan form web',
+        'Backend bisa ikut berkembang bersama usaha Anda',
+      ],
+      cons: [
+        'Setup dan testing lebih lama',
+        'Ada biaya bulanan untuk gateway WhatsApp dan server',
+        'Gateway WhatsApp yang dipakai tidak resmi, jadi nomor bisa terblokir',
       ],
       featured: true,
+      oneOff: false,
     },
     {
-      id: 'custom',
-      name: 'Full Custom',
-      priceFrom: 'Mulai dari Rp 3,999jt',
-      forWho: 'Untuk kebutuhan khusus yang tidak muat di paket standar.',
+      id: 'enterprise',
+      name: 'Enterprise',
+      priceFrom: 'Mulai dari Rp 9.999.000',
+      priceNote: '+ Rp 999rb/bulan',
+      forWho: 'Untuk founder yang ingin langsung punya full automation stack, atau usaha dengan POS atau ERP sendiri.',
       includes: [
-        'Rancangan sistem sesuai proses usaha Anda',
-        'Semua bagian sistem saling terhubung',
+        'Sesi discovery, lalu penawaran dengan item yang bisa dikurangi atau ditambah',
+        'API kustom ke ERP atau POS Anda, dihitung setelah discovery',
+        'Server sendiri dengan data Anda terpisah',
         'Dokumentasi dan serah terima',
       ],
+      vps: [
+        {
+          id: 'dedicated',
+          label: 'VPS dibeli untuk Anda',
+          note: 'VPS khusus untuk Anda, dibeli dan dimasukkan ke penawaran. TAKTIS mengurus perpanjangan, konektor, dan tunnel.',
+        },
+      ],
+      examples: [
+        'API kustom yang menyinkronkan stok dengan POS atau ERP',
+        'Pelacakan stok dan produksi untuk banyak cabang',
+        'Chatbot AI yang menjawab dari data produk Anda sendiri',
+        'Dashboard pemilik: penjualan, stok, dan kas dalam satu tampilan',
+      ],
+      pros: [
+        'Sepenuhnya mengikuti proses usaha Anda',
+        'Server sendiri, data Anda terpisah',
+        'Item penawaran bisa dikurangi atau ditambah',
+      ],
+      cons: [
+        'Pengerjaan lebih lama dan lingkup bisa melebar',
+        'Butuh dokumentasi, serah terima, dan kesepakatan maintenance',
+        'Biaya operasional paling tinggi: VPS sendiri dan layanan managed',
+      ],
       featured: false,
+      oneOff: false,
     },
   ] as Plan[],
   caseStudy: {
@@ -772,8 +930,18 @@ export const content = {
     plans: {
       eyebrow: 'Paket',
       title: 'Pilih yang sesuai tahap usaha Anda',
-      subtitle: 'Harga yang tertera adalah harga mulai dari. Angka pastinya kami tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.',
+      subtitle: 'Harga bertanda "mulai dari" adalah harga awal. Angka pastinya kami tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.',
       askPlan: 'Tanya paket ini',
+      popular: 'Paling populer',
+      servicesHeading: 'Layanan',
+      backendHeading: 'Backend',
+      detailsOpen: 'Lihat rincian',
+      detailsClose: 'Tutup',
+      examplesHeading: 'Contoh aplikasi (demo)',
+      examplesNote: 'Contoh ilustrasi. TAKTIS belum punya klien, jadi ini bukan proyek yang sudah dikerjakan.',
+      prosHeading: 'Kelebihan',
+      consHeading: 'Kekurangan',
+      exclusions: 'Biaya pemakaian API (misalnya Gemini, Veo) dan biaya berulang lainnya tidak termasuk dalam harga di atas.',
     },
     faq: { title: 'Pertanyaan yang sering muncul' },
   },

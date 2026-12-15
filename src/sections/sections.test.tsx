@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { content } from '../content';
@@ -139,15 +139,62 @@ describe('sections', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
-  it('Plans highlights only the middle plan and renders starting prices', () => {
+  it('Plans highlights only Growth and renders prices, VPS options and breakdown', () => {
     const { container } = render(<Plans asPage />, { wrapper: MemoryRouter });
     expect(container.querySelector('section#paket')).not.toBeNull();
     const featured = container.querySelectorAll('article[data-featured="true"]');
     expect(featured).toHaveLength(1);
-    expect(within(featured[0] as HTMLElement).getByText(content.plans[1].priceFrom)).toBeInTheDocument();
+    const growth = content.plans.find((p) => p.id === 'growth')!;
+    expect(within(featured[0] as HTMLElement).getByText(growth.priceFrom)).toBeInTheDocument();
+    expect(within(featured[0] as HTMLElement).getByText(content.sections.plans.popular)).toBeInTheDocument();
     content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
+    expect(container.querySelectorAll('article')).toHaveLength(5);
+    expect(screen.getAllByRole('button', { name: content.sections.plans.detailsOpen })).toHaveLength(5);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText(content.sections.plans.exclusions)).toBeInTheDocument();
+
+    // Growth lets the visitor switch between the three backend options.
+    const [free, shared, dedicated] = growth.vps;
+    const g = within(featured[0] as HTMLElement);
+    expect(g.getByRole('button', { name: free.label })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(g.getByRole('button', { name: shared.label }));
+    expect(g.getByRole('button', { name: shared.label })).toHaveAttribute('aria-pressed', 'true');
+    expect(g.getByText(shared.note)).toBeInTheDocument();
+    expect(g.getByRole('button', { name: dedicated.label })).toHaveAttribute('aria-pressed', 'false');
+
     fireEvent.click(screen.getAllByRole('link', { name: content.sections.plans.askPlan })[0]);
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
+  });
+
+  it('Plans details open in a pop-up that closes with Escape, the X button and the backdrop', async () => {
+    const { container } = render(<Plans asPage />, { wrapper: MemoryRouter });
+    const growth = content.plans.find((p) => p.id === 'growth')!;
+    const card = container.querySelector('article[data-featured="true"]') as HTMLElement;
+    const trigger = within(card).getByRole('button', { name: content.sections.plans.detailsOpen });
+
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(within(dialog).getByRole('heading', { name: growth.name })).toBeInTheDocument();
+    expect(within(dialog).getByText(content.sections.plans.examplesNote)).toBeInTheDocument();
+    growth.examples.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
+    growth.pros.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
+    growth.cons.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
+    expect(document.documentElement.style.overflow).toBe('hidden');
+    expect(within(dialog).getByRole('button', { name: content.sections.plans.detailsClose })).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(document.documentElement.style.overflow).toBe('');
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole('button', { name: content.sections.plans.detailsClose }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole('dialog').previousElementSibling as HTMLElement);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
   it('CaseStudy shows interactive Module 01 stock demo without confidential leaks', () => {

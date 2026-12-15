@@ -1,13 +1,106 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import type { Plan } from '../content';
 import { CheckIcon } from '../components/Icons';
+import { PlanModal } from '../components/PlanModal';
 import { RevealGroup } from '../components/RevealGroup';
 import { useContent } from '../i18n';
 import { track } from '../lib/analytics';
 
+const pill = 'inline-flex items-center rounded-full border px-4 text-xs font-medium';
+const pillOn = 'border-accent/60 bg-accent text-accentForeground shadow-ambient';
+const pillOff = 'border-hairline bg-surfaceTint text-foreground';
+
+function VpsOptions({ plan, heading }: { plan: Plan; heading: string }) {
+  const [active, setActive] = useState(0);
+  const current = plan.vps[active] ?? plan.vps[0];
+  return (
+    <div className="mb-6">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-foreground">{heading}</p>
+      <div className="mb-2 flex flex-wrap gap-2">
+        {plan.vps.length > 1 ? (
+          plan.vps.map((opt, i) => (
+            <button
+              key={opt.id}
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+              className={`btn-tactile min-h-[44px] ${pill} ${i === active ? pillOn : `${pillOff} hover-surface`}`}
+            >
+              {opt.label}
+            </button>
+          ))
+        ) : (
+          <span className={`min-h-[32px] ${pill} ${pillOff}`}>{current.label}</span>
+        )}
+      </div>
+      <p aria-live="polite" className="text-sm leading-relaxed text-bodyText">
+        {current.note}
+      </p>
+    </div>
+  );
+}
+
 export function Plans({ asPage = false }: { asPage?: boolean }) {
   const c = useContent();
   const s = c.sections.plans;
+  const main = c.plans.filter((p) => !p.oneOff);
+  const oneOff = c.plans.filter((p) => p.oneOff);
+
+  const renderCard = (plan: Plan, idx: number) => (
+    <article
+      key={plan.id}
+      data-featured={plan.featured ? 'true' : undefined}
+      style={{ '--stagger': idx } as CSSProperties}
+      className={`reveal-item outer-squircle glass-surface flex flex-col border p-8 ${
+        plan.featured ? 'border-accent/60 shadow-elevated' : 'border-hairline shadow-ambient'
+      }`}
+    >
+      <div className="mb-6">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          {asPage ? (
+            <h2 className="text-lg font-semibold text-foreground">{plan.name}</h2>
+          ) : (
+            <h3 className="text-lg font-semibold text-foreground">{plan.name}</h3>
+          )}
+          {plan.featured && (
+            <span className="rounded-full border border-accent/60 px-3 py-0.5 text-xs font-medium text-accentHover">
+              {s.popular}
+            </span>
+          )}
+        </div>
+        <p className="mb-1 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
+        <p className="mb-2 text-sm font-medium tabular-nums text-foreground">{plan.priceNote}</p>
+        <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
+      </div>
+
+      <div className="flex-grow">
+        <ul className="mb-6 space-y-3">
+          {plan.includes.map((item) => (
+            <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
+              <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accentHover" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        {plan.vps.length > 0 && <VpsOptions plan={plan} heading={s.backendHeading} />}
+        <PlanModal plan={plan} />
+      </div>
+
+      <Link
+        to="/kontak"
+        viewTransition
+        onClick={() => track('plan_viewed', { plan: plan.id })}
+        className={`btn-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium ${
+          plan.featured
+            ? 'bg-accent text-accentForeground shadow-ambient hover-accent'
+            : 'border border-hairline bg-surfaceTint text-foreground hover-surface'
+        }`}
+      >
+        {s.askPlan}
+      </Link>
+    </article>
+  );
 
   return (
     <section id="paket" className={asPage ? 'panel-enter py-16 md:py-24' : 'py-20 md:py-28'}>
@@ -26,49 +119,15 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
         )}
 
         <RevealGroup className="grid gap-6 md:grid-cols-3 md:gap-8">
-          {c.plans.map((plan, idx) => (
-            <article
-              key={plan.id}
-              data-featured={plan.featured ? 'true' : undefined}
-              style={{ '--stagger': idx } as CSSProperties}
-              className={`reveal-item outer-squircle glass-surface flex flex-col border p-8 ${
-                plan.featured ? 'border-accent/60 shadow-elevated' : 'border-hairline shadow-ambient'
-              }`}
-            >
-              <div className="mb-6">
-                {asPage ? (
-                  <h2 className="mb-2 text-lg font-semibold text-foreground">{plan.name}</h2>
-                ) : (
-                  <h3 className="mb-2 text-lg font-semibold text-foreground">{plan.name}</h3>
-                )}
-                <p className="mb-2 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
-                <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
-              </div>
-
-              <ul className="mb-8 flex-grow space-y-3">
-                {plan.includes.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-bodyText">
-                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accentHover" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                to="/kontak"
-                viewTransition
-                onClick={() => track('plan_viewed', { plan: plan.id })}
-                className={`btn-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium ${
-                  plan.featured
-                    ? 'bg-accent text-accentForeground shadow-ambient hover-accent'
-                    : 'border border-hairline bg-surfaceTint text-foreground hover-surface'
-                }`}
-              >
-                {s.askPlan}
-              </Link>
-            </article>
-          ))}
+          {main.map((plan, idx) => renderCard(plan, idx))}
         </RevealGroup>
+        {oneOff.length > 0 && (
+          <RevealGroup className="mt-6 grid gap-6 md:mt-8 md:grid-cols-3 md:gap-8">
+            {oneOff.map((plan, idx) => renderCard(plan, idx))}
+          </RevealGroup>
+        )}
+
+        <p className="mt-8 text-sm leading-relaxed text-bodyText">{s.exclusions}</p>
       </div>
     </section>
   );
