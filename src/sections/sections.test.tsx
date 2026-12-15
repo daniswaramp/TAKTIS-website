@@ -139,13 +139,28 @@ describe('sections', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
-  it('Plans highlights only the middle plan and renders starting prices', () => {
+  it('Plans highlights only Growth and renders prices, VPS options and breakdown', () => {
     const { container } = render(<Plans asPage />, { wrapper: MemoryRouter });
     expect(container.querySelector('section#paket')).not.toBeNull();
     const featured = container.querySelectorAll('article[data-featured="true"]');
     expect(featured).toHaveLength(1);
-    expect(within(featured[0] as HTMLElement).getByText(content.plans[1].priceFrom)).toBeInTheDocument();
+    const growth = content.plans.find((p) => p.id === 'growth')!;
+    expect(within(featured[0] as HTMLElement).getByText(growth.priceFrom)).toBeInTheDocument();
+    expect(within(featured[0] as HTMLElement).getByText(content.sections.plans.popular)).toBeInTheDocument();
     content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
+    expect(container.querySelectorAll('article')).toHaveLength(5);
+    expect(container.querySelectorAll('details')).toHaveLength(5);
+    expect(screen.getByText(content.sections.plans.exclusions)).toBeInTheDocument();
+
+    // Growth lets the visitor switch between the three backend options.
+    const [free, shared, dedicated] = growth.vps;
+    const g = within(featured[0] as HTMLElement);
+    expect(g.getByRole('button', { name: free.label })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(g.getByRole('button', { name: shared.label }));
+    expect(g.getByRole('button', { name: shared.label })).toHaveAttribute('aria-pressed', 'true');
+    expect(g.getByText(shared.note)).toBeInTheDocument();
+    expect(g.getByRole('button', { name: dedicated.label })).toHaveAttribute('aria-pressed', 'false');
+
     fireEvent.click(screen.getAllByRole('link', { name: content.sections.plans.askPlan })[0]);
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
   });

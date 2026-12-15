@@ -412,7 +412,7 @@ export const puckConfig: Config = {
       render: (props) => wrap(props, BLOCK_RENDERERS.ServicesBlock(props)),
     },
     PlansBlock: {
-      label: 'Plans (3)',
+      label: 'Plans (5)',
       fields: {
         eyebrow: { type: 'text', label: 'Eyebrow' },
         title: { type: 'text', label: 'Heading' },
@@ -424,9 +424,11 @@ export const puckConfig: Config = {
               type: 'select',
               label: 'Tier Style',
               options: [
+                { label: 'Spark', value: 'spark' },
+                { label: 'Lite', value: 'lite' },
                 { label: 'Starter', value: 'starter' },
-                { label: 'UMKM Bertumbuh (Highlighted)', value: 'bertumbuh' },
-                { label: 'Full Custom', value: 'custom' },
+                { label: 'Growth (Highlighted)', value: 'growth' },
+                { label: 'Enterprise', value: 'enterprise' },
               ],
             },
             name: { type: 'text', label: 'Plan Name' },
