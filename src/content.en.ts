@@ -506,7 +506,7 @@ export const contentEn: Content = {
       hook: 'Your Excel, Power BI style.',
       delivery: 'about 1 working day',
       priceFrom: 'From IDR 99k',
-      priceNote: 'Custom from IDR 249k, one-off',
+      priceNote: 'One-off',
       forWho: 'For owners who already keep sales or stock in Excel and want to see it at a glance.',
       includes: [
         '1 Excel dashboard file you own, with PivotTables, PivotCharts and slicers',

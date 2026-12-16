@@ -33,7 +33,7 @@ describe('English content', () => {
 
   it('shows the starting prices in English form', () => {
     expect(contentEn.plans.map((p) => [p.priceFrom, p.priceNote])).toEqual([
-      ['From IDR 99k', 'Custom from IDR 249k, one-off'],
+      ['From IDR 99k', 'One-off'],
       ['IDR 499k', 'One-off'],
       ['IDR 1,499,000', '+ IDR 99k/month'],
       ['IDR 3,999,000', '+ IDR 249k/month'],
