@@ -69,8 +69,12 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
             </span>
           )}
         </div>
+        <p className="mb-4 text-base font-medium leading-snug text-accentHover">{plan.hook}</p>
         <p className="mb-1 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
         <p className="mb-2 text-sm font-medium tabular-nums text-foreground">{plan.priceNote}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-wide text-bodyText">
+          {s.deliveryLabel} {plan.delivery}
+        </p>
         <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
       </div>
 
@@ -127,7 +131,8 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           </RevealGroup>
         )}
 
-        <p className="mt-8 text-sm leading-relaxed text-bodyText">{s.exclusions}</p>
+        <p className="mt-8 text-sm leading-relaxed text-bodyText">{s.monthlyIncludes}</p>
+        <p className="mt-2 text-sm leading-relaxed text-bodyText">{s.exclusions}</p>
       </div>
     </section>
   );
