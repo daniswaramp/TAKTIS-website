@@ -38,7 +38,7 @@ describe('content', () => {
 
   it('shows the starting prices matching the redesigned site', () => {
     expect(content.plans.map((p) => [p.name, p.priceFrom, p.priceNote])).toEqual([
-      ['Spark', 'Mulai dari Rp 99rb', 'Kustom mulai Rp 249rb, sekali bayar'],
+      ['Spark', 'Mulai dari Rp 99rb', 'Sekali bayar'],
       ['Lite', 'Rp 499rb', 'Sekali bayar'],
       ['Starter', 'Rp 1.499.000', '+ Rp 99rb/bulan'],
       ['Growth', 'Rp 3.999.000', '+ Rp 249rb/bulan'],

@@ -126,7 +126,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           {main.map((plan, idx) => renderCard(plan, idx))}
         </RevealGroup>
         {oneOff.length > 0 && (
-          <RevealGroup className="mt-6 grid gap-6 md:mt-8 md:grid-cols-3 md:gap-8">
+          <RevealGroup className="mx-auto mt-6 grid gap-6 md:mt-8 md:w-[calc((100%-4rem)*2/3+2rem)] md:grid-cols-2 md:gap-8">
             {oneOff.map((plan, idx) => renderCard(plan, idx))}
           </RevealGroup>
         )}

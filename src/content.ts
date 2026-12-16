@@ -586,7 +586,7 @@ export const content = {
       hook: 'Excel Anda, tampil ala Power BI.',
       delivery: '± 1 hari kerja',
       priceFrom: 'Mulai dari Rp 99rb',
-      priceNote: 'Kustom mulai Rp 249rb, sekali bayar',
+      priceNote: 'Sekali bayar',
       forWho: 'Untuk pemilik usaha yang sudah mencatat penjualan atau stok di Excel dan ingin melihatnya sekilas.',
       includes: [
         '1 file dashboard Excel milik Anda, dengan PivotTable, PivotChart, dan slicer',
