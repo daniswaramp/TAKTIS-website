@@ -19,7 +19,7 @@ export const contentEn: Content = {
       paket: {
         title: 'Automation Plans and Pricing | TAKTIS',
         description:
-          'Choose a TAKTIS automation plan that fits your stage, from Starter to Full Custom. See starting prices and answers to the questions we hear most often.',
+          'Choose a TAKTIS automation plan that fits your stage, from Spark to Enterprise. See starting prices and answers to the questions we hear most often.',
       },
       'studi-kasus': {
         title: 'Case Study: From Paper Counts to Live Data | TAKTIS',
@@ -503,13 +503,16 @@ export const contentEn: Content = {
     {
       id: 'spark',
       name: 'Spark',
+      hook: 'Your Excel, Power BI style.',
+      delivery: 'About 1 working day',
       priceFrom: 'From IDR 99k',
       priceNote: 'Custom from IDR 249k, one-off',
       forWho: 'For owners who already keep sales or stock in Excel and want to see it at a glance.',
       includes: [
-        'PivotTables, PivotCharts and slicers inside your own Excel file',
-        'A tidy, Power BI-style layout',
-        'Just press Refresh when new data comes in',
+        '1 Excel dashboard file you own, with PivotTables, PivotCharts and slicers',
+        'Built fully inside Excel, no Power BI needed',
+        'One-click refresh: paste or upload new data by hand',
+        'Short user guide',
       ],
       vps: [],
       examples: [
@@ -534,13 +537,15 @@ export const contentEn: Content = {
     {
       id: 'lite',
       name: 'Lite',
+      hook: 'Merge Excel files in one click.',
+      delivery: 'About 2 working days',
       priceFrom: 'IDR 499k',
       priceNote: 'One-off',
       forWho: 'For anyone who merges the same Excel files by hand every week.',
       includes: [
         'One HTML page: drag files in, it runs in the browser, download the result',
         'Works offline or hosted free on Cloudflare Pages',
-        'No backend and no server to keep running',
+        'Manual upload, not an automatic sync',
       ],
       vps: [
         { id: 'free', label: 'Free tier', note: 'Hosted free on Cloudflare Pages. No server cost.' },
@@ -549,6 +554,7 @@ export const contentEn: Content = {
         'Merge 3 branch sales Excel files into 1 clean report',
         'Clean a customer list: names, phone numbers, duplicates',
         'Match supplier price lists to your own product codes',
+        'Merge Shopee and Tokopedia reports downloaded from Seller Center',
         'Turn a marketplace order export into a stock-out sheet',
       ],
       pros: [
@@ -557,6 +563,7 @@ export const contentEn: Content = {
         'Quick to build and easy to try',
       ],
       cons: [
+        'Marketplace reports are uploaded by hand, not pulled in automatically',
         'A logic change means shipping a new file',
         'The file is easy to copy and pass around',
       ],
@@ -566,16 +573,19 @@ export const contentEn: Content = {
     {
       id: 'starter',
       name: 'Starter',
+      hook: 'One module, running on your phone.',
+      delivery: 'About 3 working days',
       priceFrom: 'IDR 1,499,000',
       priceNote: '+ IDR 99k/month',
       forWho: 'For one workflow, one team and small data.',
       includes: [
-        'One ready module pointed at your data',
-        'Free-tier backend with Cloudflare hosting',
-        'Short user guide',
+        '1 ready module on your phone, such as Stock or Orders',
+        'Google Sheets database with Cloudflare hosting',
+        'Quick-start guide and team training',
+        'Routine maintenance',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Free-tier database with Cloudflare hosting. No server cost.' },
+        { id: 'free', label: 'Google Sheets', note: 'Data kept in Google Sheets, hosted on Cloudflare. No server cost.' },
       ],
       examples: [
         'Stock count from a phone, with photos',
@@ -584,12 +594,12 @@ export const contentEn: Content = {
         'Daily cash in/out log for a small shop',
       ],
       pros: [
-        'Quick to set up, about 1 to 2 days',
-        'Tool cost of about IDR 0 per month',
+        'Ready in about 3 working days',
+        'Data in Google Sheets, which you already know',
         'A light first step for your business',
       ],
       cons: [
-        'Free-tier limits can change',
+        'Google Sheets is a poor fit once data grows large',
         'Little room for custom work',
       ],
       featured: false,
@@ -598,16 +608,19 @@ export const contentEn: Content = {
     {
       id: 'growth',
       name: 'Growth',
+      hook: 'Stock, orders and chats in one place.',
+      delivery: 'About 2 weeks',
       priceFrom: 'IDR 3,999,000',
       priceNote: '+ IDR 249k/month',
       forWho: 'For small businesses whose stock, orders and chats sit in different places.',
       includes: [
-        'Two or more ready modules, connected',
+        'Two or more connected modules, such as Stock, Orders and CRM',
+        'Supabase database',
         'Ready-made connections: WhatsApp, Google Sheets, marketplace, web forms',
-        'You pick the backend: free tier, shared TAKTIS VPS, or your own VPS',
+        'Cloudflare or VPS hosting, with routine maintenance',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Free-tier database with Cloudflare hosting. No server cost.' },
+        { id: 'free', label: 'Free tier', note: 'Supabase free tier with Cloudflare hosting. No server cost.' },
         {
           id: 'shared',
           label: 'Shared TAKTIS VPS',
@@ -633,7 +646,7 @@ export const contentEn: Content = {
       ],
       cons: [
         'More setup and testing time',
-        'A monthly cost for the WhatsApp gateway and server',
+        'The WhatsApp gateway is billed separately by usage',
         'The WhatsApp gateway is unofficial, so a number can get blocked',
       ],
       featured: true,
@@ -642,20 +655,22 @@ export const contentEn: Content = {
     {
       id: 'enterprise',
       name: 'Enterprise',
+      hook: 'Your system, on your own server.',
+      delivery: 'About 6 weeks',
       priceFrom: 'From IDR 9,999,000',
       priceNote: '+ IDR 999k/month',
       forWho: 'For founders who want a full automation stack from the start, or a business with its own POS or ERP.',
       includes: [
-        'A discovery session, then a quote with items you can take out or add',
-        'Custom API to your ERP or POS, priced after discovery',
-        'Your own server, with your data kept apart',
-        'Documentation and handover',
+        'A discovery session, then a detailed quote with items you can take out or add',
+        'Your own Linux VPS, set up and managed by us',
+        'PostgreSQL database on your server, reached securely through an SSH tunnel',
+        'Web app, custom API to your POS or ERP, and documentation',
       ],
       vps: [
         {
           id: 'dedicated',
-          label: 'VPS bought for you',
-          note: 'A VPS just for you, bought and added to the quote. TAKTIS handles renewal, connectors and the tunnel.',
+          label: 'Your own Linux VPS',
+          note: 'A VPS just for you with PostgreSQL inside, with no third-party data service. TAKTIS handles setup, renewal and the SSH tunnel.',
         },
       ],
       examples: [
@@ -751,7 +766,7 @@ export const contentEn: Content = {
     },
     {
       q: 'How long until the system is running?',
-      a: 'It depends on the package and how complex the process is. After the mapping session, we give you an estimate before you decide.',
+      a: 'It depends on the plan and its scope. As a guide: Spark takes about 1 working day, Lite 2 working days, Starter 3 working days, Growth about 2 weeks and Enterprise about 6 weeks. After the mapping session, we give you a firm estimate before you decide.',
     },
     {
       q: 'Are the prices on this page final?',
@@ -763,7 +778,7 @@ export const contentEn: Content = {
     },
     {
       q: 'Is there a monthly fee?',
-      a: 'Not required. Maintenance and adjustments after the system is running are optional, and we can discuss them whenever you need.',
+      a: 'Spark and Lite are one-off payments with no monthly fee. From Starter up there is a monthly fee for hosting, the database, the automation engine and maintenance. New features outside the scope are billed per working hour.',
     },
     {
       q: 'How do I get started?',
@@ -857,6 +872,8 @@ export const contentEn: Content = {
       subtitle: 'Prices marked "from" are starting points. We lock in the exact figure after understanding your workflow, before any work begins.',
       askPlan: 'Ask about this plan',
       popular: 'Most popular',
+      deliveryLabel: 'Ready in',
+      monthlyIncludes: 'Spark and Lite are one-off payments. From Starter up, the monthly fee covers hosting, the database for your plan, the automation engine (n8n), and maintenance and updates.',
       servicesHeading: 'Services',
       backendHeading: 'Backend',
       detailsOpen: 'See details',
@@ -865,7 +882,7 @@ export const contentEn: Content = {
       examplesNote: 'Illustrative examples. TAKTIS has no clients yet, so these are not past projects.',
       prosHeading: 'Pros',
       consHeading: 'Cons',
-      exclusions: 'API usage costs (for example Gemini, Veo) and other recurring costs are not included in the prices above.',
+      exclusions: 'Billed separately: API or AI usage (for example Gemini, Veo), the WhatsApp gateway by usage, domain and email, third-party subscriptions, and 24/7 support.',
     },
     faq: { title: 'Frequently asked questions' },
   },
