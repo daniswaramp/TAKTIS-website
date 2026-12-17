@@ -60,6 +60,8 @@ export type Plan = {
   featured: boolean;
   /** Small one-off products shown in their own row below the main plans. */
   oneOff: boolean;
+  /** Shown as a "need more? contact us" card: no price, delivery, backend or details. */
+  contactOnly?: boolean;
 };
 
 export type Faq = { q: string; a: string };
@@ -99,7 +101,7 @@ export const content = {
       paket: {
         title: 'Paket dan Harga Otomasi untuk UMKM | TAKTIS',
         description:
-          'Pilih paket otomasi TAKTIS sesuai tahap usaha, dari Spark hingga Enterprise. Lihat harga mulai dari dan jawaban atas pertanyaan yang sering muncul.',
+          'Pilih paket otomasi TAKTIS sesuai tahap usaha, dari Spark hingga Growth. Lihat harga mulai dari dan jawaban atas pertanyaan yang sering muncul.',
       },
       'studi-kasus': {
         title: 'Studi Kasus: Dari Hitung Kertas ke Data | TAKTIS',
@@ -734,25 +736,19 @@ export const content = {
     },
     {
       id: 'enterprise',
-      name: 'Enterprise',
-      hook: 'Sistem Anda, di server Anda sendiri.',
-      delivery: '± 6 minggu',
-      priceFrom: 'Mulai dari Rp 9.999.000',
-      priceNote: '+ Rp 999rb/bulan',
-      forWho: 'Untuk founder yang ingin langsung punya full automation stack, atau usaha dengan POS atau ERP sendiri.',
+      name: 'Butuh lebih?',
+      hook: 'Hubungi kami, kita rancang bersama.',
+      delivery: '',
+      priceFrom: '',
+      priceNote: '',
+      forWho: 'Untuk usaha yang butuh server sendiri, koneksi ke POS atau ERP, atau sistem yang lebih besar dari paket di atas.',
       includes: [
         'Sesi discovery, lalu penawaran rinci yang itemnya bisa dikurangi atau ditambah',
         'VPS Linux sendiri yang kami pasang dan kelola',
         'Database PostgreSQL di server Anda, diakses aman lewat SSH tunnel',
         'Aplikasi web, API kustom ke POS atau ERP, dan dokumentasi',
       ],
-      vps: [
-        {
-          id: 'dedicated',
-          label: 'VPS Linux milik Anda',
-          note: 'VPS khusus untuk Anda dengan PostgreSQL di dalamnya, tanpa layanan data pihak ketiga. TAKTIS mengurus pemasangan, perpanjangan, dan SSH tunnel.',
-        },
-      ],
+      vps: [],
       examples: [
         'API kustom yang menyinkronkan stok dengan POS atau ERP',
         'Pelacakan stok dan produksi untuk banyak cabang',
@@ -771,6 +767,7 @@ export const content = {
       ],
       featured: false,
       oneOff: false,
+      contactOnly: true,
     },
   ] as Plan[],
   caseStudy: {
@@ -846,7 +843,7 @@ export const content = {
     },
     {
       q: 'Berapa lama sampai sistemnya jalan?',
-      a: 'Tergantung paket dan lingkupnya. Sebagai gambaran: Spark sekitar 1 hari kerja, Lite 2 hari kerja, Starter 3 hari kerja, Growth sekitar 2 minggu, dan Enterprise sekitar 6 minggu. Setelah sesi pemetaan, kami sampaikan perkiraan pastinya sebelum Anda memutuskan.',
+      a: 'Tergantung paket dan lingkupnya. Sebagai gambaran: Spark sekitar 1 hari kerja, Lite 2 hari kerja, Starter 3 hari kerja, Growth sekitar 2 minggu. Untuk kebutuhan yang lebih besar, waktunya kita sepakati setelah konsultasi. Setelah sesi pemetaan, kami sampaikan perkiraan pastinya sebelum Anda memutuskan.',
     },
     {
       q: 'Apakah harga di halaman ini sudah pasti?',
@@ -951,6 +948,7 @@ export const content = {
       title: 'Pilih yang sesuai tahap usaha Anda',
       subtitle: 'Harga bertanda "mulai dari" adalah harga awal. Angka pastinya kami tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.',
       askPlan: 'Tanya paket ini',
+      contactUs: 'Hubungi kami',
       popular: 'Paling populer',
       deliveryLabel: 'Siap dalam',
       monthlyIncludes: 'Spark dan Lite sekali bayar. Biaya bulanan Starter ke atas sudah termasuk hosting, database sesuai paket, mesin otomasi (n8n), serta pemeliharaan dan pembaruan.',

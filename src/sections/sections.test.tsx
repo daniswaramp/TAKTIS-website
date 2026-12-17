@@ -147,9 +147,16 @@ describe('sections', () => {
     const growth = content.plans.find((p) => p.id === 'growth')!;
     expect(within(featured[0] as HTMLElement).getByText(growth.priceFrom)).toBeInTheDocument();
     expect(within(featured[0] as HTMLElement).getByText(content.sections.plans.popular)).toBeInTheDocument();
-    content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
+    const priced = content.plans.filter((p) => !p.contactOnly);
+    priced.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
     expect(container.querySelectorAll('article')).toHaveLength(5);
-    expect(screen.getAllByRole('button', { name: content.sections.plans.detailsOpen })).toHaveLength(5);
+    expect(screen.getAllByRole('button', { name: content.sections.plans.detailsOpen })).toHaveLength(4);
+
+    // The last main card asks the visitor to get in touch instead of showing a price.
+    const contact = content.plans.find((p) => p.contactOnly)!;
+    const contactCard = screen.getByRole('heading', { name: contact.name }).closest('article') as HTMLElement;
+    expect(within(contactCard).queryByText(/Rp/)).toBeNull();
+    expect(within(contactCard).getByRole('link', { name: content.sections.plans.contactUs })).toHaveAttribute('href', '/kontak');
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByText(content.sections.plans.exclusions)).toBeInTheDocument();
 

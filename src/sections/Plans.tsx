@@ -70,11 +70,15 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           )}
         </div>
         <p className="mb-4 text-base font-medium leading-snug text-accentHover">{plan.hook}</p>
-        <p className="mb-1 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
-        <p className="mb-2 text-sm font-medium tabular-nums text-foreground">{plan.priceNote}</p>
-        <p className="mb-3 text-xs font-medium uppercase tracking-wide text-bodyText">
-          {s.deliveryLabel} {plan.delivery}
-        </p>
+        {!plan.contactOnly && (
+          <>
+            <p className="mb-1 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
+            <p className="mb-2 text-sm font-medium tabular-nums text-foreground">{plan.priceNote}</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-wide text-bodyText">
+              {s.deliveryLabel} {plan.delivery}
+            </p>
+          </>
+        )}
         <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
       </div>
 
@@ -88,7 +92,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           ))}
         </ul>
         {plan.vps.length > 0 && <VpsOptions plan={plan} heading={s.backendHeading} />}
-        <PlanModal plan={plan} />
+        {!plan.contactOnly && <PlanModal plan={plan} />}
       </div>
 
       <Link
@@ -101,7 +105,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
             : 'border border-hairline bg-surfaceTint text-foreground hover-surface'
         }`}
       >
-        {s.askPlan}
+        {plan.contactOnly ? s.contactUs : s.askPlan}
       </Link>
     </article>
   );

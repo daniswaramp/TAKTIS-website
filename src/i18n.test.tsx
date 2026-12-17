@@ -37,7 +37,7 @@ describe('English content', () => {
       ['Start from IDR 499k', 'One-off'],
       ['Start from IDR 1,499,000', '+ IDR 99k/month'],
       ['Start from IDR 3,999,000', '+ IDR 249k/month'],
-      ['Start from IDR 9,999,000', '+ IDR 999k/month'],
+      ['', ''],
     ]);
   });
 

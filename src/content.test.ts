@@ -42,7 +42,7 @@ describe('content', () => {
       ['Lite', 'Mulai dari Rp 499rb', 'Sekali bayar'],
       ['Starter', 'Mulai dari Rp 1.499.000', '+ Rp 99rb/bulan'],
       ['Growth', 'Mulai dari Rp 3.999.000', '+ Rp 249rb/bulan'],
-      ['Enterprise', 'Mulai dari Rp 9.999.000', '+ Rp 999rb/bulan'],
+      ['Butuh lebih?', '', ''],
     ]);
   });
 
@@ -53,7 +53,7 @@ describe('content', () => {
       lite: ['free'],
       starter: ['free'],
       growth: ['free', 'shared', 'dedicated'],
-      enterprise: ['dedicated'],
+      enterprise: [],
     });
     content.plans.forEach((p) => {
       expect(p.examples.length).toBeGreaterThan(0);

@@ -19,7 +19,7 @@ export const contentEn: Content = {
       paket: {
         title: 'Automation Plans and Pricing | TAKTIS',
         description:
-          'Choose a TAKTIS automation plan that fits your stage, from Spark to Enterprise. See starting prices and answers to the questions we hear most often.',
+          'Choose a TAKTIS automation plan that fits your stage, from Spark to Growth. See starting prices and answers to the questions we hear most often.',
       },
       'studi-kasus': {
         title: 'Case Study: From Paper Counts to Live Data | TAKTIS',
@@ -654,25 +654,19 @@ export const contentEn: Content = {
     },
     {
       id: 'enterprise',
-      name: 'Enterprise',
-      hook: 'Your system, on your own server.',
-      delivery: 'about 6 weeks',
-      priceFrom: 'Start from IDR 9,999,000',
-      priceNote: '+ IDR 999k/month',
-      forWho: 'For founders who want a full automation stack from the start, or a business with its own POS or ERP.',
+      name: 'Need more?',
+      hook: 'Contact us and we will plan it together.',
+      delivery: '',
+      priceFrom: '',
+      priceNote: '',
+      forWho: 'For businesses that need their own server, a link to their POS or ERP, or a bigger system than the plans above.',
       includes: [
         'A discovery session, then a detailed quote with items you can take out or add',
         'Your own Linux VPS, set up and managed by us',
         'PostgreSQL database on your server, reached securely through an SSH tunnel',
         'Web app, custom API to your POS or ERP, and documentation',
       ],
-      vps: [
-        {
-          id: 'dedicated',
-          label: 'Your own Linux VPS',
-          note: 'A VPS just for you with PostgreSQL inside, with no third-party data service. TAKTIS handles setup, renewal and the SSH tunnel.',
-        },
-      ],
+      vps: [],
       examples: [
         'Custom API that syncs stock with your POS or ERP',
         'Multi-branch stock and production tracking',
@@ -691,6 +685,7 @@ export const contentEn: Content = {
       ],
       featured: false,
       oneOff: false,
+      contactOnly: true,
     },
   ],
   caseStudy: {
@@ -766,7 +761,7 @@ export const contentEn: Content = {
     },
     {
       q: 'How long until the system is running?',
-      a: 'It depends on the plan and its scope. As a guide: Spark takes about 1 working day, Lite 2 working days, Starter 3 working days, Growth about 2 weeks and Enterprise about 6 weeks. After the mapping session, we give you a firm estimate before you decide.',
+      a: 'It depends on the plan and its scope. As a guide: Spark takes about 1 working day, Lite 2 working days, Starter 3 working days and Growth about 2 weeks. For bigger needs, we agree on the timing after a consultation. After the mapping session, we give you a firm estimate before you decide.',
     },
     {
       q: 'Are the prices on this page final?',
@@ -871,6 +866,7 @@ export const contentEn: Content = {
       title: 'Choose what fits your stage',
       subtitle: 'Prices marked "from" are starting points. We lock in the exact figure after understanding your workflow, before any work begins.',
       askPlan: 'Ask about this plan',
+      contactUs: 'Contact us',
       popular: 'Most popular',
       deliveryLabel: 'Ready in',
       monthlyIncludes: 'Spark and Lite are one-off payments. From Starter up, the monthly fee covers hosting, the database for your plan, the automation engine (n8n), and maintenance and updates.',
