@@ -32,12 +32,12 @@ describe('English content', () => {
   });
 
   it('shows the starting prices in English form', () => {
-    expect(contentEn.plans.map((p) => [p.priceFrom, p.priceNote])).toEqual([
-      ['Start from IDR 99k', 'One-off'],
-      ['Start from IDR 499k', 'One-off'],
-      ['Start from IDR 1,499,000', '+ IDR 99k/month'],
-      ['Start from IDR 3,999,000', '+ IDR 249k/month'],
-      ['', ''],
+    expect(contentEn.plans.map((p) => [p.priceFrom, p.price, p.priceNote])).toEqual([
+      ['Start from IDR 99,000', 'IDR 99,000', 'No monthly fee'],
+      ['Start from IDR 499,000', 'IDR 499,000', 'No monthly fee'],
+      ['Start from IDR 1,499,000', 'IDR 1,499,000', '+ IDR 99,000/mo'],
+      ['Start from IDR 3,999,000', 'IDR 3,999,000', '+ IDR 249,000/mo'],
+      ['', '', ''],
     ]);
   });
 

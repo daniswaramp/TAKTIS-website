@@ -97,7 +97,7 @@ describe('routes', () => {
 
   it('sends plan buttons to /kontak', () => {
     mount('/paket');
-    const ask = screen.getAllByRole('link', { name: content.sections.plans.askPlan })[0];
+    const ask = screen.getByRole('link', { name: content.plans.find((p) => p.id === 'starter')!.cta });
     expect(ask).toHaveAttribute('href', '/kontak');
   });
 });

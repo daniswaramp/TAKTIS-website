@@ -5,6 +5,8 @@ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffec
 export type SegmentedOption<T extends string> = {
   id: T;
   label: string;
+  /** Optional second, smaller line under the label. */
+  hint?: string;
 };
 
 type IndicatorRect = {
@@ -111,7 +113,14 @@ export function SegmentedControl<T extends string>({
               active ? 'text-foreground' : 'text-muted hover-text'
             }`}
           >
-            {opt.label}
+            {opt.hint ? (
+              <span className="flex flex-col items-center gap-0.5 leading-tight">
+                <span className="font-semibold">{opt.label}</span>
+                <span className={`text-xs tabular-nums ${active ? 'text-accentHover' : 'text-muted'}`}>{opt.hint}</span>
+              </span>
+            ) : (
+              opt.label
+            )}
           </button>
         );
       })}
