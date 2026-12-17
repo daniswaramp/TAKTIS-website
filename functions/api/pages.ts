@@ -34,7 +34,7 @@ export async function handlePagesGet(request: Request, env: PagesEnv): Promise<R
       const row = await env.DB.prepare('SELECT slug, lang, puck_data, updated_at FROM pages WHERE slug = ? AND lang = ?')
         .bind(slug, lang)
         .first<{ slug: string; lang: string; puck_data: string; updated_at: string }>();
-      if (!row) return json({ ok: true, page: null });
+      if (!row) return Response.json({ ok: true, page: null }, { headers: { 'Cache-Control': 'public, max-age=60' } });
       return json({
         ok: true,
         page: {
@@ -44,7 +44,8 @@ export async function handlePagesGet(request: Request, env: PagesEnv): Promise<R
           updated_at: row.updated_at,
         },
       });
-    } catch {
+    } catch (err) {
+      console.error('pages GET (slug) failed', err);
       return json({ ok: false, error: 'server' }, 500);
     }
   }
