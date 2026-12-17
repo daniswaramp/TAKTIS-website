@@ -60,6 +60,19 @@ export type Plan = {
   featured: boolean;
   /** Small one-off products shown in their own row below the main plans. */
   oneOff: boolean;
+  /** Shown as the "need more" strip under the automation plans: no price, delivery, backend or details. */
+  contactOnly?: boolean;
+  /** Price amount alone, shown under the "Mulai dari" label (empty for the contact strip). */
+  price: string;
+  /** Call-to-action button label. */
+  cta: string;
+  /** Small quiet badge next to the name, e.g. "Sekali bayar". */
+  tag?: string;
+  /** Line above the includes list, e.g. "Semua di Starter, ditambah:". */
+  includesLead?: string;
+  /** Collapsible technical details: summary label and rows. */
+  techSummary?: string;
+  tech?: { label: string; text: string }[];
 };
 
 export type Faq = { q: string; a: string };
@@ -99,7 +112,7 @@ export const content = {
       paket: {
         title: 'Paket dan Harga Otomasi untuk UMKM | TAKTIS',
         description:
-          'Pilih paket otomasi TAKTIS sesuai tahap usaha, dari Spark hingga Enterprise. Lihat harga mulai dari dan jawaban atas pertanyaan yang sering muncul.',
+          'Pilih paket otomasi TAKTIS sesuai tahap usaha, dari Spark hingga Growth. Lihat harga mulai dari dan jawaban atas pertanyaan yang sering muncul.',
       },
       'studi-kasus': {
         title: 'Studi Kasus: Dari Hitung Kertas ke Data | TAKTIS',
@@ -585,16 +598,18 @@ export const content = {
       name: 'Spark',
       hook: 'Excel Anda, tampil ala Power BI.',
       delivery: '± 1 hari kerja',
-      priceFrom: 'Mulai dari Rp 99rb',
-      priceNote: 'Sekali bayar',
-      forWho: 'Untuk pemilik usaha yang sudah mencatat penjualan atau stok di Excel dan ingin melihatnya sekilas.',
+      priceFrom: 'Mulai dari Rp 99.000',
+      priceNote: 'Tanpa biaya bulanan',
+      forWho: 'Cocok untuk pemilik usaha yang sudah mencatat penjualan atau stok di Excel dan ingin melihat ringkasannya sekilas.',
       includes: [
-        '1 file dashboard Excel milik Anda, dengan PivotTable, PivotChart, dan slicer',
-        'Dibuat sepenuhnya di Excel, tanpa Power BI',
-        'Refresh sekali klik: data ditempel atau di-upload manual',
-        'Panduan singkat pemakaian',
+        '1 file dashboard Excel tampil ala Power BI (PivotTable, PivotChart, slicer)',
+        'Dibuat sepenuhnya di Excel, tanpa perlu langganan Power BI',
+        'Refresh sekali klik (tempel atau unggah manual) + panduan singkat',
       ],
       vps: [],
+      price: 'Rp 99.000',
+      cta: 'Diskusikan Spark',
+      tag: 'Sekali bayar',
       examples: [
         'Dashboard penjualan per produk dan per bulan, dengan slicer',
         'Dashboard stok yang menampilkan barang yang hampir habis',
@@ -619,17 +634,18 @@ export const content = {
       name: 'Lite',
       hook: 'Gabung file Excel dalam sekali klik.',
       delivery: '± 2 hari kerja',
-      priceFrom: 'Rp 499rb',
-      priceNote: 'Sekali bayar',
-      forWho: 'Untuk yang tiap minggu menggabungkan file Excel yang sama secara manual.',
+      priceFrom: 'Mulai dari Rp 499.000',
+      priceNote: 'Tanpa biaya bulanan',
+      forWho: 'Cocok untuk Anda yang tiap minggu menggabungkan banyak file Excel yang sama secara manual.',
       includes: [
-        'Satu halaman HTML: seret file, diproses di browser, hasil diunduh',
+        'Satu halaman HTML: seret file, diproses di browser, hasil langsung diunduh',
         'Bisa dipakai offline atau di-host gratis di Cloudflare Pages',
-        'Upload manual, bukan sinkron otomatis',
+        'Unggah file secara manual (tanpa biaya server)',
       ],
-      vps: [
-        { id: 'free', label: 'Free tier', note: 'Di-host gratis di Cloudflare Pages. Tanpa biaya server.' },
-      ],
+      vps: [],
+      price: 'Rp 499.000',
+      cta: 'Diskusikan Lite',
+      tag: 'Sekali bayar',
       examples: [
         'Gabungkan file Excel penjualan dari 3 cabang menjadi 1 laporan rapi',
         'Rapikan daftar pelanggan: nama, nomor HP, data ganda',
@@ -655,17 +671,22 @@ export const content = {
       name: 'Starter',
       hook: 'Satu modul, langsung jalan di ponsel.',
       delivery: '± 3 hari kerja',
-      priceFrom: 'Rp 1.499.000',
-      priceNote: '+ Rp 99rb/bulan',
-      forWho: 'Untuk satu alur kerja, satu tim, dan data yang masih kecil.',
+      priceFrom: 'Mulai dari Rp 1.499.000',
+      priceNote: '+ Rp 99.000/bln',
+      forWho: 'Cocok untuk satu tim yang ingin menjalankan 1 alur kerja harian langsung di ponsel.',
       includes: [
         '1 modul siap pakai di ponsel, misalnya Stok atau Pesanan',
-        'Database Google Sheets dengan hosting Cloudflare',
-        'Panduan mulai cepat dan pelatihan tim',
-        'Pemeliharaan rutin',
+        'Panduan mulai cepat dan pelatihan tim sampai lancar',
+        'Pemeliharaan rutin, hosting, dan otomasi termasuk',
       ],
-      vps: [
-        { id: 'free', label: 'Google Sheets', note: 'Data tersimpan di Google Sheets, hosting di Cloudflare. Tanpa biaya server.' },
+      vps: [],
+      price: 'Rp 1.499.000',
+      cta: 'Diskusikan Starter',
+      tag: '1 alur kerja',
+      techSummary: 'Lihat rincian teknis & penyimpanan',
+      tech: [
+        { label: 'Backend', text: 'Google Sheets + hosting Cloudflare (tanpa biaya server tambahan).' },
+        { label: 'Otomasi', text: 'Mesin otomasi (n8n) termasuk dalam langganan bulanan.' },
       ],
       examples: [
         'Stock opname dari HP, dengan foto',
@@ -690,27 +711,26 @@ export const content = {
       name: 'Growth',
       hook: 'Stok, pesanan, dan chat jadi satu.',
       delivery: '± 2 minggu',
-      priceFrom: 'Rp 3.999.000',
-      priceNote: '+ Rp 249rb/bulan',
-      forWho: 'Untuk usaha kecil yang data stok, order, dan chat-nya masih terpisah-pisah.',
+      priceFrom: 'Mulai dari Rp 3.999.000',
+      priceNote: '+ Rp 249.000/bln',
+      forWho: 'Cocok untuk usaha kecil yang data stok, pesanan, dan chat pelanggan masih terpisah-pisah.',
       includes: [
-        'Dua modul atau lebih yang saling terhubung, misalnya Stok, Pesanan, dan CRM',
-        'Database Supabase',
-        'Koneksi siap pakai: WhatsApp, Google Sheets, marketplace, form web',
-        'Hosting Cloudflare atau VPS, dengan pemeliharaan rutin',
+        'Dua modul atau lebih saling terhubung (Stok, Pesanan, CRM)',
+        'Koneksi siap pakai ke WhatsApp, Google Sheets, marketplace, dan form web',
+        'Database terpusat dengan kapasitas lebih besar dan perawatan rutin',
       ],
       vps: [
-        { id: 'free', label: 'Free tier', note: 'Supabase free tier dengan hosting Cloudflare. Tanpa biaya server.' },
-        {
-          id: 'shared',
-          label: 'VPS bersama TAKTIS',
-          note: 'Satu slot di server bersama milik TAKTIS. Bandwidth dibagi, dan satu gangguan berdampak ke semua klien di server itu.',
-        },
-        {
-          id: 'dedicated',
-          label: 'VPS dibeli untuk Anda',
-          note: 'VPS khusus untuk Anda, dibeli dan dimasukkan ke penawaran. TAKTIS mengurus perpanjangan, konektor, dan tunnel.',
-        },
+        { id: 'free', label: 'Free tier', note: 'Supabase free tier dengan hosting Cloudflare. Tanpa biaya server tambahan.' },
+        { id: 'shared', label: 'VPS bersama TAKTIS', note: 'Berjalan di VPS bersama yang dikelola TAKTIS untuk trafik dan kapasitas lebih lega.' },
+        { id: 'dedicated', label: 'VPS dibeli untuk Anda', note: 'VPS dibeli atas nama usaha Anda sendiri; kami bantu pasang dan rawat.' },
+      ],
+      price: 'Rp 3.999.000',
+      cta: 'Pilih & diskusikan Growth',
+      includesLead: 'Semua di Starter, ditambah:',
+      techSummary: 'Lihat rincian teknis & opsi server',
+      tech: [
+        { label: 'Database & otomasi', text: 'Supabase + mesin otomasi (n8n).' },
+        { label: 'Hosting', text: 'Cloudflare atau VPS sesuai kapasitas data.' },
       ],
       examples: [
         'Stok dan order di satu tempat: stok berkurang otomatis saat ada order',
@@ -734,25 +754,20 @@ export const content = {
     },
     {
       id: 'enterprise',
-      name: 'Enterprise',
-      hook: 'Sistem Anda, di server Anda sendiri.',
-      delivery: '± 6 minggu',
-      priceFrom: 'Mulai dari Rp 9.999.000',
-      priceNote: '+ Rp 999rb/bulan',
-      forWho: 'Untuk founder yang ingin langsung punya full automation stack, atau usaha dengan POS atau ERP sendiri.',
+      name: 'Butuh server sendiri, POS, atau integrasi ERP?',
+      hook: 'Kita mulai dengan sesi discovery lalu penawaran rinci yang itemnya bisa dikurangi atau ditambah.',
+      delivery: '',
+      priceFrom: '',
+      priceNote: '',
+      forWho: 'Untuk usaha yang butuh server sendiri, koneksi ke POS atau ERP, atau sistem yang lebih besar dari paket di atas.',
       includes: [
-        'Sesi discovery, lalu penawaran rinci yang itemnya bisa dikurangi atau ditambah',
-        'VPS Linux sendiri yang kami pasang dan kelola',
-        'Database PostgreSQL di server Anda, diakses aman lewat SSH tunnel',
-        'Aplikasi web, API kustom ke POS atau ERP, dan dokumentasi',
+        'VPS Linux sendiri & PostgreSQL (SSH tunnel)',
+        'API kustom ke POS/ERP',
+        'Dokumentasi lengkap',
       ],
-      vps: [
-        {
-          id: 'dedicated',
-          label: 'VPS Linux milik Anda',
-          note: 'VPS khusus untuk Anda dengan PostgreSQL di dalamnya, tanpa layanan data pihak ketiga. TAKTIS mengurus pemasangan, perpanjangan, dan SSH tunnel.',
-        },
-      ],
+      vps: [],
+      price: '',
+      cta: 'Jadwalkan sesi discovery',
       examples: [
         'API kustom yang menyinkronkan stok dengan POS atau ERP',
         'Pelacakan stok dan produksi untuk banyak cabang',
@@ -771,6 +786,7 @@ export const content = {
       ],
       featured: false,
       oneOff: false,
+      contactOnly: true,
     },
   ] as Plan[],
   caseStudy: {
@@ -846,7 +862,7 @@ export const content = {
     },
     {
       q: 'Berapa lama sampai sistemnya jalan?',
-      a: 'Tergantung paket dan lingkupnya. Sebagai gambaran: Spark sekitar 1 hari kerja, Lite 2 hari kerja, Starter 3 hari kerja, Growth sekitar 2 minggu, dan Enterprise sekitar 6 minggu. Setelah sesi pemetaan, kami sampaikan perkiraan pastinya sebelum Anda memutuskan.',
+      a: 'Spark sekitar 1 hari kerja, Lite 2 hari kerja, Starter 3 hari kerja, dan Growth sekitar 2 minggu. Setelah sesi pemetaan, kami sampaikan perkiraan pastinya sebelum Anda memutuskan.',
     },
     {
       q: 'Apakah harga di halaman ini sudah pasti?',
@@ -858,7 +874,7 @@ export const content = {
     },
     {
       q: 'Apakah ada biaya bulanan?',
-      a: 'Spark dan Lite sekali bayar, tanpa biaya bulanan. Starter ke atas ada biaya bulanan untuk hosting, database, mesin otomasi, dan pemeliharaan. Fitur baru di luar lingkup dihitung per jam kerja.',
+      a: 'Spark dan Lite sekali bayar tanpa biaya bulanan. Starter ke atas ada biaya bulanan untuk hosting, database, mesin otomasi, dan pemeliharaan. Fitur baru di luar lingkup dihitung per jam kerja.',
     },
     {
       q: 'Bagaimana cara memulai?',
@@ -948,9 +964,33 @@ export const content = {
     },
     plans: {
       eyebrow: 'Paket',
-      title: 'Pilih yang sesuai tahap usaha Anda',
-      subtitle: 'Harga bertanda "mulai dari" adalah harga awal. Angka pastinya kami tetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.',
+      title: 'Pilih paket sesuai tahap usaha Anda',
+      subtitle: 'Harga bertanda "mulai dari" adalah perkiraan awal. Angka pastinya ditetapkan setelah memahami kebutuhan Anda, dan Anda setuju dulu sebelum pekerjaan dimulai.',
+      priceFromLabel: 'Mulai dari',
+      categoryLabel: 'Kategori paket TAKTIS',
+      tabs: {
+        otomasi: { label: 'Sistem Otomasi', hint: 'Setup + bulanan · Utama' },
+        excel: { label: 'Alat Bantu Excel', hint: 'Sekali bayar · Mulai Rp 99rb' },
+      },
+      jump: {
+        title: 'Ingin data stok, order, dan WhatsApp tersinkron otomatis tanpa unggah manual?',
+        text: 'Lihat paket Starter dan Growth untuk alur kerja harian yang langsung berjalan di ponsel tim Anda.',
+        cta: 'Lihat Sistem Otomasi',
+      },
+      compare: {
+        summary: 'Bandingkan keempat paket secara berdampingan',
+        aspect: 'Aspek',
+        popularSuffix: '(Populer)',
+        rows: [
+          { label: 'Skema bayar', values: ['Sekali bayar', 'Sekali bayar', 'Setup + bulanan', 'Setup + bulanan'] },
+          { label: 'Harga mulai', values: ['Rp 99.000', 'Rp 499.000', 'Rp 1.499.000 + Rp 99rb/bln', 'Rp 3.999.000 + Rp 249rb/bln'] },
+          { label: 'Estimasi pengerjaan', values: ['± 1 hari kerja', '± 2 hari kerja', '± 3 hari kerja', '± 2 minggu'] },
+          { label: 'Cara kerja data', values: ['Tempel manual di Excel', 'Seret & unggah manual', 'Input langsung di ponsel', 'Sinkron otomatis antar kanal'] },
+          { label: 'Database & hosting', values: ['File Excel lokal', 'Offline / Cloudflare Pages', 'Google Sheets + Cloudflare', 'Supabase + Cloudflare / VPS'] },
+        ],
+      },
       askPlan: 'Tanya paket ini',
+      contactUs: 'Hubungi kami',
       popular: 'Paling populer',
       deliveryLabel: 'Siap dalam',
       monthlyIncludes: 'Spark dan Lite sekali bayar. Biaya bulanan Starter ke atas sudah termasuk hosting, database sesuai paket, mesin otomasi (n8n), serta pemeliharaan dan pembaruan.',
@@ -962,7 +1002,7 @@ export const content = {
       examplesNote: 'Contoh ilustrasi. TAKTIS belum punya klien, jadi ini bukan proyek yang sudah dikerjakan.',
       prosHeading: 'Kelebihan',
       consHeading: 'Kekurangan',
-      exclusions: 'Ditagih terpisah: pemakaian API atau AI (misalnya Gemini, Veo), gateway WhatsApp sesuai pemakaian, domain dan email, langganan pihak ketiga, dan support 24/7.',
+      exclusions: 'Ditagih terpisah: pemakaian API atau AI (misalnya Gemini, Veo), gateway WhatsApp sesuai pemakaian, domain dan email, langganan pihak ketiga, serta support 24/7.',
     },
     faq: { title: 'Pertanyaan yang sering muncul' },
   },

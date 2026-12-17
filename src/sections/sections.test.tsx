@@ -139,62 +139,68 @@ describe('sections', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
-  it('Plans highlights only Growth and renders prices, VPS options and breakdown', () => {
+  it('Plans shows the automation tab first, with Growth highlighted, the need-more strip and backend options', () => {
     const { container } = render(<Plans asPage />, { wrapper: MemoryRouter });
+    const s = content.sections.plans;
     expect(container.querySelector('section#paket')).not.toBeNull();
+    const byId = (id: string) => content.plans.find((p) => p.id === id)!;
+    const growth = byId('growth');
+
+    // Automation tab is open by default: Starter and Growth only.
+    expect(screen.getByRole('button', { name: new RegExp(s.tabs.otomasi.label) })).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelectorAll('article')).toHaveLength(2);
     const featured = container.querySelectorAll('article[data-featured="true"]');
     expect(featured).toHaveLength(1);
-    const growth = content.plans.find((p) => p.id === 'growth')!;
-    expect(within(featured[0] as HTMLElement).getByText(growth.priceFrom)).toBeInTheDocument();
-    expect(within(featured[0] as HTMLElement).getByText(content.sections.plans.popular)).toBeInTheDocument();
-    content.plans.forEach((p) => expect(screen.getByText(p.priceFrom)).toBeInTheDocument());
-    expect(container.querySelectorAll('article')).toHaveLength(5);
-    expect(screen.getAllByRole('button', { name: content.sections.plans.detailsOpen })).toHaveLength(5);
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByText(content.sections.plans.exclusions)).toBeInTheDocument();
-
-    // Growth lets the visitor switch between the three backend options.
-    const [free, shared, dedicated] = growth.vps;
     const g = within(featured[0] as HTMLElement);
+    expect(g.getByText(growth.price)).toBeInTheDocument();
+    expect(g.getByText(s.popular)).toBeInTheDocument();
+    expect(g.getByText(growth.includesLead!)).toBeInTheDocument();
+    expect(screen.getAllByText(s.priceFromLabel)).toHaveLength(2);
+    const cardText = () => Array.from(container.querySelectorAll('article'), (a) => a.textContent).join(' ');
+    expect(screen.queryByRole('heading', { name: 'Spark' })).toBeNull();
+
+    // The need-more strip replaces the Enterprise card: no price, links to the consultation page.
+    const contact = content.plans.find((p) => p.contactOnly)!;
+    const strip = screen.getByRole('complementary', { name: contact.name });
+    expect(within(strip).queryByText(/Rp/)).toBeNull();
+    expect(within(strip).getByRole('link', { name: contact.cta })).toHaveAttribute('href', '/kontak');
+
+    // Growth's technical details hold the three backend options.
+    fireEvent.click(g.getByRole('button', { name: growth.techSummary! }));
+    const [free, shared, dedicated] = growth.vps;
     expect(g.getByRole('button', { name: free.label })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(g.getByRole('button', { name: shared.label }));
     expect(g.getByRole('button', { name: shared.label })).toHaveAttribute('aria-pressed', 'true');
     expect(g.getByText(shared.note)).toBeInTheDocument();
     expect(g.getByRole('button', { name: dedicated.label })).toHaveAttribute('aria-pressed', 'false');
 
-    fireEvent.click(screen.getAllByRole('link', { name: content.sections.plans.askPlan })[0]);
+    expect(screen.getByText(s.exclusions)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(screen.getByRole('link', { name: byId('starter').cta }));
     expect(track).toHaveBeenCalledWith('plan_viewed', { plan: 'starter' });
   });
 
-  it('Plans details open in a pop-up that closes with Escape, the X button and the backdrop', async () => {
+  it('Plans switches to the Excel tab and back, and compares all four plans', () => {
     const { container } = render(<Plans asPage />, { wrapper: MemoryRouter });
-    const growth = content.plans.find((p) => p.id === 'growth')!;
-    const card = container.querySelector('article[data-featured="true"]') as HTMLElement;
-    const trigger = within(card).getByRole('button', { name: content.sections.plans.detailsOpen });
+    const s = content.sections.plans;
+    const byId = (id: string) => content.plans.find((p) => p.id === id)!;
 
-    fireEvent.click(trigger);
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toHaveAttribute('aria-modal', 'true');
-    expect(within(dialog).getByRole('heading', { name: growth.name })).toBeInTheDocument();
-    expect(within(dialog).getByText(content.sections.plans.examplesNote)).toBeInTheDocument();
-    growth.examples.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
-    growth.pros.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
-    growth.cons.forEach((e) => expect(within(dialog).getByText(e)).toBeInTheDocument());
-    expect(document.documentElement.style.overflow).toBe('hidden');
-    expect(within(dialog).getByRole('button', { name: content.sections.plans.detailsClose })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(s.tabs.excel.label) }));
+    expect(container.querySelectorAll('article')).toHaveLength(2);
+    const cardText = () => Array.from(container.querySelectorAll('article'), (a) => a.textContent).join(' ');
+    expect(cardText()).toContain(byId('spark').price);
+    expect(cardText()).toContain(byId('lite').price);
+    expect(screen.queryByRole('heading', { name: 'Starter' })).toBeNull();
+    expect(screen.getByRole('link', { name: byId('spark').cta })).toHaveAttribute('href', '/kontak');
 
-    fireEvent.keyDown(document, { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(document.documentElement.style.overflow).toBe('');
-    expect(trigger).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: s.jump.cta }));
+    expect(screen.getByRole('heading', { name: 'Starter' })).toBeInTheDocument();
 
-    fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole('button', { name: content.sections.plans.detailsClose }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-
-    fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole('dialog').previousElementSibling as HTMLElement);
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: s.compare.summary }));
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(5);
+    s.compare.rows.forEach((r) => expect(within(table).getByRole('rowheader', { name: r.label })).toBeInTheDocument());
   });
 
   it('CaseStudy shows interactive Module 01 stock demo without confidential leaks', () => {

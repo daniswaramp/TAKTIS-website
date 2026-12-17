@@ -37,12 +37,12 @@ describe('content', () => {
   });
 
   it('shows the starting prices matching the redesigned site', () => {
-    expect(content.plans.map((p) => [p.name, p.priceFrom, p.priceNote])).toEqual([
-      ['Spark', 'Mulai dari Rp 99rb', 'Sekali bayar'],
-      ['Lite', 'Rp 499rb', 'Sekali bayar'],
-      ['Starter', 'Rp 1.499.000', '+ Rp 99rb/bulan'],
-      ['Growth', 'Rp 3.999.000', '+ Rp 249rb/bulan'],
-      ['Enterprise', 'Mulai dari Rp 9.999.000', '+ Rp 999rb/bulan'],
+    expect(content.plans.map((p) => [p.name, p.priceFrom, p.price, p.priceNote])).toEqual([
+      ['Spark', 'Mulai dari Rp 99.000', 'Rp 99.000', 'Tanpa biaya bulanan'],
+      ['Lite', 'Mulai dari Rp 499.000', 'Rp 499.000', 'Tanpa biaya bulanan'],
+      ['Starter', 'Mulai dari Rp 1.499.000', 'Rp 1.499.000', '+ Rp 99.000/bln'],
+      ['Growth', 'Mulai dari Rp 3.999.000', 'Rp 3.999.000', '+ Rp 249.000/bln'],
+      ['Butuh server sendiri, POS, atau integrasi ERP?', '', '', ''],
     ]);
   });
 
@@ -50,10 +50,10 @@ describe('content', () => {
     expect(content.plans.filter((p) => p.featured).map((p) => p.id)).toEqual(['growth']);
     expect(Object.fromEntries(content.plans.map((p) => [p.id, p.vps.map((v) => v.id)]))).toEqual({
       spark: [],
-      lite: ['free'],
-      starter: ['free'],
+      lite: [],
+      starter: [],
       growth: ['free', 'shared', 'dedicated'],
-      enterprise: ['dedicated'],
+      enterprise: [],
     });
     content.plans.forEach((p) => {
       expect(p.examples.length).toBeGreaterThan(0);
