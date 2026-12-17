@@ -213,12 +213,12 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           {tab === 'otomasi' && contact && (
             <aside
               aria-label={contact.name}
-              className="outer-squircle glass-surface mt-6 flex flex-col gap-5 border border-hairline p-6 shadow-ambient sm:p-7 md:mt-8 md:flex-row md:items-center md:justify-between"
+              className="outer-squircle mt-6 flex flex-col gap-5 bg-accent p-6 text-accentForeground shadow-ambient sm:p-7 md:mt-8 md:flex-row md:items-center md:justify-between"
             >
               <div className="min-w-0 space-y-2">
-                <StripTitle className="text-base font-semibold text-foreground sm:text-lg">{contact.name}</StripTitle>
-                <p className="text-sm leading-relaxed text-bodyText">{contact.hook}</p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium text-muted">
+                <StripTitle className="text-base font-semibold text-accentForeground sm:text-lg">{contact.name}</StripTitle>
+                <p className="text-sm leading-relaxed text-accentForeground/90">{contact.hook}</p>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium text-accentForeground/85">
                   {contact.includes.map((item) => (
                     <li key={item}>• {item}</li>
                   ))}
@@ -228,7 +228,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
                 to="/kontak"
                 viewTransition
                 onClick={() => track('plan_viewed', { plan: contact.id })}
-                className={`${btnSecondary} w-full shrink-0 md:w-auto`}
+                className={`${btnBase} w-full shrink-0 bg-accentForeground text-accent shadow-ambient transition-opacity hover:opacity-90 focus-visible:outline-accentForeground md:w-auto`}
               >
                 {contact.cta}
               </Link>
