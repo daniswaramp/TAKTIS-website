@@ -80,4 +80,12 @@ describe('TopographyBackground', () => {
     });
     expect(counter.draws).toBeGreaterThanOrEqual(25);
   });
+  it('renders fewer pixels on weak devices', () => {
+    const nav = vi.spyOn(navigator, 'hardwareConcurrency', 'get').mockReturnValue(2);
+    const { container } = render(<TopographyBackground />);
+    const canvas = container.querySelector('canvas') as HTMLCanvasElement;
+    const full = Math.floor((canvas.parentElement?.clientWidth || window.innerWidth || 1024) * 0.75);
+    expect(canvas.width).toBe(Math.max(1, full));
+    nav.mockRestore();
+  });
 });

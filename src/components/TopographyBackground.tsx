@@ -75,7 +75,9 @@ export function TopographyBackground() {
 
     let width = wrap.clientWidth || window.innerWidth || 1024;
     let height = wrap.clientHeight || window.innerHeight || 768;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    // Weak or data-saving devices draw fewer pixels: the canvas is stretched by CSS, so layout is unchanged.
+    const pixelRatio = () => (light ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.25));
+    let dpr = pixelRatio();
 
     let gl: WebGLRenderingContext | null = null;
     try {
@@ -86,7 +88,7 @@ export function TopographyBackground() {
     const ext = gl?.getExtension?.('OES_standard_derivatives') ?? null;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = pixelRatio();
       width = wrap.clientWidth || window.innerWidth || 1024;
       height = wrap.clientHeight || window.innerHeight || 768;
       canvas.width = Math.max(1, Math.floor(width * dpr));
