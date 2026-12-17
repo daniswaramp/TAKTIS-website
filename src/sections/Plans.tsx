@@ -213,7 +213,7 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           {tab === 'otomasi' && contact && (
             <aside
               aria-label={contact.name}
-              className="outer-squircle mt-6 flex flex-col gap-5 bg-accent p-6 text-accentForeground shadow-ambient sm:p-7 md:mt-8 md:flex-row md:items-center md:justify-between"
+              className="on-accent outer-squircle mt-6 flex flex-col gap-5 bg-accent p-6 text-accentForeground shadow-ambient sm:p-7 md:mt-8 md:flex-row md:items-center md:justify-between"
             >
               <div className="min-w-0 space-y-2">
                 <StripTitle className="text-base font-semibold text-accentForeground sm:text-lg">{contact.name}</StripTitle>
