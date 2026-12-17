@@ -33,11 +33,11 @@ describe('English content', () => {
 
   it('shows the starting prices in English form', () => {
     expect(contentEn.plans.map((p) => [p.priceFrom, p.priceNote])).toEqual([
-      ['From IDR 99k', 'One-off'],
-      ['IDR 499k', 'One-off'],
-      ['IDR 1,499,000', '+ IDR 99k/month'],
-      ['IDR 3,999,000', '+ IDR 249k/month'],
-      ['From IDR 9,999,000', '+ IDR 999k/month'],
+      ['Start from IDR 99k', 'One-off'],
+      ['Start from IDR 499k', 'One-off'],
+      ['Start from IDR 1,499,000', '+ IDR 99k/month'],
+      ['Start from IDR 3,999,000', '+ IDR 249k/month'],
+      ['Start from IDR 9,999,000', '+ IDR 999k/month'],
     ]);
   });
 

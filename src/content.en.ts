@@ -505,7 +505,7 @@ export const contentEn: Content = {
       name: 'Spark',
       hook: 'Your Excel, Power BI style.',
       delivery: 'about 1 working day',
-      priceFrom: 'From IDR 99k',
+      priceFrom: 'Start from IDR 99k',
       priceNote: 'One-off',
       forWho: 'For owners who already keep sales or stock in Excel and want to see it at a glance.',
       includes: [
@@ -539,7 +539,7 @@ export const contentEn: Content = {
       name: 'Lite',
       hook: 'Merge Excel files in one click.',
       delivery: 'about 2 working days',
-      priceFrom: 'IDR 499k',
+      priceFrom: 'Start from IDR 499k',
       priceNote: 'One-off',
       forWho: 'For anyone who merges the same Excel files by hand every week.',
       includes: [
@@ -575,7 +575,7 @@ export const contentEn: Content = {
       name: 'Starter',
       hook: 'One module, running on your phone.',
       delivery: 'about 3 working days',
-      priceFrom: 'IDR 1,499,000',
+      priceFrom: 'Start from IDR 1,499,000',
       priceNote: '+ IDR 99k/month',
       forWho: 'For one workflow, one team and small data.',
       includes: [
@@ -610,7 +610,7 @@ export const contentEn: Content = {
       name: 'Growth',
       hook: 'Stock, orders and chats in one place.',
       delivery: 'about 2 weeks',
-      priceFrom: 'IDR 3,999,000',
+      priceFrom: 'Start from IDR 3,999,000',
       priceNote: '+ IDR 249k/month',
       forWho: 'For small businesses whose stock, orders and chats sit in different places.',
       includes: [
@@ -657,7 +657,7 @@ export const contentEn: Content = {
       name: 'Enterprise',
       hook: 'Your system, on your own server.',
       delivery: 'about 6 weeks',
-      priceFrom: 'From IDR 9,999,000',
+      priceFrom: 'Start from IDR 9,999,000',
       priceNote: '+ IDR 999k/month',
       forWho: 'For founders who want a full automation stack from the start, or a business with its own POS or ERP.',
       includes: [

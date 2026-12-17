@@ -619,7 +619,7 @@ export const content = {
       name: 'Lite',
       hook: 'Gabung file Excel dalam sekali klik.',
       delivery: '± 2 hari kerja',
-      priceFrom: 'Rp 499rb',
+      priceFrom: 'Mulai dari Rp 499rb',
       priceNote: 'Sekali bayar',
       forWho: 'Untuk yang tiap minggu menggabungkan file Excel yang sama secara manual.',
       includes: [
@@ -655,7 +655,7 @@ export const content = {
       name: 'Starter',
       hook: 'Satu modul, langsung jalan di ponsel.',
       delivery: '± 3 hari kerja',
-      priceFrom: 'Rp 1.499.000',
+      priceFrom: 'Mulai dari Rp 1.499.000',
       priceNote: '+ Rp 99rb/bulan',
       forWho: 'Untuk satu alur kerja, satu tim, dan data yang masih kecil.',
       includes: [
@@ -690,7 +690,7 @@ export const content = {
       name: 'Growth',
       hook: 'Stok, pesanan, dan chat jadi satu.',
       delivery: '± 2 minggu',
-      priceFrom: 'Rp 3.999.000',
+      priceFrom: 'Mulai dari Rp 3.999.000',
       priceNote: '+ Rp 249rb/bulan',
       forWho: 'Untuk usaha kecil yang data stok, order, dan chat-nya masih terpisah-pisah.',
       includes: [

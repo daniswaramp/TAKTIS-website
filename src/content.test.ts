@@ -39,9 +39,9 @@ describe('content', () => {
   it('shows the starting prices matching the redesigned site', () => {
     expect(content.plans.map((p) => [p.name, p.priceFrom, p.priceNote])).toEqual([
       ['Spark', 'Mulai dari Rp 99rb', 'Sekali bayar'],
-      ['Lite', 'Rp 499rb', 'Sekali bayar'],
-      ['Starter', 'Rp 1.499.000', '+ Rp 99rb/bulan'],
-      ['Growth', 'Rp 3.999.000', '+ Rp 249rb/bulan'],
+      ['Lite', 'Mulai dari Rp 499rb', 'Sekali bayar'],
+      ['Starter', 'Mulai dari Rp 1.499.000', '+ Rp 99rb/bulan'],
+      ['Growth', 'Mulai dari Rp 3.999.000', '+ Rp 249rb/bulan'],
       ['Enterprise', 'Mulai dari Rp 9.999.000', '+ Rp 999rb/bulan'],
     ]);
   });
