@@ -69,8 +69,12 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
             </span>
           )}
         </div>
+        <p className="mb-4 text-base font-medium leading-snug text-accentHover">{plan.hook}</p>
         <p className="mb-1 text-2xl font-semibold tabular-nums text-foreground">{plan.priceFrom}</p>
         <p className="mb-2 text-sm font-medium tabular-nums text-foreground">{plan.priceNote}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-wide text-bodyText">
+          {s.deliveryLabel} {plan.delivery}
+        </p>
         <p className="text-sm leading-relaxed text-bodyText">{plan.forWho}</p>
       </div>
 
@@ -122,12 +126,13 @@ export function Plans({ asPage = false }: { asPage?: boolean }) {
           {main.map((plan, idx) => renderCard(plan, idx))}
         </RevealGroup>
         {oneOff.length > 0 && (
-          <RevealGroup className="mt-6 grid gap-6 md:mt-8 md:grid-cols-3 md:gap-8">
+          <RevealGroup className="mx-auto mt-6 grid gap-6 md:mt-8 md:w-[calc((100%-4rem)*2/3+2rem)] md:grid-cols-2 md:gap-8">
             {oneOff.map((plan, idx) => renderCard(plan, idx))}
           </RevealGroup>
         )}
 
-        <p className="mt-8 text-sm leading-relaxed text-bodyText">{s.exclusions}</p>
+        <p className="mt-8 text-sm leading-relaxed text-bodyText">{s.monthlyIncludes}</p>
+        <p className="mt-2 text-sm leading-relaxed text-bodyText">{s.exclusions}</p>
       </div>
     </section>
   );
